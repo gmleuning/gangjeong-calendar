@@ -26,7 +26,9 @@
   .bar .lang.on { text-decoration:underline; }
 
   .wrap { display:flex; gap:40px; max-width:1100px; margin:0 auto; padding:18px 14px 40px; }
-  main { flex:1; min-width:0; }
+  .leftcol { flex:1; min-width:0; }
+  .sitetitle { font:bold 22px/1.2 Arial, "Malgun Gothic", sans-serif; letter-spacing:-.3px; margin:0 0 16px; padding-bottom:8px; border-bottom:1px solid var(--rule); }
+  .sitetitle a { color:#000; text-decoration:none; }
   aside { width:250px; flex:none; }
 
   .statement { border-left:3px solid var(--hi); padding:2px 0 2px 10px; margin:0 0 18px; color:#333; }
@@ -131,7 +133,10 @@
 </header>
 
 <div class="wrap">
-  <main id="main"></main>
+  <div class="leftcol">
+    <div class="sitetitle"><a href="#/" data-i18n="siteTitle">강정 연구 자료실</a></div>
+    <main id="main"></main>
+  </div>
   <aside>
     <div class="hilinks">
       <a href="#/guide" id="guideLink" data-i18n="guide">번역 안내</a> |
@@ -1063,7 +1068,7 @@ const CONFIG = {
 /* ---------- Interface text ---------- */
 const T = {
   ko: {
-    library:"자료실", collectionsNav:"컬렉션", calendar:"강정 달력", request:"열람 신청", requestShort:"열람 신청",
+    siteTitle:"강정 연구 자료실", library:"자료실", collectionsNav:"컬렉션", calendar:"강정 달력", request:"열람 신청", requestShort:"열람 신청",
     guide:"번역 안내", contact:"연락", collectionsBox:"컬렉션", accession:"등록번호",
     statement1:"이 자료는 강정 마을 주민과 활동가들을 위해 모은 학술 연구 모음입니다.",
     statement2:"논문 원문 열람을 원하시면 신청서를 작성해 주세요.",
@@ -1080,7 +1085,7 @@ const T = {
     langNames:{ko:"한국어", en:"영어", "ko-en":"한국어·영어"}
   },
   en: {
-    library:"Library", collectionsNav:"Collections", calendar:"Gangjeong calendar", request:"Request access", requestShort:"request access",
+    siteTitle:"Gangjeong Research Archive", library:"Library", collectionsNav:"Collections", calendar:"Gangjeong calendar", request:"Request access", requestShort:"request access",
     guide:"translation guide", contact:"contact", collectionsBox:"Collections", accession:"Accession no.",
     statement1:"This is an academic research collection gathered for the benefit of Gangjeong villagers and activists.",
     statement2:"For access to the articles, please fill out the request form.",
