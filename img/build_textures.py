@@ -255,8 +255,7 @@ for i, (name, box, k) in enumerate(BANNERS, 1):         # a wide piece for scree
 
 # --- black squares: the printed block in source photos/black-shape.webp (the shape to follow). Each square
 # is that block, cut through its middle and closed up (or lengthened with more of its own middle) to the
-# box's proportions, so the corners, sides and the bleed along the bottom are always the block's own. Each
-# gets its edges nudged a little differently, so no two are the same.
+# box's proportions, so the corners, sides and the bleed along the bottom are always the block's own.
 INK_K = np.array([36., 35., 31.])                      # the flag's ink
 
 
@@ -305,24 +304,6 @@ def to_aspect(b, ratio, r):
     return out
 
 
-def nudge(x, r, amp):
-    """Move the outline a little: the alpha is resampled through a smooth random field."""
-    H, W = x.shape[:2]
-    def field():
-        g = r.normal(0, 1, (5, max(3, W // max(H // 2, 1) + 2))).astype(np.float32)
-        g = np.asarray(Image.fromarray(g, "F").resize((W, H), Image.BICUBIC))
-        return g * amp
-    dy, dx = field(), field()
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    sy, sx = np.clip(yy + dy, 0, H - 1), np.clip(xx + dx, 0, W - 1)
-    y0, x0 = sy.astype(int), sx.astype(int)
-    y1, x1 = np.minimum(y0 + 1, H - 1), np.minimum(x0 + 1, W - 1)
-    fy, fx = sy - y0, sx - x0
-    A = x[..., 3]
-    a = (A[y0, x0] * (1 - fy) * (1 - fx) + A[y1, x0] * fy * (1 - fx) + A[y0, x1] * (1 - fy) * fx + A[y1, x1] * fy * fx)
-    return np.dstack([x[..., :3], a])
-
-
 BLOCK = block()
 INK = {   # box: its size in CSS px (from the preview at 1280 and 390 wide); drawn at 2x
     "village": (298, 35), "archive": (209, 35), "archive-narrow": (87, 42), "btn-1": (330, 93), "btn-2": (330, 93),
@@ -331,9 +312,8 @@ INK = {   # box: its size in CSS px (from the preview at 1280 and 390 wide); dra
 }
 for n, (key, (w, h)) in enumerate(INK.items()):
     r = np.random.default_rng(100 + n)
-    b = BLOCK[:, ::-1] if n % 2 else BLOCK                    # every other one turned left-right
+    b = BLOCK
     b = to_aspect(b, w / h, r)
-    b = nudge(b, r, amp=b.shape[0] * .012)
     b = resize_rgba(b, w * 2, h * 2)
     img = Image.fromarray(b[..., :3].astype(np.uint8)).convert("RGBA")
     img.putalpha(Image.fromarray((np.clip(b[..., 3], 0, 1) * 255).astype(np.uint8)))
