@@ -6,73 +6,132 @@
 <title>강정마을 공동체 달력 · Gangjeong Community Calendar</title>
 <meta name="description" content="생명평화강정마을 공동체 달력과 지도. Gangjeong Village community calendar and map: daily actions, events, and how to add your own.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* A public notice board, not a portfolio: bilingual throughout (Korean first), large type, one sea-green accent,
-   the daily schedule above the fold because it is what most visitors need. */
+/* A public notice board in the movement's colours: yellow and black, square corners, flat blocks.
+   Bilingual throughout (Korean first); the daily schedule sits above the fold because it is what most visitors need. */
 :root{
-  --bg:#f6f6f2; --card:#fff; --ink:#17232b; --mute:#5a666d; --line:#dcdfd9; --sea:#0e6b66; --sea-soft:#e3efed;
+  --yellow:#ffd400; --black:#111; --ink:#111; --paper:#fff; --mute:#555; --rule:#111;
   --f:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11181c;--card:#182227;--ink:#e8eeee;--mute:#9fb0b3;--line:#2a373c;--sea:#5cc2b9;--sea-soft:#1b3332;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11181c;--card:#182227;--ink:#e8eeee;--mute:#9fb0b3;--line:#2a373c;--sea:#5cc2b9;--sea-soft:#1b3332;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{background:var(--bg)}
-body{margin:0;color:var(--ink);font:400 17px/1.65 var(--f);word-break:keep-all;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:var(--sea)}
-:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-.wrap{max-width:62rem;margin:0 auto;padding-block:2rem 3rem;display:grid;gap:1.25rem}
-header{padding-block:1rem .5rem}
-.village{font-size:16px;font-weight:500;color:var(--sea);margin:0}
-h1{font-size:clamp(26px,5vw,40px);line-height:1.2;margin:.2rem 0 .4rem;font-weight:700;text-wrap:balance}
-h1 .en{display:block;font-size:.55em;font-weight:500;color:var(--mute)}
-.lead{margin:0;color:var(--mute);max-width:42rem}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.25rem 1.25rem 1.4rem;min-width:0}
-h2{font-size:21px;margin:0 0 .9rem;line-height:1.3}
-h2 .en{color:var(--mute);font-weight:500;font-size:.8em;margin-left:.4em}
-.daily{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
-.daily li{background:var(--sea-soft);border-radius:8px;padding:.85rem .9rem;min-width:0}
-.daily .t{font-size:27px;font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums;line-height:1.1}
-.daily .ko{font-weight:700;margin-top:.35rem}
-.daily .en{color:var(--mute);font-size:15px;line-height:1.4}
-.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{font:500 15px var(--f);background:none;color:var(--ink);border:0;padding:.45rem .8rem;cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--sea);color:#fff}
-.frame{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+*{box-sizing:border-box;border-radius:0}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 17px/1.65 var(--f);word-break:keep-all}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{background:var(--yellow)}
+:focus-visible{outline:3px solid var(--black);outline-offset:2px;box-shadow:0 0 0 6px var(--yellow)}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:62rem;margin:0 auto}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:10;background:var(--black);color:#fff;border-bottom:4px solid var(--yellow)}
+.toolbar .inner{display:flex;align-items:stretch;gap:0;min-height:52px}
+.brand{display:flex;align-items:center;gap:.5rem;margin-right:auto;padding-right:1rem;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{background:none;color:var(--yellow)}
+.brand i{display:block;width:14px;height:14px;background:var(--yellow);flex:none}
+.brand .en{font-weight:500;color:#bbb;font-size:14px;letter-spacing:.08em}
+.toolbar nav{display:flex;align-items:stretch}
+.toolbar nav a{display:flex;align-items:center;gap:.4rem;padding:0 1rem;color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;border-left:1px solid #333}
+.toolbar nav a .en{font-weight:400;color:#bbb}
+.toolbar nav a:hover{background:var(--yellow);color:var(--black)}
+.toolbar nav a:hover .en{color:var(--black)}
+.toolbar nav a[aria-current="page"]{color:var(--yellow);box-shadow:inset 0 -4px 0 var(--yellow)}
+.toolbar nav a.archive{background:var(--yellow);color:var(--black)}
+.toolbar nav a.archive .en{color:var(--black)}
+.toolbar nav a.archive:hover{background:#fff}
+
+/* hero */
+.hero{background:var(--yellow);border-bottom:4px solid var(--black)}
+.hero .inner{padding-block:2.25rem 2.5rem}
+.village{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;background:var(--black);color:var(--yellow);padding:.2rem .55rem;margin:0}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.1;margin:.9rem 0 .8rem;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+h1 .en{display:block;font-size:.5em;font-weight:700;margin-top:.35rem;letter-spacing:0}
+.lead{margin:0;max-width:44rem;font-size:18px}
+
+.wrap{display:grid;gap:2.5rem;padding-block:2.5rem 3rem}
+section{min-width:0}
+h2{font-size:24px;font-weight:900;margin:0 0 1rem;line-height:1.25;padding-bottom:.5rem;border-bottom:4px solid var(--black)}
+h2 .en{font-weight:500;font-size:.75em;margin-left:.4em;color:var(--mute)}
+
+.daily{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--black)}
+.daily li{background:var(--black);color:#fff;padding:1rem 1rem 1.1rem;min-width:0}
+.daily li+li{border-left:2px solid #444}
+.daily .t{font-size:32px;font-weight:900;color:var(--yellow);font-variant-numeric:tabular-nums;line-height:1.05}
+.daily .ko{font-weight:700;margin-top:.5rem}
+.daily .en{color:#bbb;font-size:15px;line-height:1.4}
+
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;justify-content:space-between;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:4px solid var(--black)}
+.bar h2{border:0;padding:0}
+.seg{display:inline-flex;border:2px solid var(--black)}
+.seg button{font:700 15px var(--f);background:var(--paper);color:var(--ink);border:0;padding:.4rem .8rem;cursor:pointer}
+.seg button+button{border-left:2px solid var(--black)}
+.seg button:hover{background:var(--yellow)}
+.seg button[aria-pressed="true"]{background:var(--black);color:var(--yellow)}
+.frame{position:relative;border:2px solid var(--black);background:#fff}
 .frame iframe{display:block;width:100%;border:0}
 #cal{height:640px}
 #map{height:480px}
+
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
-.btn{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.8rem .95rem;background:var(--card)}
-.btn:hover{border-color:var(--sea)}
-.btn b{display:block;color:var(--sea)}
-.btn span{color:var(--mute);font-size:15px}
-.copy{display:flex;gap:.5rem;margin-top:.75rem;min-width:0}
-.copy input{flex:1;min-width:0;font:14px ui-monospace,monospace;padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-.copy button{font:500 15px var(--f);border:1px solid var(--sea);background:var(--sea);color:#fff;border-radius:6px;padding:.45rem .8rem;cursor:pointer}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.btn{display:block;text-decoration:none;color:var(--black);border:2px solid var(--black);padding:.85rem 1rem;background:var(--yellow);box-shadow:4px 4px 0 var(--black);transition:transform .08s,box-shadow .08s}
+.btn:hover{background:var(--yellow);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black)}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn b{display:block;font-weight:900}
+.btn span{font-size:15px}
+.copy{display:flex;margin-top:1.25rem;min-width:0;border:2px solid var(--black)}
+.copy input{flex:1;min-width:0;font:14px ui-monospace,monospace;padding:.55rem .6rem;border:0;background:#fff;color:var(--ink)}
+.copy button{font:700 15px var(--f);border:0;border-left:2px solid var(--black);background:var(--black);color:var(--yellow);padding:.45rem 1rem;cursor:pointer}
+.copy button:hover{background:var(--yellow);color:var(--black)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 .two p{margin:0}
-.note{color:var(--mute);font-size:15px;margin:.6rem 0 0}
-footer{color:var(--mute);font-size:15px;padding-top:.5rem}
+.note{color:var(--mute);font-size:15px;margin:.75rem 0 0}
+.note a{color:var(--ink)}
+footer{background:var(--black);color:#fff;border-top:4px solid var(--yellow)}
+footer .inner{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;padding-block:1.25rem;font-size:15px}
+footer a{color:var(--yellow)}
+footer a:hover{background:var(--yellow);color:var(--black)}
+
 @media (max-width:760px){
   .daily{grid-template-columns:1fr 1fr}
+  .daily li+li{border-left:0}
+  .daily li:nth-child(even){border-left:2px solid #444}
+  .daily li:nth-child(n+3){border-top:2px solid #444}
   .two{grid-template-columns:1fr}
   #cal{height:560px}
   #map{height:380px}
+  .brand .en,.toolbar nav a .en{display:none}
+  .toolbar nav a{padding:0 .8rem}
+  .hero .inner{padding-block:1.75rem 2rem}
 }
+@media (max-width:380px){
+  .brand{padding-right:.5rem}
+  .toolbar nav a{padding:0 .6rem;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header class="toolbar pad">
+  <div class="inner">
+    <a class="brand" href="./"><i aria-hidden="true"></i>강정 <span class="en" lang="en">GANGJEONG</span></a>
+    <nav aria-label="사이트 Site">
+      <a href="./" aria-current="page">달력 <span class="en" lang="en">Calendar</span></a>
+      <a class="archive" href="research/">연구 자료실 <span class="en" lang="en">Research Archive</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero pad">
+  <div class="inner">
     <p class="village">생명평화강정마을 · Gangjeong Village, Jeju</p>
     <h1>강정마을 공동체 달력 <span class="en" lang="en">Gangjeong Community Calendar</span></h1>
     <p class="lead">강정마을의 일정, 모임, 행사를 한곳에. 누구나 구독하고 일정을 제출할 수 있습니다.<br><span lang="en">Events, meetings, and actions in Gangjeong Village. Anyone can subscribe or submit an event.</span></p>
-  </header>
+  </div>
+</div>
 
+<div class="pad"><main class="wrap inner">
   <section aria-labelledby="h-daily">
     <h2 id="h-daily">매일 <span class="en" lang="en">Every day</span></h2>
     <ol class="daily">
@@ -127,8 +186,14 @@ footer{color:var(--mute);font-size:15px;padding-top:.5rem}
     </div>
   </section>
 
-  <footer>생명평화강정마을 · Gangjeong Village Peace and Life Movement</footer>
-</div>
+</main></div>
+
+<footer class="pad">
+  <div class="inner">
+    <span>생명평화강정마을 · <span lang="en">Gangjeong Village Peace and Life Movement</span></span>
+    <a href="research/">연구 자료실 · <span lang="en">Research Archive</span></a>
+  </div>
+</footer>
 <script>
 (function(){
   var ID = "13539d9d3ed2b9c962a01c9f2ee1b8a127cf785b4903d718b95bf68abfbd3a63@group.calendar.google.com";
