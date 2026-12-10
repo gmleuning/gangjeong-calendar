@@ -1,0 +1,149 @@
+[
+ {
+  "id": "gureombi",
+  "ko": "구럼비",
+  "en": "Gureombi",
+  "description_ko": "강정 해안의 구럼비 바위와 그 파괴, 그리고 그것을 지키려 한 사람들에 관한 연구.",
+  "description_en": "Work on the Gureombi rock at Gangjeong's shore, its destruction, and those who tried to protect it."
+ },
+ {
+  "id": "gangjeong-history",
+  "ko": "강정 역사",
+  "en": "Gangjeong History",
+  "description_ko": "강정 마을의 역사와 해군기지 건설에 맞선 2007년 이후의 투쟁에 관한 연구.",
+  "description_en": "Work on Gangjeong village's history and the struggle against the naval base since 2007."
+ },
+ {
+  "id": "4-3",
+  "ko": "4·3",
+  "en": "4·3",
+  "description_ko": "1947–1954년 제주 4·3과 그 기억, 진상규명에 관한 연구.",
+  "description_en": "Research on the Jeju April Third events of 1947–1954, their memory and the search for truth."
+ },
+ {
+  "id": "jeju-history",
+  "ko": "제주 역사",
+  "en": "Jeju History",
+  "description_ko": "제주의 탐라 시대부터 근현대까지의 역사, 4·3과 그 기억을 다룬 연구.",
+  "description_en": "Scholarship on Jeju's past from Tamna to the present, including 4·3 and its memory."
+ },
+ {
+  "id": "shamanism",
+  "ko": "무속",
+  "en": "Shamanism",
+  "description_ko": "제주의 무속, 신화, 굿과 신당에 관한 연구.",
+  "description_en": "Studies of Jeju shamanism: its myths, rituals (gut) and shrines."
+ },
+ {
+  "id": "haenyeo",
+  "ko": "해녀",
+  "en": "Haenyeo",
+  "description_ko": "제주 해녀의 물질, 공동체, 신앙, 그리고 그 이미지에 관한 연구.",
+  "description_en": "Studies of Jeju's women divers: their work, communities, ritual life and representation."
+ },
+ {
+  "id": "peace-studies",
+  "ko": "평화학",
+  "en": "Peace Studies",
+  "description_ko": "평화, 비폭력, 갈등 전환과 평화의 섬 제주에 관한 연구.",
+  "description_en": "Research on peace, nonviolence, conflict transformation and Jeju as an 'island of peace'."
+ },
+ {
+  "id": "demilitarization",
+  "ko": "탈군사화",
+  "en": "Demilitarization",
+  "description_ko": "군사기지, 군사화, 그리고 이에 맞선 저항과 탈군사화 운동에 관한 연구.",
+  "description_en": "Work on military bases, militarization, and the movements that resist and undo them."
+ },
+ {
+  "id": "visual-studies",
+  "ko": "시각 연구",
+  "en": "Visual Studies",
+  "description_ko": "사진, 벽화, 공공미술 등 제주와 강정의 이미지에 관한 연구.",
+  "description_en": "Research on images of Jeju and Gangjeong: photography, murals and public art."
+ },
+ {
+  "id": "film-theory",
+  "ko": "영화 이론",
+  "en": "Film Theory",
+  "description_ko": "제주를 담은 영화와 영화 이론에 관한 연구.",
+  "description_en": "Film theory and studies of cinema that depicts Jeju."
+ },
+ {
+  "id": "tourism",
+  "ko": "관광",
+  "en": "Tourism",
+  "description_ko": "관광과 개발이 제주의 장소와 삶에 미친 영향에 관한 연구.",
+  "description_en": "Studies of tourism and development and their effects on Jeju's places and lives."
+ },
+ {
+  "id": "gender-studies",
+  "ko": "젠더 연구",
+  "en": "Gender Studies",
+  "description_ko": "제주와 한국의 젠더, 여성의 노동과 삶에 관한 연구.",
+  "description_en": "Research on gender and on women's work and lives in Jeju and Korea."
+ },
+ {
+  "id": "decolonization",
+  "ko": "탈식민화",
+  "en": "Decolonization",
+  "description_ko": "식민주의의 유산과 탈식민적 실천에 관한 연구.",
+  "description_en": "Work on the legacies of colonialism and on decolonial practice."
+ },
+ {
+  "id": "critical-theory",
+  "ko": "비판이론",
+  "en": "Critical Theory",
+  "description_ko": "자료실의 연구를 읽는 데 쓰이는 비판이론의 텍스트.",
+  "description_en": "Critical theory texts that inform how the archive's research is read."
+ },
+ {
+  "id": "philosophy",
+  "ko": "철학",
+  "en": "Philosophy",
+  "description_ko": "장소, 현상학 등 자료실과 관련된 철학 텍스트.",
+  "description_en": "Philosophical texts relevant to the archive, including on place and phenomenology."
+ },
+ {
+  "id": "korean-history",
+  "ko": "한국사",
+  "en": "Korean History",
+  "description_ko": "",
+  "description_en": ""
+ },
+ {
+  "id": "space-and-place",
+  "ko": "공간과 장소",
+  "en": "Space and Place",
+  "description_ko": "",
+  "description_en": ""
+ },
+ {
+  "id": "korean-popular-culture",
+  "ko": "한국 대중문화",
+  "en": "Korean Popular Culture",
+  "description_ko": "",
+  "description_en": ""
+ },
+ {
+  "id": "social-movements",
+  "ko": "사회운동",
+  "en": "Social Movements",
+  "description_ko": "",
+  "description_en": ""
+ },
+ {
+  "id": "cultural-heritage",
+  "ko": "문화유산",
+  "en": "Cultural Heritage",
+  "description_ko": "",
+  "description_en": ""
+ },
+ {
+  "id": "environment",
+  "ko": "환경",
+  "en": "Environment",
+  "description_ko": "",
+  "description_en": ""
+ }
+]
