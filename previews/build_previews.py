@@ -82,14 +82,12 @@ h1 .en{display:block;font-size:.46em;font-weight:500;line-height:1.15;margin-top
 .wrap{display:grid;gap:3.75rem;padding-block:.5rem 3rem}
 section{min-width:0}
 
-/* section headers: each a different piece of the yellow cloth (img/banner-N.webp), drawn with
-   border-image: its frayed top, ends and hanging bottom edge keep their size, the middle stretches. */
-h2{display:block;font-size:29px;font-weight:400;line-height:1.25;margin:0 0 calc(var(--bb) + 1.4rem);padding:.85rem 1.4rem .75rem;
+/* section headers: the strip of yellow cloth (img/banner-N.webp), fitted to each header with its own
+   bottom edge and drawn whole. */
+h2{display:block;font-size:29px;font-weight:400;line-height:1.25;margin:0 0 1.6rem;padding:.8rem 1.5rem .75rem;
   letter-spacing:.01em;position:relative;isolation:isolate}
 h2 .en{font-size:.6em;font-weight:500;margin-left:.6em;letter-spacing:.06em;text-transform:uppercase}
-h2::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--bt));bottom:calc(-1 * var(--bb));z-index:-1;
-  border:solid transparent;border-width:var(--bt) var(--bs) var(--bb);
-  border-image:var(--src) var(--st) var(--ss) var(--sb) fill / var(--bt) var(--bs) var(--bb) / 0 stretch}
+h2::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--src) center/100% 100% no-repeat}
 %BANNERS%
 
 .daily{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
@@ -144,19 +142,23 @@ footer .inner{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space
 }
 """
 
-banner_css, narrow_css = [], []
-for key, out, scale in (("banners", banner_css, 2.2), ("banners-narrow", narrow_css, 2.4)):
-    for n, c in cuts[key].items():
-        st, sb, ss = c["top"] + 4, c["bottom"] + 4, c["side"] + 6    # slices in source px, drawn at 1/scale
-        f = "" if key == "banners" else "-narrow"
-        out.append(f"section:nth-of-type({n}) h2{{--src:url(../img/banner-{n}{f}.webp);--st:{st};--sb:{sb};--ss:{ss};"
-                   f"--bt:{st / scale:.1f}px;--bb:{sb / scale:.1f}px;--bs:{ss / scale:.1f}px}}")
-banner_css.append("@media (max-width:760px){\n  " + "\n  ".join(narrow_css) + "\n}")
+banner_css = [f"section:nth-of-type({n}) h2{{--src:url(../img/banner-{n}.webp)}}" for n in cuts["banners"]]
+banner_css.append("@media (max-width:760px){" + "".join(
+    f"section:nth-of-type({n}) h2{{--src:url(../img/banner-{n}-narrow.webp)}}" for n in cuts["banners"]) + "}")
 CSS = CSS.replace("%BANNERS%", "\n".join(banner_css))
 INK_SEL = {"village": ".village", "archive": ".toolbar a.archive", "btn-1": "#sub-google", "btn-2": "#sub-webcal",
            "btn-3": ".actions .btn:nth-child(3)", "copy": "#copy", "v-agenda": "#v-agenda", "v-week": "#v-week",
            "v-month": "#v-month", "l-ko": "#l-ko", "l-en": "#l-en", "archive-narrow": "@media (max-width:760px){.toolbar a.archive"}
 CSS += "".join(f"{INK_SEL[k]}{{--src:url(../img/ink-{k}.webp)}}" + ("}" if k == "archive-narrow" else "") + "\n" for k in cuts["ink"])
+
+
+def mark_live(b):
+    b = b.replace('<p class="village">', '<p class="village ink">')
+    b = b.replace('<a class="btn" ', '<a class="btn ink" ')
+    b = b.replace('<button type="button" id="copy">', '<button type="button" id="copy" class="ink">')
+    b = b.replace('<a class="archive" ', '<a class="archive ink" ')
+    b = b.replace('<h2 id="h-cal" style="margin:0">', '<h2 id="h-cal">')
+    return b
 
 
 def mark(b):
@@ -172,3 +174,11 @@ def mark(b):
 page = head + "<style>" + CSS + "</style>" + mark(body)
 (ROOT / "previews" / "c-gauze.html").write_text(page, encoding="utf-8")
 print("wrote previews/c-gauze.html")
+
+# --publish: the same page as the live index.html (asset paths from the root). Running this again on the
+# published index.html gives the same result: the marking above only matches the original markup.
+import sys
+if "--publish" in sys.argv:
+    live = head + "<style>" + CSS.replace("../img/", "img/") + "</style>" + mark_live(body)
+    (ROOT / "index.html").write_text(live, encoding="utf-8")
+    print("wrote index.html")
