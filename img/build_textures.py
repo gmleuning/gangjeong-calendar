@@ -113,3 +113,37 @@ img.putalpha(Image.fromarray((alpha[150:bottom] * 255).astype(np.uint8)).filter(
 img = img.resize((2000, round(img.height * 2000 / img.width)), Image.LANCZOS)
 img.save(OUT / "edge.webp", quality=85, method=6)
 print("edge.webp", img.size)
+
+# --- band ends: the outline of a whole strip of the yellow cloth (061552184, lying on the gauze), as
+# alpha masks for the section-header bands: band-l.png and band-r.png are its real ends, band-m.png a
+# middle stretch mirrored onto itself so it repeats along any width. The strip lies a little off level;
+# it is straightened first, by a line fitted to its top edge.
+a = load(SRC / "PXL_20261210_061552184.jpg", reduce=2)
+m = np.clip((yellowness(a) - 30) / (65 - 30), 0, 1)
+ys, xs = np.where(m > .5)
+m = m[ys.min() - 20:ys.max() + 20, xs.min() - 20:xs.max() + 20]
+m = np.rot90(m, 1)                                         # now lying horizontal
+cols = np.arange(int(m.shape[1] * .15), int(m.shape[1] * .85))
+top = np.array([np.argmax(m[:, c] > .5) for c in cols])
+slope = np.polyfit(cols, top, 1)[0]
+im = Image.fromarray((m * 255).astype(np.uint8)).rotate(np.degrees(np.arctan(slope)), resample=Image.BICUBIC)
+m = np.asarray(im).astype(float) / 255
+ys, xs = np.where(m > .5)
+m = m[ys.min() - 4:ys.max() + 4, xs.min() - 4:xs.max() + 4]
+H = 240
+im = Image.fromarray((m * 255).astype(np.uint8)).resize((round(m.shape[1] * H / m.shape[0]), H), Image.LANCZOS)
+m = np.asarray(im)
+cap = H // 2
+
+
+def save_mask(arr, name):
+    out = Image.new("RGBA", (arr.shape[1], arr.shape[0]), (0, 0, 0, 0))
+    out.putalpha(Image.fromarray(arr))
+    out.save(OUT / name, optimize=True)
+    print(name, out.size)
+
+
+save_mask(m[:, :cap], "band-l.png")
+save_mask(m[:, -cap:], "band-r.png")
+mid = m[:, cap:-cap]
+save_mask(np.concatenate([mid, mid[:, ::-1]], 1), "band-m.png")
