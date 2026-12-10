@@ -1,18 +1,17 @@
 """Cut the calendar page's textures out of the source photos.
 
-  white.jpg        off-white gauze (the ground of the page), from the six yellow-on-white photos (06:15-06:16)
-  yellow.jpg       one large piece of the yellow cloth (061626974), folds evened out, in the flag's yellow
+  gauze.jpg        off-white gauze (the ground of the page), full resolution, from PXL_20261210_061600237
+  yellow.jpg       the yellow cloth for the header flap, full resolution, from PXL_20261210_061626974
   edge.webp        a real cut edge of that cloth, laid horizontal, for the header flap (061628475)
   banner-N.webp    the strip of cloth in PXL_20261210_083142071 (raw), fitted to each section header with a
                    different bottom edge (banner-N-narrow.webp for phones)
   ink-*.webp       the two printed blocks (button example.png, 20261210_170053.png), fitted to each black square
   cuts.json        the border-image slice sizes of the banners and ink pieces, for previews/build_previews.py
 
-white.jpg repeats without seams: no photo has one area big enough to fill a page, so it is stitched
-from many small patches on a wrapping grid.
+Every texture is cut at the photo's own resolution and drawn at 2x or 3x pixel density.
 
 Run from the repository root:  python3 img/build_textures.py
-Needs Pillow, numpy and rawpy.
+Needs Pillow and numpy.
 """
 import pathlib
 import numpy as np
@@ -77,22 +76,39 @@ def collect(photos, keep, patch, stride, reduce=1, min_frac=.995):
     return found
 
 
-# --- white gauze: the photos are underexposed; lift to a warm off-white and calm the weave so text reads
-white = collect(NEW, lambda a: (yellowness(a) < 18) & (a.mean(2) > 140), 256, 96, reduce=2)
-quilt(white, 256, 192, 6, OFF_WHITE, .45, "white.jpg")
+COVER = SRC / "PXL_20261210_083142071.RAW-01.COVER.jpg"   # the strip on the gauze, full resolution (6144 x 8160)
 
-# --- yellow cloth, in the flag's yellow: one large piece from 061626974 (most of that frame is yellow).
-# Folds and uneven light are taken out by dividing by a heavily blurred copy; weave and specks stay.
+
+def low_light(a, k=16, r=12):
+    """The light falling across a big photo: shrink, blur, grow back."""
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    small = im.resize((max(1, im.width // k), max(1, im.height // k)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(r))
+    return np.asarray(small.resize(im.size, Image.BILINEAR)).astype(np.float32)
+
+
+# --- white gauze: the gauze around the yellow piece in PXL_20261210_061600237, the sharpest weave in the
+# photos, at full resolution: the band above the piece and the column to its left (turned), stacked into one
+# 3072 x 1000 tile, drawn at half size (2x). Only the uneven light is evened out; the weave keeps its
+# contrast. Rows are joined with a plain cut: a cross-fade would double the threads.
+g = load(SRC / "PXL_20261210_061600237.jpg")
+top = g[0:480, 0:3072]
+left = np.rot90(g[300:3372, 0:520], 1)[:, :3072]
+a = np.concatenate([top, left], 0)
+a = a / np.maximum(low_light(a, k=8, r=10), 1)
+a = np.clip((a - a.reshape(-1, 3).mean(0)) * 230 / a.reshape(-1, 3).mean() * .62 + OFF_WHITE, 0, 255)
+img = Image.fromarray(a.astype(np.uint8))
+img.save(OUT / "gauze.jpg", quality=78, optimize=True, progressive=True)
+print("gauze.jpg", img.size)
+
+# --- yellow for the header flap: one large piece of the yellow cloth (061626974) at full resolution, in
+# the flag's yellow. Only the uneven light is evened out; weave, creases and specks stay as photographed.
 a = load(SRC / "PXL_20261210_061626974.jpg")[300:3500, 700:3072]
-blur = np.asarray(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(70))).astype(np.float32)
-flat = a / np.maximum(blur, 1) * blur.reshape(-1, 3).mean(0)
-m_s, s_s = flat.reshape(-1, 3).mean(0), flat.reshape(-1, 3).std(0)
-flat = (flat - m_s) * .75 + FLAG_YELLOW
-img = Image.fromarray(np.clip(flat, 0, 255).astype(np.uint8))
-img = img.resize((1600, round(img.height * 1600 / img.width)), Image.LANCZOS)
+a = a / np.maximum(low_light(a, k=8, r=12), 1)
+a = np.clip((a / a.reshape(-1, 3).mean(0)) * FLAG_YELLOW, 0, 255)
+img = Image.fromarray(a.astype(np.uint8))
 img.save(OUT / "yellow.jpg", quality=80, optimize=True, progressive=True)
-print("yellow.jpg", img.size, "(one piece; does not tile)")
-YEL_MEAN = np.asarray(img).reshape(-1, 3).astype(float).mean(0)     # the edge is matched to this exactly
+print("yellow.jpg", img.size)
+YEL_MEAN = np.asarray(img).reshape(-1, 3).astype(float).mean(0)     # the edges are matched to this exactly
 YEL_STD = np.asarray(img).reshape(-1, 3).astype(float).std(0)
 
 # --- edge: the right-hand edge of the strip in 061628475 (yellow left, gauze right), turned so the
@@ -108,7 +124,7 @@ rows = np.where(alpha.mean(1) > .002)[0]
 bottom = min(band.shape[0], rows.max() + 20)
 img = Image.fromarray(rgb[150:bottom].astype(np.uint8)).convert("RGBA")
 img.putalpha(Image.fromarray((alpha[150:bottom] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.7)))
-img = img.resize((2000, round(img.height * 2000 / img.width)), Image.LANCZOS)
+img = img.resize((4000, round(img.height * 4000 / img.width)), Image.LANCZOS)          # shown at 2000px: 2x
 img.save(OUT / "edge.webp", quality=85, method=6)
 print("edge.webp", img.size)
 
@@ -218,14 +234,12 @@ def save_rgba(x, name):
     img.save(OUT / name, quality=86, method=6)
 
 
-# --- yellow: the strip of cloth in PXL_20261210_083142071 (the camera's raw file), laid horizontal with
+# --- yellow: the strip of cloth in PXL_20261210_083142071 (full-resolution photo), laid horizontal with
 # its real ends. Each section header gets it lengthened through the middle to the header's proportions,
 # from different stretches and either long edge at the bottom, so no two bottom fringes are the same.
-import rawpy
-raw = rawpy.imread(str(SRC / "PXL_20261210_083142071.RAW-02.ORIGINAL.dng"))
-a = raw.postprocess(use_camera_wb=True, output_bps=8).astype(np.float32)
+a = load(COVER, reduce=2)[150:4050, 850:2150]                       # half of full resolution: still 4x the page
 yv = boxblur(yellowness(a), 1)
-cl, bg_y = np.percentile(yv, 95), np.median(yv)
+cl, bg_y = np.percentile(yv, 95), np.percentile(yv, 3)
 al = np.clip((yv - bg_y - .35 * (cl - bg_y)) / (.35 * (cl - bg_y)), 0, 1)
 bgc = np.median(a[al < .02], 0)
 ys, xs = np.where(al > .5)
@@ -239,7 +253,8 @@ pad = 6
 a = a[ys.min() - pad:ys.max() + pad, xs.min() - pad:xs.max() + pad]
 al = al[ys.min() - pad:ys.max() + pad, xs.min() - pad:xs.max() + pad]
 a = decontaminate(a, al, bgc, np.median(a[al > .98], 0))
-a = recolour(a, al > .98, FLAG_YELLOW, YEL_STD)
+a = a / np.maximum(low_light(a * (al[..., None] > .98) + (al[..., None] <= .98) * np.median(a[al > .98], 0)), 1) * YEL_MEAN
+a = np.clip(a, 0, 255)
 STRIP = np.rot90(np.dstack([a, al]), 1)                                  # lying down
 print("strip", STRIP.shape[1], "x", STRIP.shape[0])
 
@@ -257,7 +272,7 @@ for n, sizes in BANNERS.items():
             s = s[:, ::-1]
         b = to_aspect(s, w / h, r)
         name = f"banner-{n}{'' if kind == 'wide' else '-narrow'}.webp"
-        save_rgba(resize_rgba(b, w * 2, h * 2), name)
+        save_rgba(resize_rgba(b, w * 3, h * 3), name)                     # 3x the CSS size
         cuts["banners"][n][kind] = {"w": w, "h": h}
 print("banner-*.webp", len(BANNERS), "headers x 2")
 
@@ -289,7 +304,7 @@ INK = {   # box: its size in CSS px (from the preview at 1280 and 390 wide); dra
 }
 for n, (key, (w, h)) in enumerate(INK.items()):
     b = to_aspect(BLOCKS[n % 2], w / h, np.random.default_rng(100 + n))
-    save_rgba(resize_rgba(b, w * 2, h * 2), f"ink-{key}.webp")
+    save_rgba(resize_rgba(b, w * 3, h * 3), f"ink-{key}.webp")
     cuts["ink"][key] = {"w": w, "h": h}
 print("ink-*.webp", len(INK), "blocks")
 
