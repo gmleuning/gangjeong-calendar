@@ -79,6 +79,8 @@
   .coll .entry .a, .coll .entry .a a { color:var(--grey); }
   .coll .entry .t { font-weight:bold; }
   .cite { border:1px solid var(--rule); padding:8px; margin-top:14px; max-width:680px; overflow:hidden; }
+  .statement-box { margin-top:0; }
+  .statement-box li { line-height:1.45; }
   .box .acc { font-size:13px; letter-spacing:.5px; }
   .cite button { float:right; font-size:11px; }
   .empty { color:var(--grey); }
@@ -132,7 +134,6 @@
   <main id="main"></main>
   <aside>
     <div class="hilinks">
-      <a href="#" id="requestLink2" data-i18n="requestShort">열람 신청</a> |
       <a href="#/guide" id="guideLink" data-i18n="guide">번역 안내</a> |
       <a href="#" id="contactLink" data-i18n="contact">연락</a>
     </div>
@@ -1164,27 +1165,27 @@ function itemHTML(it) {
   const label = ab.translated ? statusLabel(it.translation_status) : "";
   return `<div class="item">
     <div><a class="t" href="#/item/${esc(it.id)}">${esc(title(it))}</a> <span class="a">${authorLinks(it)}</span></div>
-    <div class="v">${esc(it.published_in || "")}${it.year ? ", " + esc(it.year) : ""}</div>
+    <div class="v">${esc([it.published_in, it.year].filter(x => x !== "" && x != null).join(", "))}</div>
     ${ab.text ? `<div class="d">${esc(clip(ab.text, 320))}${label ? ` <span class="mt">(${esc(label)})</span>` : ""}</div>` : ""}
     ${(it.collections||[]).length ? `<div class="tags">${colLinks(it)}</div>` : ""}
   </div>`;
 }
 function statementHTML() {
-  const form = CONFIG.formUrl ? `<a href="${esc(CONFIG.formUrl)}" target="_blank" rel="noopener"><b>${esc(t("request"))} →</b></a>` : "";
-  return `<div class="statement"><p>${esc(t("statement1"))}</p><p>${esc(t("statement2"))} ${form}</p></div>`;
+  const form = CONFIG.formUrl ? ` <a href="${esc(CONFIG.formUrl)}" target="_blank" rel="noopener"><b>${esc(t("request"))} →</b></a>` : "";
+  return `<div class="box statement-box"><ul><li>${esc(t("statement1"))}</li><li>${esc(t("statement2"))}${form}</li></ul></div>`;
 }
 function groupLabel(date) {
   const today = new Date().toISOString().slice(0, 10);
   return date === today ? t("today") : date;
 }
-function listHTML(list, heading, page, baseHash) {
+function listHTML(list, heading, page, baseHash, noGroups) {
   if (!list.length) return `${heading}<p class="empty">${esc(t("noResults"))}</p>`;
   const pages = Math.ceil(list.length / CONFIG.perPage);
   page = Math.min(Math.max(1, page), pages);
   const slice = list.slice((page - 1) * CONFIG.perPage, page * CONFIG.perPage);
   let html = heading, last = null;
   for (const it of slice) {
-    if (it.added !== last) { html += `<div class="group"><span class="dots">.....</span><br>${esc(groupLabel(it.added))}</div>`; last = it.added; }
+    if (!noGroups && it.added !== last) { html += `<div class="group"><span class="dots">.....</span><br>${esc(groupLabel(it.added))}</div>`; last = it.added; }
     html += itemHTML(it);
   }
   if (pages > 1) {
@@ -1198,8 +1199,46 @@ function listHTML(list, heading, page, baseHash) {
 }
 function byAdded(a, b) { return (b.added || "").localeCompare(a.added || "") || a.id.localeCompare(b.id); }
 
+/* Home list: a mix that changes once a day (Korean date), the same for everyone that day.
+   Each slot draws a group by weight; an item counts in the first group it belongs to.
+   When a group runs out, its slots fall to the random group. */
+const HOME_MIX = [
+  { w: 40, cols: ["gangjeong-history"] },
+  { w: 10, cols: ["haenyeo", "jeju-history", "shamanism"] },
+  { w: 20, cols: ["demilitarization", "peace-studies"] },
+  { w: 30, cols: null }                       // anything
+];
+function seededRandom(seedText) {
+  let h = 1779033703 ^ seedText.length;
+  for (let i = 0; i < seedText.length; i++) { h = Math.imul(h ^ seedText.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+  let a = h >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = (t + Math.imul(t ^ t >>> 7, 61 | t)) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+let HOME_CACHE = null;
+function dailyMix() {
+  const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // KST date
+  if (HOME_CACHE && HOME_CACHE.day === day && HOME_CACHE.n === ITEMS.length) return HOME_CACHE.list;
+  const rnd = seededRandom("gangjeong-" + day);
+  const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  const pools = HOME_MIX.map(() => []);
+  for (const it of [...ITEMS].sort((a, b) => a.id.localeCompare(b.id))) {
+    const g = HOME_MIX.findIndex(m => m.cols && (it.collections || []).some(c => m.cols.includes(c)));
+    (g >= 0 ? pools[g] : pools[pools.length - 1]).push(it);
+  }
+  pools.forEach(shuffle);
+  const total = HOME_MIX.reduce((s, m) => s + m.w, 0), out = [];
+  while (out.length < ITEMS.length) {
+    let r = rnd() * total, g = 0;
+    while (r >= HOME_MIX[g].w) { r -= HOME_MIX[g].w; g++; }
+    if (!pools[g].length) g = pools[pools.length - 1].length ? pools.length - 1 : pools.findIndex(p => p.length);
+    if (g < 0) break;
+    out.push(pools[g].shift());
+  }
+  HOME_CACHE = { day, n: ITEMS.length, list: out };
+  return out;
+}
 function renderHome(page) {
-  $("#main").innerHTML = statementHTML() + listHTML([...ITEMS].sort(byAdded), "", page, "#");
+  $("#main").innerHTML = listHTML(dailyMix(), "", page, "#", true);
 }
 function renderSearch(q, page) {
   $("#q").value = q;
@@ -1298,12 +1337,12 @@ function boxHTML(heading, rows) {
 // On an item page: accession number, the item's collections and its tags. Elsewhere: all collections with counts.
 function renderSidebar(it) {
   if (it) {
-    $("#side").innerHTML =
+    $("#side").innerHTML = statementHTML() +
       boxHTML(t("accession"), [`<span class="acc">${esc(it.id)}</span>`]) +
       boxHTML(t("collectionsBox"), (it.collections||[]).map(x => `<a href="#/collection/${encodeURIComponent(x)}">${esc(colName(x))}</a>`));
   } else {
     const counts = countsOf("collections");
-    $("#side").innerHTML = boxHTML(t("collectionsBox"),
+    $("#side").innerHTML = statementHTML() + boxHTML(t("collectionsBox"),
       COL_LIST.map(c => `<a href="#/collection/${esc(c.id)}">${esc(c[LANG])}</a> <span class="n">${counts[c.id] || 0}</span>`));
   }
 }
@@ -1314,7 +1353,7 @@ function applyChrome() {
   $("#q").placeholder = t("searchPh");
   const set = (sel, url) => { const a = $(sel); if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } };
   $("#mainSiteLink").href = CONFIG.mainSite;
-  set("#requestLink", CONFIG.formUrl); set("#requestLink2", CONFIG.formUrl);
+  set("#requestLink", CONFIG.formUrl); 
   if (CONFIG.contact) $("#contactLink").href = CONFIG.contact;
 }
 
