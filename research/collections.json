@@ -145,5 +145,12 @@
   "en": "Environment",
   "description_ko": "",
   "description_en": ""
+ },
+ {
+  "id": "korean-language",
+  "ko": "한국어 자료",
+  "en": "Korean Language Texts",
+  "description_ko": "한국어로 쓰인 자료. 다른 컬렉션과 함께 붙는 언어 구분입니다.",
+  "description_en": "Texts written in Korean. A language grouping that sits alongside each item's subject collections."
  }
 ]
