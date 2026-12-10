@@ -1,0 +1,34 @@
+/* Shared by the calendar (index.html) and the research archive (research/index.html):
+   the movement's yellow and the site toolbar. Set --tb-max on a page to align the toolbar with its content. */
+:root{ --yellow:#ffd400; --black:#111; }
+.toolbar{position:sticky;top:0;z-index:10;background:var(--black);color:#fff;border-bottom:4px solid var(--yellow);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.3;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.toolbar *{border-radius:0}
+.toolbar .tb{display:flex;align-items:stretch;max-width:var(--tb-max,62rem);margin:0 auto;min-height:52px}
+.toolbar a{text-decoration:none}
+.toolbar .brand{display:flex;align-items:center;gap:.5rem;margin-right:auto;padding-right:1rem;color:#fff;font-weight:900;font-size:17px;letter-spacing:.02em;white-space:nowrap;background:none}
+.toolbar .brand:hover{background:none;color:var(--yellow)}
+.toolbar .brand i{display:block;width:14px;height:14px;background:var(--yellow);flex:none}
+.toolbar .en{font-weight:400;color:#bbb}
+.toolbar .brand .en{font-weight:500;font-size:14px;letter-spacing:.08em}
+.toolbar nav{display:flex;align-items:stretch}
+.toolbar nav a{display:flex;align-items:center;gap:.4rem;padding:0 1rem;color:#fff;font-weight:700;font-size:15px;white-space:nowrap;border-left:1px solid #333}
+.toolbar nav a:hover{background:var(--yellow);color:var(--black)}
+.toolbar nav a:hover .en{color:var(--black)}
+.toolbar nav a[aria-current="page"]{color:var(--yellow);box-shadow:inset 0 -4px 0 var(--yellow)}
+.toolbar nav a.archive{background:var(--yellow);color:var(--black)}
+.toolbar nav a.archive .en{color:var(--black)}
+.toolbar nav a.archive:hover{background:#fff}
+.toolbar nav a.archive[aria-current="page"]{box-shadow:inset 0 -4px 0 var(--black)}
+.toolbar :focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+/* phones: drop the brand's English and shorten the nav's English so both languages still fit */
+.toolbar .short{display:none}
+@media (max-width:760px){
+  .toolbar .brand .en{display:none}
+  .toolbar nav a{padding:0 .75rem;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;font-size:14px}
+  .toolbar nav a .en{font-size:12px;line-height:1.2}
+  .toolbar .long{display:none}
+  .toolbar .short{display:inline}
+}
+@media (max-width:340px){ .toolbar .brand{padding-right:.4rem} .toolbar nav a{padding:0 .5rem} }
