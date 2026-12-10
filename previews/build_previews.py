@@ -1,7 +1,7 @@
-"""Build the two design previews from the live index.html, so their markup stays the calendar's own.
+"""Build the design preview from the live index.html, so its markup stays the calendar's own.
 
-  previews/a-one-cloth.html     the page is one piece of yellow cloth, printed in ink; frays out at the bottom
-  previews/b-strips-on-ink.html the page is printed ink; each section is a separate strip of frayed cloth
+  previews/c-gauze.html   off-white gauze ground; yellow cloth for the header flap and the section-header
+                          banners; everything black is the flag's screen-print ink, with its slight bleed
 
 Run from the repository root:  python3 previews/build_previews.py
 """
@@ -12,176 +12,168 @@ src = (ROOT / "index.html").read_text(encoding="utf-8")
 head, rest = src.split("<style>", 1)
 _, body = rest.split("</style>", 1)
 
-# Rough print edges: displace the edges of ink blocks a few pixels, like screen-print ink on cloth.
+# The flag's lettering is a heavy condensed grotesque: Oswald is the closest match on Google Fonts.
+# The flag has no Korean, so Korean headings fall through to Do Hyeon: heavy and condensed like Oswald.
+head = head.replace(
+    'family=Noto+Sans+KR:wght@400;500;700;900&display=swap',
+    'family=Noto+Sans+KR:wght@400;500;700&family=Oswald:wght@600;700&family=Do+Hyeon&display=swap')
+
+# Print: the ink's edge is slightly rough (displacement) and bleeds into the cloth (two soft halos,
+# the outer one a little green-grey like the flag's). No offset shadow.
 SVG = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
-    <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="4"/>
-    <feDisplacementMap in="SourceGraphic" scale="3.5"/>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.2"/>
   </filter>
 </svg>
 '''
 
-COMMON = r'''
+CSS = r'''
 :root{
-  --cloth:url(../img/cloth.jpg); --ink:url(../img/ink.jpg); --inkf:url(../img/ink-field.jpg); --fray:url(../img/fray.webp);
-  --k:#1f1e1b;          /* ink, sampled from the banner photo: used where an image can't be */
-  --y:#ebd35f;          /* cloth yellow, sampled from the banner photo */
-  --mute:#3f3923;
+  --white:url(../img/white.jpg); --yellow:url(../img/yellow.jpg); --ink:url(../img/ink.jpg);
+  --edge:url(../img/edge.webp); --patch:url(../img/patch.png);
+  --k:#22211e;          /* ink, sampled from the flag: used where an image can't be */
+  --paper:#f1eee6;      /* the gauze's off-white */
+  --y:#ebd35f;          /* the flag's yellow */
+  --mute:#4d4a42;
+  --bleed:drop-shadow(0 0 .6px rgba(28,28,24,.85)) drop-shadow(.5px .7px 1.4px rgba(62,66,42,.38));      /* squares, rules */
+  --bleed-type:drop-shadow(0 0 .35px rgba(28,28,24,.8)) drop-shadow(.4px .6px 1.1px rgba(62,66,42,.3)); /* type: keeps counters open */
   --f:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --disp:"Oswald","Do Hyeon","Noto Sans KR",sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box;border-radius:0}
+html{background:var(--paper) var(--white) 0 0/1152px}
 body{margin:0;color:var(--k);font:400 17px/1.65 var(--f);word-break:keep-all}
 a{color:var(--k);text-decoration-thickness:2px;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--k);outline-offset:2px;box-shadow:0 0 0 6px var(--y)}
+:focus-visible{outline:3px solid var(--k);outline-offset:2px}
 .pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .inner{max-width:62rem;margin:0 auto}
 
-/* printed ink: text filled with the photographed ink, multiplied into the cloth so the weave shows through */
-.print,h1,h2,.daily .t{background:var(--k) var(--inkf) 0 0/576px;-webkit-background-clip:text;background-clip:text;color:transparent;mix-blend-mode:multiply}
-/* ink blocks: the ink photo behind, with rough edges */
-.inkblock{position:relative;isolation:isolate;color:var(--y)}
-.inkblock::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--k) var(--inkf) 0 0/576px;filter:url(#rough)}
+/* printed type: the flag's face, filled with its ink, bleeding a little into the cloth */
+.print,h1,h2 .p,.daily .t,.toolbar .brand{font-family:var(--disp);font-weight:700;
+  background:var(--k) var(--ink) 0 0/576px;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:var(--bleed-type)}
+h1 .en,h2 .en{font-family:var(--disp)}
+h2{font-family:var(--disp);font-weight:700}
+/* printed squares: ink blocks with a rough edge and the same bleed; text knocked out to the cloth */
+.ink{position:relative;isolation:isolate;color:var(--paper);background:none;border:0}
+.ink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--k) var(--ink) 0 0/576px;
+  filter:url(#rough) var(--bleed)}
+.rule{position:relative}
+.rule::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--k) var(--ink) 0 0/576px;filter:url(#rough) var(--bleed)}
 
-/* toolbar: a printed ink band */
-.toolbar{position:sticky;top:0;z-index:10;background:var(--k) var(--inkf) 0 0/576px;color:var(--y);
-  font-family:var(--f);line-height:1.3;box-shadow:0 2px 0 rgba(0,0,0,.25);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.toolbar .tb{display:flex;align-items:stretch;max-width:62rem;margin:0 auto;min-height:52px}
+/* top bar: white gauze, printed */
+.toolbar{position:sticky;top:0;z-index:10;background:var(--paper) var(--white) 0 0/1152px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));line-height:1.3}
+.toolbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--k) var(--ink) 0 0/576px;filter:url(#rough) var(--bleed)}
+.toolbar .tb{display:flex;align-items:center;gap:.5rem;max-width:62rem;margin:0 auto;min-height:58px}
 .toolbar a{text-decoration:none}
-.toolbar .brand{display:flex;align-items:center;gap:.5rem;margin-right:auto;padding-right:1rem;color:var(--y);font-weight:900;font-size:17px;white-space:nowrap}
-.toolbar .brand i{display:block;width:16px;height:16px;background:var(--cloth) center/400px;flex:none}
-.toolbar .en{font-weight:400;opacity:.75}
-.toolbar .brand .en{font-weight:500;font-size:14px;letter-spacing:.08em}
-.toolbar nav{display:flex;align-items:stretch}
-.toolbar nav a{display:flex;align-items:center;gap:.4rem;padding:0 1rem;color:var(--y);font-weight:700;font-size:15px;white-space:nowrap}
-.toolbar nav a[aria-current="page"]{box-shadow:inset 0 -4px 0 var(--y)}
-.toolbar nav a.archive{background:var(--cloth) center/800px;color:var(--k)}
-.toolbar nav a.archive .en{opacity:.8}
-.toolbar nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.toolbar :focus-visible{outline:3px solid var(--y);outline-offset:-3px;box-shadow:none}
+.toolbar .brand{display:flex;align-items:center;gap:.45rem;margin-right:auto;font-size:22px;letter-spacing:.01em;white-space:nowrap}
+.toolbar .brand i{display:none}
+.toolbar .brand .en{font-size:17px;letter-spacing:.06em}
+.toolbar nav{display:flex;align-items:center;gap:.5rem}
+.toolbar nav a{display:flex;align-items:center;gap:.4rem;padding:.45rem .8rem;color:var(--k);font-weight:700;font-size:15px;white-space:nowrap}
+.toolbar nav a .en{font-weight:400}
+.toolbar nav a[aria-current="page"]{position:relative}
+.toolbar nav a[aria-current="page"]::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.1rem;height:3px;background:var(--k) var(--ink) 0 0/576px;filter:url(#rough) var(--bleed)}
+.toolbar nav a.archive{color:var(--paper)}
 .toolbar .short{display:none}
 
-.village{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;padding:.25rem .6rem;margin:0}
-h1{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:.9rem 0 .8rem;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
-h1 .en{display:block;font-size:.46em;font-weight:700;margin-top:.4rem;letter-spacing:0}
+/* header flap: yellow cloth, full width, its cut edge hanging over the gauze.
+   edge.webp at 2000px wide: solid cloth rows 0-100, the rolled edge 100-180. The edge box shows rows 82-192. */
+.hero{position:relative;background:var(--y) var(--yellow) center top/1600px auto;margin-bottom:70px}
+.hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 28px);height:110px;pointer-events:none;
+  background:var(--edge) center bottom/max(2000px,100%) auto no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px);
+  filter:drop-shadow(0 1px 1.5px rgba(60,56,40,.25))}
+.hero .inner{padding-block:2.25rem 2.5rem;position:relative;z-index:1}
+.village{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;padding:.3rem .65rem;margin:0}
+h1{font-size:clamp(40px,8vw,76px);line-height:1;margin:.8rem 0 .7rem;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+h1 .en{display:block;font-size:.5em;margin-top:.35rem;letter-spacing:.02em}
 .lead{margin:0;max-width:44rem;font-size:18px}
-h2{font-size:26px;font-weight:900;margin:0 0 1rem;line-height:1.25;padding-bottom:.55rem;position:relative}
-h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--k) var(--ink) center/cover;filter:url(#rough)}
-h2 .en{font-weight:500;font-size:.72em;margin-left:.4em}
+
+.wrap{display:grid;gap:3.25rem;padding-block:.5rem 3rem}
 section{min-width:0}
 
-.daily{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
-.daily li{padding:1rem 1rem 1.1rem;min-width:0}
-.daily .t{font-size:34px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;background:none;color:var(--y);mix-blend-mode:normal}
-.daily .ko{font-weight:700;margin-top:.5rem}
-.daily .en{font-size:15px;line-height:1.4;opacity:.8}
+/* section headers: a band of the yellow cloth across the section, ending in the same cut edge as the flap.
+   edge.webp shown at 1000px wide: solid rows 0-50, the edge 50-90; the edge box shows rows 44-96. */
+h2{display:block;font-size:30px;line-height:1.1;margin:0 0 1.9rem;padding:.6rem .9rem .5rem;letter-spacing:.01em;text-transform:uppercase;
+  position:relative;isolation:isolate}
+h2 .en{font-size:.62em;margin-left:.45em;letter-spacing:.03em}
+h2::before{content:"";position:absolute;inset:0 0 6px;z-index:-1;background:var(--y) var(--yellow) var(--yx,0) var(--yy,0)/1600px auto}
+h2::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 12px);height:52px;z-index:-1;pointer-events:none;
+  background:var(--edge) center bottom/max(1000px,100%) auto no-repeat;   /* centred: never runs out */
+  -webkit-mask-image:linear-gradient(transparent,#000 6px);mask-image:linear-gradient(transparent,#000 6px);
+  filter:drop-shadow(0 1px 1px rgba(60,56,40,.22))}
+section:nth-of-type(2) h2{--yx:-500px;--yy:-300px} section:nth-of-type(3) h2{--yx:-900px;--yy:-700px}
+section:nth-of-type(4) h2{--yx:-200px;--yy:-1200px} section:nth-of-type(5) h2{--yx:-700px;--yy:-1600px}
 
-.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;justify-content:space-between;margin-bottom:1rem;padding-bottom:.55rem;position:relative}
-.bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--k) var(--ink) center/cover;filter:url(#rough)}
-.bar h2{padding:0}.bar h2::after{display:none}
-.seg{display:inline-flex;border:2px solid var(--k)}
-.seg button{font:700 15px var(--f);background:transparent;color:var(--k);border:0;padding:.4rem .8rem;cursor:pointer}
-.seg button+button{border-left:2px solid var(--k)}
-.seg button:hover{background:rgba(255,255,255,.35)}
-.seg button[aria-pressed="true"]{background:var(--k) var(--inkf) 0 0/576px;color:var(--y)}
-.frame{position:relative;border:3px solid var(--k);background:#fff;box-shadow:5px 5px 0 rgba(31,30,27,.35)}
+.daily{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.daily li{padding:.2rem 1rem .6rem;min-width:0;position:relative}
+.daily li+li::before{content:"";position:absolute;left:0;top:.4rem;bottom:.4rem;width:2px;background:var(--k) var(--ink) 0 0/576px;filter:url(#rough) var(--bleed)}
+.daily .t{font-size:46px;line-height:1.05;font-variant-numeric:tabular-nums}
+.daily .ko{font-weight:700;margin-top:.35rem}
+.daily .en{color:var(--mute);font-size:15px;line-height:1.4}
+
+/* the calendar's header band runs full width like the others; its view and language buttons sit under it */
+.bar{display:flex;flex-direction:column;align-items:flex-end;gap:0;margin-bottom:1rem}
+.bar h2{align-self:stretch;margin:0 0 1.9rem}
+.seg{display:inline-flex;gap:4px}
+.seg button{font:700 15px var(--f);color:var(--k);background:transparent;border:2px solid var(--k);padding:.38rem .8rem;cursor:pointer}
+.seg button:hover{background:rgba(235,211,95,.45)}
+.seg button[aria-pressed="true"]{color:var(--paper);border-color:transparent;position:relative;isolation:isolate}
+.seg button[aria-pressed="true"]::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--k) var(--ink) 0 0/576px;filter:url(#rough) var(--bleed)}
+.frame{position:relative;border:2px solid var(--k);background:#fff;box-shadow:0 0 1.5px rgba(28,28,24,.6)}
 .frame iframe{display:block;width:100%;border:0}
 #cal{height:640px}#map{height:480px}
 
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem}
-.btn{display:block;text-decoration:none;padding:.9rem 1rem;transition:transform .08s}
-.btn:hover{transform:translate(0,-2px)}
-.btn b{display:block;font-weight:900;color:var(--y)}
-.btn span{font-size:15px;color:var(--y);opacity:.85}
-.copy{display:flex;margin-top:1.25rem;min-width:0;border:2px solid var(--k)}
-.copy input{flex:1;min-width:0;font:14px ui-monospace,monospace;padding:.55rem .6rem;border:0;background:rgba(255,255,255,.7);color:var(--k)}
-.copy button{font:700 15px var(--f);border:0;background:var(--k) var(--inkf) 0 0/576px;color:var(--y);padding:.45rem 1rem;cursor:pointer}
+.btn{display:block;text-decoration:none;padding:.95rem 1.05rem}
+.btn b{display:block;font-weight:700;font-size:18px}
+.btn span{font-size:15px;opacity:.85}
+.btn:hover b,.btn:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.copy{display:flex;gap:6px;margin-top:1.1rem;min-width:0}
+.copy input{flex:1;min-width:0;font:14px ui-monospace,monospace;padding:.55rem .6rem;border:2px solid var(--k);background:rgba(255,255,255,.55);color:var(--k)}
+.copy button{font:700 15px var(--f);padding:.45rem 1rem;cursor:pointer}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 .two p{margin:0}
 .note{color:var(--mute);font-size:15px;margin:.75rem 0 0}
-footer .inner{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;padding-block:1.5rem 2rem;font-size:15px;color:var(--y)}
-footer a{color:var(--y)}
+footer{position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--k) var(--ink) 0 0/576px;filter:url(#rough) var(--bleed)}
+footer .inner{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;padding-block:1.4rem 2rem;font-size:15px}
 
 @media (max-width:760px){
-  .daily{grid-template-columns:1fr 1fr}
+  .daily{grid-template-columns:1fr 1fr;row-gap:1rem}
+  .daily li:nth-child(3)::before{display:none}
   .two{grid-template-columns:1fr}
   #cal{height:560px}#map{height:380px}
-  .toolbar .brand .en{display:none}
-  .toolbar nav a{padding:0 .75rem;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;font-size:14px}
+  .toolbar .brand{font-size:20px}.toolbar .brand .en{display:none}
+  .toolbar nav{gap:.35rem}
+  .toolbar nav a[aria-current="page"]::after{left:.55rem;right:.55rem;bottom:-.1rem}
+  .toolbar nav a{padding:.3rem .55rem;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;font-size:14px}
   .toolbar nav a .en{font-size:12px;line-height:1.2}
   .toolbar .long{display:none}.toolbar .short{display:inline}
-}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
-'''
-
-A = r'''
-/* A: one cloth. The cloth stays put behind the page (a fixed layer, which also works on iPhones). */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--cloth) center top/1600px auto var(--y)}
-.hero .inner{padding-block:2.5rem 1.5rem}
-.wrap{display:grid;gap:3rem;padding-block:1.5rem 2rem}
-/* the cloth ends: its frayed edge over the printed-ink footer.
-   fray.webp at 1600px wide: solid cloth in rows 0-100, threads in 100-225. The edge box shows rows 54-234,
-   so 46px of solid cloth (faded in over the page's cloth) and then the fringe, hanging into the footer. */
-footer{position:relative;background:var(--k) var(--inkf) 0 0/576px;margin-top:80px}
-footer::before{content:"";position:absolute;left:0;right:0;top:-80px;height:180px;pointer-events:none;
-  background:var(--fray) center 100%/max(1600px,100%) auto no-repeat;
-  -webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}
-footer .inner{padding-top:7rem}
-@media (max-width:760px){ footer::before{height:124px;top:-56px;background-size:1100px auto} footer .inner{padding-top:5rem} }
-'''
-
-B = r'''
-/* B: strips on ink. The ground is the printed black; each section is its own strip of cloth,
-   cut straight at the sides and top, frayed at the bottom. */
-html{background:var(--k) var(--inkf) 0 0/576px}
-.toolbar{box-shadow:0 1px 0 rgba(235,211,95,.25)}
-.strip{position:relative;background:var(--cloth) var(--ox,0) var(--oy,0)/1600px auto var(--y);
-  filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));margin:0 0 150px}
-/* frayed bottom edge, hanging ~100px below the strip (see A for the fray.webp geometry); tops are cut straight */
-.strip::after{content:"";position:absolute;left:0;right:0;height:180px;pointer-events:none;
-  background:var(--fray) center 100%/max(1600px,100%) auto no-repeat;   /* never repeats: no seam */
-  -webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}
-.strip::after{top:calc(100% - 80px)}
-.strip > *{position:relative;z-index:1}
-.hero .inner{padding-block:2.5rem 2.75rem}
-.wrap{display:block;padding-block:0 1rem}
-.wrap .strip{padding:1.75rem 1.5rem 2.25rem}
-.wrap .strip:nth-child(2){--ox:-430px;--oy:-300px}
-.wrap .strip:nth-child(3){--ox:-820px;--oy:-640px}
-.wrap .strip:nth-child(4){--ox:-210px;--oy:-900px}
-.wrap .strip:nth-child(5){--ox:-1100px;--oy:-120px}
-footer .inner{padding-top:.5rem}
-@media (max-width:760px){
-  .strip{margin-bottom:110px}
-  .strip::after{height:124px;background-size:1100px auto;top:calc(100% - 56px)}
-  .wrap .strip{padding:1.5rem 1rem 2rem;margin-inline:-6px}
+  .hero{margin-bottom:50px}
+  .hero::after{height:80px;top:calc(100% - 20px);background-size:1300px auto}
+  h2{font-size:26px}
+  .daily .t{font-size:40px}
 }
 '''
 
 
-def build(name, css, transform):
-    b = transform(body)
-    page = head + "<style>" + COMMON + css + "</style>" + b.replace("<body>\n", "<body>\n" + SVG, 1)
-    page = page.replace('href="./"', 'href="../"').replace('href="research/"', 'href="../research/"')
-    (ROOT / "previews" / name).write_text(page, encoding="utf-8")
-    print("wrote previews/" + name)
-
-
-def mark_ink(b):
-    b = b.replace('<p class="village">', '<p class="village inkblock">')
-    b = b.replace('<p class="lead">', '<p class="lead print">')
-    b = b.replace('<li><div class="t">', '<li class="inkblock"><div class="t">')
-    b = b.replace('<a class="btn" ', '<a class="btn inkblock" ')
+def mark(b):
+    b = b.replace("<body>\n", "<body>\n" + SVG, 1)
+    b = b.replace('<p class="village">', '<p class="village ink">')
+    b = b.replace('<a class="btn" ', '<a class="btn ink" ')
+    b = b.replace('<button type="button" id="copy">', '<button type="button" id="copy" class="ink">')
+    b = b.replace('<a class="archive" ', '<a class="archive ink" ')
+    b = b.replace('<h2 id="h-cal" style="margin:0">', '<h2 id="h-cal">')   # its spacing is set in the CSS here
+    b = re.sub(r'(<h2 [^>]*>)(.*?)(</h2>)', r'\1<span class="p">\2</span>\3', b)
+    b = b.replace('href="./"','href="../"').replace('href="research/"', 'href="../research/"')
     return b
 
 
-def to_strips(b):
-    b = mark_ink(b)
-    b = b.replace('<div class="hero pad">', '<div class="hero strip pad">')
-    b = b.replace('<section aria-labelledby=', '<section class="strip" aria-labelledby=')
-    return b
-
-
-build("a-one-cloth.html", A, mark_ink)
-build("b-strips-on-ink.html", B, to_strips)
+page = head + "<style>" + CSS + "</style>" + mark(body)
+(ROOT / "previews" / "c-gauze.html").write_text(page, encoding="utf-8")
+print("wrote previews/c-gauze.html")
