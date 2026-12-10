@@ -6,120 +6,143 @@
 <title>강정마을 공동체 달력 · Gangjeong Community Calendar</title>
 <meta name="description" content="생명평화강정마을 공동체 달력과 지도. Gangjeong Village community calendar and map: daily actions, events, and how to add your own.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* A public notice board in the movement's colours: yellow and black, square corners, flat blocks.
-   Bilingual throughout (Korean first); the daily schedule sits above the fold because it is what most visitors need. */
 :root{
-  --yellow:#ffd400; --black:#111; --ink:#111; --paper:#fff; --mute:#555; --rule:#111;
-  --f:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --white:url(img/white.jpg); --yellow:url(img/yellow.jpg); --edge:url(img/edge.webp);
+  --k:#3b3a36;          /* text: dark gray */
+  --rule:#2c2b28;       /* lines: the ink's black, flat */
+  --paper:#f1eee6;      /* the gauze's off-white */
+  --y:#ebd35f;          /* the flag's yellow */
+  --mute:#5c5950;
+  --f:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --disp:"Oswald","Gowun Dodum",sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box;border-radius:0}
-html,body{background:var(--paper)}
-body{margin:0;color:var(--ink);font:400 17px/1.65 var(--f);word-break:keep-all}
-a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover{background:var(--yellow)}
-:focus-visible{outline:3px solid var(--black);outline-offset:2px;box-shadow:0 0 0 6px var(--yellow)}
+html{background:var(--paper) var(--white) 0 0/1152px}
+body{margin:0;color:var(--k);font:400 17px/1.7 var(--f);word-break:keep-all;font-synthesis:none}
+b,strong{font-weight:400}
+a{color:var(--k);text-decoration-thickness:1.5px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rule);outline-offset:2px}
 .pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .inner{max-width:62rem;margin:0 auto}
+.en{font-family:var(--disp)}
+.btn .en,.lead,.two p,.note,.daily .en,footer .en,.copy .en{font-family:var(--f)}
 
-/* toolbar */
-.toolbar{position:sticky;top:0;z-index:10;background:var(--black);color:#fff;border-bottom:4px solid var(--yellow);
-  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.3;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.toolbar *{border-radius:0}
-.toolbar .tb{display:flex;align-items:stretch;max-width:var(--tb-max,62rem);margin:0 auto;min-height:52px}
+/* black squares: the printed block (img/ink-*.webp), fitted to each box at its own proportions and drawn
+   whole, never sliced. Text is knocked out to paper. */
+.ink{position:relative;isolation:isolate;color:var(--paper);background:none;border:0}
+.ink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--src) center/100% 100% no-repeat}
+
+/* top bar: white gauze */
+.toolbar{position:sticky;top:0;z-index:10;background:var(--paper) var(--white) 0 0/1152px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));line-height:1.3;
+  border-bottom:2px solid var(--rule)}
+.toolbar .tb{display:flex;align-items:center;gap:.5rem;max-width:62rem;margin:0 auto;min-height:60px}
 .toolbar a{text-decoration:none}
-.toolbar .brand{display:flex;align-items:center;gap:.5rem;margin-right:auto;padding-right:1rem;color:#fff;font-weight:900;font-size:17px;letter-spacing:.02em;white-space:nowrap;background:none}
-.toolbar .brand:hover{background:none;color:var(--yellow)}
-.toolbar .brand i{display:block;width:14px;height:14px;background:var(--yellow);flex:none}
-.toolbar .en{font-weight:400;color:#bbb}
-.toolbar .brand .en{font-weight:500;font-size:14px;letter-spacing:.08em}
-.toolbar nav{display:flex;align-items:stretch}
-.toolbar nav a{display:flex;align-items:center;gap:.4rem;padding:0 1rem;color:#fff;font-weight:700;font-size:15px;white-space:nowrap;border-left:1px solid #333}
-.toolbar nav a:hover{background:var(--yellow);color:var(--black)}
-.toolbar nav a:hover .en{color:var(--black)}
-.toolbar nav a[aria-current="page"]{color:var(--yellow);box-shadow:inset 0 -4px 0 var(--yellow)}
-.toolbar nav a.archive{background:var(--yellow);color:var(--black)}
-.toolbar nav a.archive .en{color:var(--black)}
-.toolbar nav a.archive:hover{background:#fff}
-.toolbar nav a.archive[aria-current="page"]{box-shadow:inset 0 -4px 0 var(--black)}
-.toolbar :focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
-/* phones: drop the brand's English and shorten the nav's English so both languages still fit */
+.toolbar .brand{display:flex;align-items:baseline;gap:.5rem;margin-right:auto;font-size:23px;white-space:nowrap}
+.toolbar .brand i{display:none}
+.toolbar .brand .en{font-size:16px;font-weight:600;letter-spacing:.08em}
+.toolbar nav{display:flex;align-items:center;gap:.7rem}
+.toolbar nav a{display:flex;align-items:baseline;gap:.4rem;padding:.45rem .8rem;color:var(--k);font-size:16px;white-space:nowrap}
+.toolbar nav a .en{font-size:14px;font-weight:500;letter-spacing:.03em}
+.toolbar nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--rule)}
+.toolbar nav a.archive{color:var(--paper)}
 .toolbar .short{display:none}
-@media (max-width:760px){
-  .toolbar .brand .en{display:none}
-  .toolbar nav a{padding:0 .75rem;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;font-size:14px}
-  .toolbar nav a .en{font-size:12px;line-height:1.2}
-  .toolbar .long{display:none}
-  .toolbar .short{display:inline}
-}
-@media (max-width:340px){ .toolbar .brand{padding-right:.4rem} .toolbar nav a{padding:0 .5rem} }
 
-/* hero */
-.hero{background:var(--yellow);border-bottom:4px solid var(--black)}
-.hero .inner{padding-block:2.25rem 2.5rem}
-.village{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;background:var(--black);color:var(--yellow);padding:.2rem .55rem;margin:0}
-h1{font-size:clamp(30px,6vw,54px);line-height:1.1;margin:.9rem 0 .8rem;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
-h1 .en{display:block;font-size:.5em;font-weight:700;margin-top:.35rem;letter-spacing:0}
-.lead{margin:0;max-width:44rem;font-size:18px}
+/* header flap: yellow cloth, full width, its cut edge hanging over the gauze */
+.hero{position:relative;background:var(--y) var(--yellow) center top/1600px auto;margin-bottom:84px}
+.hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 28px);height:110px;pointer-events:none;
+  background:var(--edge) center bottom/max(2000px,100%) auto no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px);
+  filter:drop-shadow(0 1px 1.5px rgba(60,56,40,.25))}
+.hero .inner{padding-block:3.25rem 3.5rem;position:relative;z-index:1}
+.village{display:inline-block;font-size:14px;letter-spacing:.04em;padding:.35rem .8rem;margin:0 0 .4rem}
+.village .en,.village{font-family:var(--f)}
+h1{font-size:clamp(40px,7.4vw,70px);font-weight:400;line-height:1.2;margin:1.6rem 0 1.5rem;letter-spacing:.01em;text-wrap:balance}
+h1 .en{display:block;font-size:.46em;font-weight:500;line-height:1.15;margin-top:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.lead{margin:0;max-width:42rem;font-size:18px;line-height:1.85}
+.lead+.lead,.lead br+span{margin-top:.5rem}
 
-.wrap{display:grid;gap:2.5rem;padding-block:2.5rem 3rem}
+.wrap{display:grid;gap:3.75rem;padding-block:.5rem 3rem}
 section{min-width:0}
-h2{font-size:24px;font-weight:900;margin:0 0 1rem;line-height:1.25;padding-bottom:.5rem;border-bottom:4px solid var(--black)}
-h2 .en{font-weight:500;font-size:.75em;margin-left:.4em;color:var(--mute)}
 
-.daily{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--black)}
-.daily li{background:var(--black);color:#fff;padding:1rem 1rem 1.1rem;min-width:0}
-.daily li+li{border-left:2px solid #444}
-.daily .t{font-size:32px;font-weight:900;color:var(--yellow);font-variant-numeric:tabular-nums;line-height:1.05}
-.daily .ko{font-weight:700;margin-top:.5rem}
-.daily .en{color:#bbb;font-size:15px;line-height:1.4}
+/* section headers: the strip of yellow cloth (img/banner-N.webp), fitted to each header with its own
+   bottom edge and drawn whole. */
+h2{display:block;font-size:29px;font-weight:400;line-height:1.25;margin:0 0 1.6rem;padding:.8rem 1.5rem .75rem;
+  letter-spacing:.01em;position:relative;isolation:isolate}
+h2 .en{font-size:.6em;font-weight:500;margin-left:.6em;letter-spacing:.06em;text-transform:uppercase}
+h2::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--src) center/100% 100% no-repeat}
+section:nth-of-type(1) h2{--src:url(img/banner-1.webp)}
+section:nth-of-type(2) h2{--src:url(img/banner-2.webp)}
+section:nth-of-type(3) h2{--src:url(img/banner-3.webp)}
+section:nth-of-type(4) h2{--src:url(img/banner-4.webp)}
+section:nth-of-type(5) h2{--src:url(img/banner-5.webp)}
+@media (max-width:760px){section:nth-of-type(1) h2{--src:url(img/banner-1-narrow.webp)}section:nth-of-type(2) h2{--src:url(img/banner-2-narrow.webp)}section:nth-of-type(3) h2{--src:url(img/banner-3-narrow.webp)}section:nth-of-type(4) h2{--src:url(img/banner-4-narrow.webp)}section:nth-of-type(5) h2{--src:url(img/banner-5-narrow.webp)}}
 
-.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;justify-content:space-between;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:4px solid var(--black)}
-.bar h2{border:0;padding:0}
-.seg{display:inline-flex;border:2px solid var(--black)}
-.seg button{font:700 15px var(--f);background:var(--paper);color:var(--ink);border:0;padding:.4rem .8rem;cursor:pointer}
-.seg button+button{border-left:2px solid var(--black)}
-.seg button:hover{background:var(--yellow)}
-.seg button[aria-pressed="true"]{background:var(--black);color:var(--yellow)}
-.frame{position:relative;border:2px solid var(--black);background:#fff}
+.daily{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.daily li{padding:.2rem 1.1rem .6rem;min-width:0;position:relative}
+.daily li+li{border-left:1.5px solid var(--rule)}
+.daily .t{font:500 44px/1.05 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.daily .ko{margin-top:.5rem}
+.daily .en{color:var(--mute);font-size:15px;line-height:1.45}
+
+/* the calendar's header band runs full width like the others; its view and language buttons sit under it */
+.bar{display:flex;flex-direction:column;align-items:flex-end;gap:0;margin-bottom:1rem}
+.bar h2{align-self:stretch}
+.seg{display:inline-flex;gap:8px}
+.seg button{font:400 15px var(--f);color:var(--k);background:transparent;border:1.5px solid var(--rule);padding:.38rem .85rem;cursor:pointer}
+.seg button:hover{background:rgba(235,211,95,.45)}
+.seg button[aria-pressed="true"]{color:var(--paper);border-color:transparent;position:relative;isolation:isolate}
+.seg button[aria-pressed="true"]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--src) center/100% 100% no-repeat}
+.frame{position:relative;border:2px solid var(--rule);background:#fff}
 .frame iframe{display:block;width:100%;border:0}
-#cal{height:640px}
-#map{height:480px}
+#cal{height:640px}#map{height:480px}
 
-.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
-.btn{display:block;text-decoration:none;color:var(--black);border:2px solid var(--black);padding:.85rem 1rem;background:var(--yellow);box-shadow:4px 4px 0 var(--black);transition:transform .08s,box-shadow .08s}
-.btn:hover{background:var(--yellow);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black)}
-.btn:active{transform:translate(4px,4px);box-shadow:none}
-.btn b{display:block;font-weight:900}
-.btn span{font-size:15px}
-.copy{display:flex;margin-top:1.25rem;min-width:0;border:2px solid var(--black)}
-.copy input{flex:1;min-width:0;font:14px ui-monospace,monospace;padding:.55rem .6rem;border:0;background:#fff;color:var(--ink)}
-.copy button{font:700 15px var(--f);border:0;border-left:2px solid var(--black);background:var(--black);color:var(--yellow);padding:.45rem 1rem;cursor:pointer}
-.copy button:hover{background:var(--yellow);color:var(--black)}
-
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.two p{margin:0}
-.note{color:var(--mute);font-size:15px;margin:.75rem 0 0}
-.note a{color:var(--ink)}
-footer{background:var(--black);color:#fff;border-top:4px solid var(--yellow)}
-footer .inner{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;padding-block:1.25rem;font-size:15px}
-footer a{color:var(--yellow)}
-footer a:hover{background:var(--yellow);color:var(--black)}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.1rem}
+.btn{display:block;text-decoration:none;padding:1.05rem 1.2rem}
+.btn b{display:block;font-size:18px}
+.btn span{font-size:15px;opacity:.88}
+.btn:hover b,.btn:focus-visible b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.copy{display:flex;gap:10px;margin-top:1.3rem;min-width:0}
+.copy input{flex:1;min-width:0;font:14px ui-monospace,monospace;padding:.55rem .6rem;border:1.5px solid var(--rule);background:rgba(255,255,255,.55);color:var(--k)}
+.copy button{font:400 15px var(--f);padding:.45rem 1.1rem;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem}
+.two p{margin:0;line-height:1.8}
+.note{color:var(--mute);font-size:15px;margin:.85rem 0 0}
+footer{border-top:2px solid var(--rule)}
+footer .inner{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;padding-block:1.4rem 2rem;font-size:15px}
 
 @media (max-width:760px){
-  .daily{grid-template-columns:1fr 1fr}
-  .daily li+li{border-left:0}
-  .daily li:nth-child(even){border-left:2px solid #444}
-  .daily li:nth-child(n+3){border-top:2px solid #444}
+  .daily{grid-template-columns:1fr 1fr;row-gap:1.2rem}
+  .daily li:nth-child(3){border-left:0}
   .two{grid-template-columns:1fr}
-  #cal{height:560px}
-  #map{height:380px}
-  .hero .inner{padding-block:1.75rem 2rem}
+  #cal{height:560px}#map{height:380px}
+  .toolbar .brand{font-size:21px}.toolbar .brand .en{display:none}
+  .toolbar nav{gap:.45rem}
+  .toolbar nav a{padding:.3rem .6rem;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;font-size:14px}
+  .toolbar nav a .en{font-size:12px;line-height:1.2}
+  .toolbar .long{display:none}.toolbar .short{display:inline}
+  .hero{margin-bottom:60px}
+  .hero .inner{padding-block:2.5rem 3rem}
+  .hero::after{height:80px;top:calc(100% - 20px);background-size:1300px auto}
+  h1{margin:1.3rem 0 1.2rem}
+  h2{font-size:25px;padding:.75rem 1.1rem .65rem}
+  .daily .t{font-size:38px}
 }
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+.village{--src:url(img/ink-village.webp)}
+.toolbar a.archive{--src:url(img/ink-archive.webp)}
+@media (max-width:760px){.toolbar a.archive{--src:url(img/ink-archive-narrow.webp)}}
+#sub-google{--src:url(img/ink-btn-1.webp)}
+#sub-webcal{--src:url(img/ink-btn-2.webp)}
+.actions .btn:nth-child(3){--src:url(img/ink-btn-3.webp)}
+#copy{--src:url(img/ink-copy.webp)}
+#v-agenda{--src:url(img/ink-v-agenda.webp)}
+#v-week{--src:url(img/ink-v-week.webp)}
+#v-month{--src:url(img/ink-v-month.webp)}
+#l-ko{--src:url(img/ink-l-ko.webp)}
+#l-en{--src:url(img/ink-l-en.webp)}
 </style>
 </head>
 <body>
@@ -128,14 +151,14 @@ footer a:hover{background:var(--yellow);color:var(--black)}
     <a class="brand" href="./"><i aria-hidden="true"></i>강정 <span class="en" lang="en">GANGJEONG</span></a>
     <nav aria-label="사이트 Site">
       <a href="./" aria-current="page">달력 <span class="en" lang="en">Calendar</span></a>
-      <a class="archive" href="research/">연구 자료실 <span class="en" lang="en"><span class="long">Research </span>Archive</span></a>
+      <a class="archive ink" href="research/">연구 자료실 <span class="en" lang="en"><span class="long">Research </span>Archive</span></a>
     </nav>
   </div>
 </header>
 
 <div class="hero pad">
   <div class="inner">
-    <p class="village">생명평화강정마을 · Gangjeong Village, Jeju</p>
+    <p class="village ink">생명평화강정마을 · Gangjeong Village, Jeju</p>
     <h1>강정마을 공동체 달력 <span class="en" lang="en">Gangjeong Community Calendar</span></h1>
     <p class="lead">강정마을의 일정, 모임, 행사를 한곳에. 누구나 구독하고 일정을 제출할 수 있습니다.<br><span lang="en">Events, meetings, and actions in Gangjeong Village. Anyone can subscribe or submit an event.</span></p>
   </div>
@@ -154,7 +177,7 @@ footer a:hover{background:var(--yellow);color:var(--black)}
 
   <section aria-labelledby="h-cal">
     <div class="bar">
-      <h2 id="h-cal" style="margin:0">달력 <span class="en" lang="en">Calendar</span></h2>
+      <h2 id="h-cal">달력 <span class="en" lang="en">Calendar</span></h2>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap">
         <div class="seg" role="group" aria-label="보기 View">
           <button type="button" id="v-agenda" data-mode="AGENDA" aria-pressed="true">목록 List</button>
@@ -174,11 +197,11 @@ footer a:hover{background:var(--yellow);color:var(--black)}
   <section aria-labelledby="h-join">
     <h2 id="h-join">구독 · 일정 제출 <span class="en" lang="en">Subscribe · Submit an event</span></h2>
     <div class="actions">
-      <a class="btn" id="sub-google" href="#"><b>구글 캘린더에 추가</b><span lang="en">Add to Google Calendar</span></a>
-      <a class="btn" id="sub-webcal" href="#"><b>아이폰 · 맥 · 아웃룩</b><span lang="en">Subscribe on iPhone, Mac, or Outlook</span></a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdEj8x1ELDrN-eAVfngxY-0Ml0CB95QInjftHtV3WrApkxbsw/viewform"><b>일정 제출하기</b><span lang="en">Submit an event (form)</span></a>
+      <a class="btn ink" id="sub-google" href="#"><b>구글 캘린더에 추가</b><span lang="en">Add to Google Calendar</span></a>
+      <a class="btn ink" id="sub-webcal" href="#"><b>아이폰 · 맥 · 아웃룩</b><span lang="en">Subscribe on iPhone, Mac, or Outlook</span></a>
+      <a class="btn ink" href="https://docs.google.com/forms/d/e/1FAIpQLSdEj8x1ELDrN-eAVfngxY-0Ml0CB95QInjftHtV3WrApkxbsw/viewform"><b>일정 제출하기</b><span lang="en">Submit an event (form)</span></a>
     </div>
-    <div class="copy"><input id="ics" readonly aria-label="iCal 주소 iCal address"><button type="button" id="copy">복사 Copy</button></div>
+    <div class="copy"><input id="ics" readonly aria-label="iCal 주소 iCal address"><button type="button" id="copy" class="ink">복사 Copy</button></div>
     <p class="note">문의사항, 건의사항, 이메일을 통한 행사 제출: <a href="mailto:gleuning@ucsd.edu">gleuning@ucsd.edu</a><br><span lang="en">Questions, concerns, or email event submissions: gleuning@ucsd.edu</span></p>
   </section>
 

@@ -3,16 +3,16 @@
   white.jpg        off-white gauze (the ground of the page), from the six yellow-on-white photos (06:15-06:16)
   yellow.jpg       one large piece of the yellow cloth (061626974), folds evened out, in the flag's yellow
   edge.webp        a real cut edge of that cloth, laid horizontal, for the header flap (061628475)
-  banner-1..5.webp one piece of cloth per section header, each from a different photo and edge
-                   (and banner-N-narrow.webp, another stretch of the same edge, for phones)
-  ink-*.webp       the printed block (source photos/black-shape.webp), fitted to each black square
+  banner-N.webp    the strip of cloth in PXL_20261210_083142071 (raw), fitted to each section header with a
+                   different bottom edge (banner-N-narrow.webp for phones)
+  ink-*.webp       the two printed blocks (button example.png, 20261210_170053.png), fitted to each black square
   cuts.json        the border-image slice sizes of the banners and ink pieces, for previews/build_previews.py
 
 white.jpg repeats without seams: no photo has one area big enough to fill a page, so it is stitched
 from many small patches on a wrapping grid.
 
 Run from the repository root:  python3 img/build_textures.py
-Needs Pillow and numpy.
+Needs Pillow, numpy and rawpy.
 """
 import pathlib
 import numpy as np
@@ -171,153 +171,125 @@ def decontaminate(rgb, al, bg, inside):
     return np.where(a > .04, out, inside)
 
 
-def cloth_edge(name, box, k, length):
-    """A straight stretch of real cut edge from one photo, turned so the cloth is on top, levelled,
-    and scaled so it is `length` px long. Returns rgb, alpha, the row where the cloth ends, and how far
-    the fray reaches below it."""
-    y0, y1, x0, x1 = box
-    a = np.rot90(load(SRC / f"PXL_20261210_{name}.jpg")[y0:y1, x0:x1], k)
-    a = scaled(a, length / a.shape[1])
-    yv = boxblur(yellowness(a), 1)
-    n = a.shape[0]
-    cl, bg_y = np.median(yv[: n // 8]), np.median(yv[-n // 8:])
-    d = cl - bg_y
-    al = np.clip((yv - bg_y - .3 * d) / (.4 * d), 0, 1)
-    depth = np.argmax(al < .5, axis=0).astype(float)
-    cols = np.arange(a.shape[1])
-    keep = np.abs(depth - np.median(depth)) < 80
-    slope = np.polyfit(cols[keep], depth[keep], 1)[0]
-    deg = np.degrees(np.arctan(slope))
-    bgc = np.median(a[-n // 8:].reshape(-1, 3), 0)
-    clc = np.median(a[: n // 8].reshape(-1, 3), 0)
-    a = rotate_f(a, deg, clc)
-    top_fill, bot_fill = rotate_f(al, deg, 1.0), rotate_f(al, deg, 0.0)
-    al = np.where(np.arange(n)[:, None] < n // 2, top_fill, bot_fill)
-    m = int(abs(slope) * a.shape[1] / 2) + 4                      # drop the corners the turn filled in
-    a, al = a[:, m:-m], al[:, m:-m]
-    b = int(np.median(np.argmax(al < .5, axis=0)))
-    reach = np.where(al.mean(1) > .004)[0].max() - b
-    a = decontaminate(a, al, bgc, clc)
-    a = recolour(a, al > .98, YEL_MEAN, YEL_STD * .9)
-    return a, al, b, int(reach)
-
-
-def banner(name, box, k, out, seed, Wc, Hb=112, length=2100):
-    """One section-header banner: the stretch of edge along the bottom, other stretches of the same
-    edge turned to make the top and the two ends."""
-    r = np.random.default_rng(seed)
-    rgb, al, b, reach = cloth_edge(name, box, k, length)
-    fb = min(reach, 120)
-    e = t = max(10, min(int(reach * .4), 28))                # top and ends: the same edge, pressed shallower
-    Wt, Hc = Wc + 2 * e, t + Hb + fb
-    assert b >= Hb + t + 4, (name, b)
-    W = al.shape[1]
-    x0 = int(r.integers(0, W - Wt))
-    pic = rgb[b - Hb - t:b + fb, x0:x0 + Wt]
-    A = al[b - Hb - t:b + fb, x0:x0 + Wt].copy()
-    Lm = 24
-
-    def seg(width, depth):                                    # a stretch of edge squeezed to `depth` px of fray
-        x = int(r.integers(0, W - width))
-        raw = al[b - 60:b + fb, x:x + width]
-        im = Image.fromarray((raw * 255).astype(np.uint8)).resize((width, Lm + depth), Image.LANCZOS)
-        m = np.asarray(im).astype(np.float32) / 255
-        m[:Lm] = np.maximum(m[:Lm], np.linspace(1, 0, Lm)[:, None] ** .5)   # keep the body whole
-        return m
-
-    A[:t + Lm] *= np.rot90(seg(Wt, t), 2)                     # top
-    A[:, :e + Lm] *= np.rot90(seg(Hc, e), -1)                 # left end
-    A[:, -(e + Lm):] *= np.rot90(seg(Hc, e), 1)               # right end
-    fade = np.minimum(np.minimum(np.arange(Hc)[:, None], np.arange(Hc)[::-1][:, None]),
-                      np.minimum(np.arange(Wt)[None], np.arange(Wt)[::-1][None]))
-    A = np.maximum(A, np.clip((boxblur(A, 4) - .6) / .3, 0, 1))   # close pinholes in the body; threads stay
-    A *= np.clip(fade / 6, 0, 1)                              # no thread ends on the image's own edge
-    img = Image.fromarray(pic.astype(np.uint8)).convert("RGBA")
-    img.putalpha(Image.fromarray((A * 255).astype(np.uint8)))
-    img.save(OUT / out, quality=86, method=6)
-    print(out, img.size, f"from {name}, fray {reach}px")
-    return {"top": t, "bottom": fb, "side": e, "w": Wt, "h": Hc}
-
-
-cuts = {"banners": {}, "ink": {}}
-BANNERS = [   # photo, (y0, y1, x0, x1) in the upright photo, quarter-turns to put the cloth on top
-    ("061600237", (250, 1900, 600, 3072), 2),           # its top edge: frayed, loose threads
-    ("061608947", (2300, 4000, 1000, 3072), 0),         # cut edge, ragged
-    ("061617024", (0, 4080, 1000, 2900), -1),           # loops
-    ("045026878", (1700, 3500, 0, 3072), 0),            # fine even fringe
-    ("061552184", (300, 3700, 400, 1800), 1),           # the long side of the narrow strip
-]
-cuts["banners-narrow"] = {}
-for i, (name, box, k) in enumerate(BANNERS, 1):         # a wide piece for screens, a narrow one for phones
-    cuts["banners"][i] = banner(name, box, k, f"banner-{i}.webp", seed=i, Wc=1800)
-    cuts["banners-narrow"][i] = banner(name, box, k, f"banner-{i}-narrow.webp", seed=i + 10, Wc=800)
-
-
-# --- black squares: the printed block in source photos/black-shape.webp (the shape to follow). Each square
-# is that block, cut through its middle and closed up (or lengthened with more of its own middle) to the
-# box's proportions, so the corners, sides and the bleed along the bottom are always the block's own.
-INK_K = np.array([36., 35., 31.])                      # the flag's ink
-
-
-def block():
-    a = load(SRC / "black-shape.webp")
-    L = boxblur(a.mean(2), 1)
-    al = np.clip((172 - L) / (172 - 85), 0, 1)              # the cloth and its weave shadows drop out
-    ys, xs = np.where(al > .04)
-    al, a = al[ys.min():ys.max() + 1, xs.min():xs.max() + 1], a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    rgb = decontaminate(a, al, np.array([214., 210., 199.]), INK_K)
-    lum = rgb.mean(2, keepdims=True)
-    rgb = np.clip(INK_K + (lum - 50) * .8, 0, 255) * np.ones(3)
-    return np.dstack([rgb, al])
-
-
-def resize_rgba(x, w, h):
-    rgb = Image.fromarray(np.clip(x[..., :3], 0, 255).astype(np.uint8)).resize((w, h), Image.LANCZOS)
-    al = Image.fromarray((x[..., 3] * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS)
-    return np.dstack([np.asarray(rgb).astype(np.float32), np.asarray(al).astype(np.float32) / 255])
+def join(parts, xf):
+    """Lay RGBA pieces end to end. Colour is cross-faded over xf px; the outline switches over at the
+    column where the two pieces' outlines agree best, so no edge is doubled."""
+    out = parts[0]
+    for p in parts[1:]:
+        t = np.linspace(0, 1, xf)[None, :, None]
+        a, b = out[:, -xf:], p[:, :xf]
+        cut = int(np.argmin(np.abs(a[..., 3] - b[..., 3]).sum(0)))
+        mix = a * (1 - t) + b * t
+        mix[:, :cut, 3], mix[:, cut:, 3] = a[:, :cut, 3], b[:, cut:, 3]
+        out = np.concatenate([out[:, :-xf], mix, p[:, xf:]], 1)
+    return out
 
 
 def to_aspect(b, ratio, r):
-    """Close up or lengthen the block through its middle to width/height = ratio, keeping both ends."""
+    """Close up or lengthen a piece through its middle to width/height = ratio, keeping both ends."""
     H, W = b.shape[:2]
     want = int(H * ratio)
-    xf = int(H * .25)                                        # cross-fade width at each join
+    xf = int(H * .25)
     end = min(want // 2 + xf, W // 2)
-    left, right = b[:, :end], b[:, -end:]
-    pieces, total = [left], end
-    while total + end - xf < want:                           # longer than the block: add middle stretches
+    pieces, total = [b[:, :end]], end
+    while total + end - xf < want:
         m = min(W - H, int(H * 1.5))
         x = int(r.integers(H // 2, W - H // 2 - m))
-        mid = b[:, x:x + m]
-        pieces.append(mid)
-        total += mid.shape[1] - xf
-    pieces.append(right)
-    total += end - xf
-    out = pieces[0]
-    for p in pieces[1:]:
-        t = np.linspace(0, 1, xf)[None, :, None]
-        out = np.concatenate([out[:, :-xf], out[:, -xf:] * (1 - t) + p[:, :xf] * t, p[:, xf:]], 1)
-    over = out.shape[1] - want                               # trim the overlap evenly out of the middle join
+        pieces.append(b[:, x:x + m])
+        total += m - xf
+    pieces.append(b[:, -end:])
+    out = join(pieces, xf)
+    over = out.shape[1] - want                       # trim the overlap out of the middle
     if over > 0:
         c = out.shape[1] // 2
         out = np.concatenate([out[:, :c - over // 2], out[:, c - over // 2 + over:]], 1)
     return out
 
 
-BLOCK = block()
+def resize_rgba(x, w, h):
+    rgb = Image.fromarray(np.clip(x[..., :3], 0, 255).astype(np.uint8)).resize((w, h), Image.LANCZOS)
+    al = Image.fromarray((np.clip(x[..., 3], 0, 1) * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS)
+    return np.dstack([np.asarray(rgb).astype(np.float32), np.asarray(al).astype(np.float32) / 255])
+
+
+def save_rgba(x, name):
+    img = Image.fromarray(np.clip(x[..., :3], 0, 255).astype(np.uint8)).convert("RGBA")
+    img.putalpha(Image.fromarray((np.clip(x[..., 3], 0, 1) * 255).astype(np.uint8)))
+    img.save(OUT / name, quality=86, method=6)
+
+
+# --- yellow: the strip of cloth in PXL_20261210_083142071 (the camera's raw file), laid horizontal with
+# its real ends. Each section header gets it lengthened through the middle to the header's proportions,
+# from different stretches and either long edge at the bottom, so no two bottom fringes are the same.
+import rawpy
+raw = rawpy.imread(str(SRC / "PXL_20261210_083142071.RAW-02.ORIGINAL.dng"))
+a = raw.postprocess(use_camera_wb=True, output_bps=8).astype(np.float32)
+yv = boxblur(yellowness(a), 1)
+cl, bg_y = np.percentile(yv, 95), np.median(yv)
+al = np.clip((yv - bg_y - .35 * (cl - bg_y)) / (.35 * (cl - bg_y)), 0, 1)
+bgc = np.median(a[al < .02], 0)
+ys, xs = np.where(al > .5)
+rows = np.arange(ys.min() + 100, ys.max() - 100)
+mid = np.array([np.where(al[y] > .5)[0].mean() for y in rows])          # the strip's centre line
+deg = -np.degrees(np.arctan(np.polyfit(rows, mid, 1)[0]))
+a = rotate_f(a, deg, bgc)
+al = rotate_f(al, deg, 0.0)
+ys, xs = np.where(al > .04)
+pad = 6
+a = a[ys.min() - pad:ys.max() + pad, xs.min() - pad:xs.max() + pad]
+al = al[ys.min() - pad:ys.max() + pad, xs.min() - pad:xs.max() + pad]
+a = decontaminate(a, al, bgc, np.median(a[al > .98], 0))
+a = recolour(a, al > .98, FLAG_YELLOW, YEL_STD)
+STRIP = np.rot90(np.dstack([a, al]), 1)                                  # lying down
+print("strip", STRIP.shape[1], "x", STRIP.shape[0])
+
+BANNERS = {   # header: (desktop size, phone size) in CSS px, from the preview at 1280 and 390 wide
+    1: ((992, 62), (358, 54)), 2: ((992, 62), (358, 54)), 3: ((992, 62), (358, 85)),
+    4: ((992, 62), (358, 54)), 5: ((992, 62), (358, 54)),
+}
+cuts = {"banners": {}, "ink": {}}
+for n, sizes in BANNERS.items():
+    cuts["banners"][n] = {}
+    for kind, (w, h) in zip(("wide", "narrow"), sizes):
+        r = np.random.default_rng(n * 10 + (kind == "narrow"))
+        s = STRIP[::-1] if n % 2 == 0 else STRIP          # even headers: the other long edge hangs at the bottom
+        if r.random() < .5:
+            s = s[:, ::-1]
+        b = to_aspect(s, w / h, r)
+        name = f"banner-{n}{'' if kind == 'wide' else '-narrow'}.webp"
+        save_rgba(resize_rgba(b, w * 2, h * 2), name)
+        cuts["banners"][n][kind] = {"w": w, "h": h}
+print("banner-*.webp", len(BANNERS), "headers x 2")
+
+
+# --- black squares: the two printed blocks the designer cut out ("button example.png" and
+# 20261210_170053.png), repeated: each box gets one of them, alternating, closed up or lengthened through
+# its middle to the box's proportions. Corners, sides and the bleed along the bottom stay the block's own.
+INK_K = np.array([36., 35., 31.])                      # the flag's ink
+
+
+def block(path):
+    a = load(path)
+    L = boxblur(a.mean(2), 1)
+    al = np.clip((172 - L) / (172 - 85), 0, 1)              # the cloth and its weave shadows drop out
+    ys, xs = np.where(al > .04)
+    al, a = al[ys.min():ys.max() + 1, xs.min():xs.max() + 1], a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    paper = np.median(load(path)[:20].reshape(-1, 3), 0)
+    rgb = decontaminate(a, al, paper, INK_K)
+    lum = rgb.mean(2, keepdims=True)
+    rgb = np.clip(INK_K + (lum - 50) * .8, 0, 255) * np.ones(3)
+    return np.dstack([rgb, al])
+
+
+BLOCKS = [block(SRC / "button example.png"), block(SRC / "20261210_170053.png")]
 INK = {   # box: its size in CSS px (from the preview at 1280 and 390 wide); drawn at 2x
     "village": (298, 35), "archive": (209, 35), "archive-narrow": (87, 42), "btn-1": (330, 93), "btn-2": (330, 93),
     "btn-3": (330, 93), "copy": (101, 36), "v-agenda": (86, 35), "v-week": (83, 35), "v-month": (89, 35),
     "l-ko": (71, 35), "l-en": (75, 35),
 }
 for n, (key, (w, h)) in enumerate(INK.items()):
-    r = np.random.default_rng(100 + n)
-    b = BLOCK
-    b = to_aspect(b, w / h, r)
-    b = resize_rgba(b, w * 2, h * 2)
-    img = Image.fromarray(b[..., :3].astype(np.uint8)).convert("RGBA")
-    img.putalpha(Image.fromarray((np.clip(b[..., 3], 0, 1) * 255).astype(np.uint8)))
-    img.save(OUT / f"ink-{key}.webp", quality=88, method=6)
+    b = to_aspect(BLOCKS[n % 2], w / h, np.random.default_rng(100 + n))
+    save_rgba(resize_rgba(b, w * 2, h * 2), f"ink-{key}.webp")
     cuts["ink"][key] = {"w": w, "h": h}
 print("ink-*.webp", len(INK), "blocks")
 
