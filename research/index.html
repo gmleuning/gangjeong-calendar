@@ -5,25 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>강정 연구 자료실 · Gangjeong Research Archive</title>
 <meta name="description" content="강정 마을 주민과 활동가들을 위해 모은 학술 연구 모음 / An academic research collection gathered for the benefit of Gangjeong villagers and activists.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
 <style>
-  :root { --ink:#111; --grey:#888; --rule:#ddd; --hi:#ffff00; }
+  :root { --tb-max:1072px; } /* 1100px content box minus its 14px side padding, so the toolbar lines up with .bar and .wrap */
+  :root { --ink:#111; --grey:#888; --rule:#ddd; --hi:var(--yellow); }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
   body { margin:0; font:12px/1.45 Arial, "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color:var(--ink); background:#fff; }
   a { color:var(--ink); text-decoration:none; }
   a:hover { text-decoration:underline; }
 
-  /* header: black bar with oversized faded wordmark */
-  header { position:relative; background:#000; height:36px; overflow:hidden; }
-  .wordmark { position:absolute; left:-6px; top:-34px; font:bold 96px/1 Arial, sans-serif; letter-spacing:-2px; color:#2b2b2b; white-space:nowrap; pointer-events:none; user-select:none; }
-  .bar { position:relative; display:flex; align-items:center; gap:18px; height:36px; padding:0 14px; max-width:1100px; margin:0 auto; }
-  .bar a { color:#fff; white-space:nowrap; }
-  .bar form { display:flex; margin-left:12px; }
-  .bar input { width:240px; height:24px; border:0; padding:0 6px; font-size:12px; }
-  .bar button { height:24px; width:30px; border:0; background:#ddd; cursor:pointer; }
+  /* the archive's own bar, under the shared site toolbar (site.css) */
+  .bar { display:flex; align-items:center; gap:18px; min-height:42px; padding:6px 14px; max-width:1100px; margin:0 auto; }
+  .subbar { border-bottom:2px solid var(--ink); }
+  .bar > a, .bar .right a { font-weight:bold; font-size:13px; white-space:nowrap; }
+  .bar form { display:flex; margin-left:12px; border:2px solid var(--ink); }
+  .bar input { width:240px; height:26px; border:0; padding:0 6px; font-size:12px; }
+  .bar button[type=submit] { height:26px; width:32px; border:0; border-left:2px solid var(--ink); background:var(--ink); color:var(--hi); cursor:pointer; }
+  .bar button[type=submit]:hover { background:var(--hi); color:var(--ink); }
   .bar .right { margin-left:auto; display:flex; align-items:center; gap:14px; }
-  .bar .lang { cursor:pointer; color:#fff; background:none; border:0; font-size:12px; padding:0; }
-  .bar .lang.on { text-decoration:underline; }
+  .bar .lang { cursor:pointer; color:var(--ink); background:none; border:0; font-size:12px; font-weight:bold; padding:1px 4px; }
+  .bar .lang.on { background:var(--ink); color:var(--hi); }
 
   .wrap { display:flex; gap:40px; max-width:1100px; margin:0 auto; padding:18px 14px 40px; }
   main { flex:1; min-width:0; }
@@ -87,7 +91,8 @@
   @media (max-width:760px) {
     .wrap { flex-direction:column; gap:10px; }
     aside { width:auto; }
-    .bar .nav-extra, #requestLink { display:none; }
+    #requestLink { display:none; }
+    .bar { flex-wrap:wrap; }
     .bar { gap:12px; }
     .bar form { margin-left:0; flex:1; }
     .bar input { width:100%; }
@@ -96,12 +101,19 @@
 </head>
 <body>
 
-<header>
-  <div class="wordmark" aria-hidden="true">GANGJEONG 강정</div>
+<header class="toolbar">
+  <div class="tb">
+    <a class="brand" href="../"><i aria-hidden="true"></i>강정 <span class="en" lang="en">GANGJEONG</span></a>
+    <nav aria-label="사이트 Site">
+      <a href="../" id="mainSiteLink">달력 <span class="en" lang="en">Calendar</span></a>
+      <a class="archive" href="./" aria-current="page">연구 자료실 <span class="en" lang="en"><span class="long">Research </span>Archive</span></a>
+    </nav>
+  </div>
+</header>
+<div class="subbar">
   <div class="bar">
     <a href="#/" data-i18n="library">자료실</a>
     <a href="#/collections" data-i18n="collectionsNav">컬렉션</a>
-    <a href="#" id="mainSiteLink" class="nav-extra" data-i18n="calendar">강정 달력</a>
     <form id="searchForm" role="search">
       <input id="q" type="search" autocomplete="off" aria-label="Search">
       <button type="submit" aria-label="Search">&#9906;</button>
@@ -112,7 +124,7 @@
       <button class="lang" data-lang="en">EN</button>
     </div>
   </div>
-</header>
+</div>
 
 <div class="wrap">
   <main id="main"></main>
