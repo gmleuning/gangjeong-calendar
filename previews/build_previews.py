@@ -44,11 +44,10 @@ a{color:var(--k);text-decoration-thickness:1.5px;text-underline-offset:3px}
 .en{font-family:var(--disp)}
 .btn .en,.lead,.two p,.note,.daily .en,footer .en,.copy .en{font-family:var(--f)}
 
-/* black squares: each is a real printed stroke cut from the photos (img/ink-*.webp), drawn with
-   border-image so its corners and bleed keep their size whatever the box. Text is knocked out to paper. */
+/* black squares: the printed block (img/ink-*.webp), fitted to each box at its own proportions and drawn
+   whole, never sliced. Text is knocked out to paper. */
 .ink{position:relative;isolation:isolate;color:var(--paper);background:none;border:0}
-.ink::before{content:"";position:absolute;inset:-4px -5px;z-index:-1;border:solid transparent;border-width:4px 6px;
-  border-image:var(--src) 16 24 fill / 4px 6px / 0 stretch}
+.ink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--src) center/100% 100% no-repeat}
 
 /* top bar: white gauze */
 .toolbar{position:sticky;top:0;z-index:10;background:var(--paper) var(--white) 0 0/1152px;
@@ -107,8 +106,7 @@ h2::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--bt));
 .seg button{font:400 15px var(--f);color:var(--k);background:transparent;border:1.5px solid var(--rule);padding:.38rem .85rem;cursor:pointer}
 .seg button:hover{background:rgba(235,211,95,.45)}
 .seg button[aria-pressed="true"]{color:var(--paper);border-color:transparent;position:relative;isolation:isolate}
-.seg button[aria-pressed="true"]::before{content:"";position:absolute;inset:-5px -6px;z-index:-1;border:solid transparent;border-width:4px 6px;
-  border-image:var(--src) 16 24 fill / 4px 6px / 0 stretch}
+.seg button[aria-pressed="true"]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--src) center/100% 100% no-repeat}
 .frame{position:relative;border:2px solid var(--rule);background:#fff}
 .frame iframe{display:block;width:100%;border:0}
 #cal{height:640px}#map{height:480px}
@@ -157,8 +155,8 @@ banner_css.append("@media (max-width:760px){\n  " + "\n  ".join(narrow_css) + "\
 CSS = CSS.replace("%BANNERS%", "\n".join(banner_css))
 INK_SEL = {"village": ".village", "archive": ".toolbar a.archive", "btn-1": "#sub-google", "btn-2": "#sub-webcal",
            "btn-3": ".actions .btn:nth-child(3)", "copy": "#copy", "v-agenda": "#v-agenda", "v-week": "#v-week",
-           "v-month": "#v-month", "l-ko": "#l-ko", "l-en": "#l-en"}
-CSS += "".join(f"{INK_SEL[k]}{{--src:url(../img/ink-{k}.webp)}}\n" for k in cuts["ink"])
+           "v-month": "#v-month", "l-ko": "#l-ko", "l-en": "#l-en", "archive-narrow": "@media (max-width:760px){.toolbar a.archive"}
+CSS += "".join(f"{INK_SEL[k]}{{--src:url(../img/ink-{k}.webp)}}" + ("}" if k == "archive-narrow" else "") + "\n" for k in cuts["ink"])
 
 
 def mark(b):

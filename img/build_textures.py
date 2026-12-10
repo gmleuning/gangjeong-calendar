@@ -5,7 +5,7 @@
   edge.webp        a real cut edge of that cloth, laid horizontal, for the header flap (061628475)
   banner-1..5.webp one piece of cloth per section header, each from a different photo and edge
                    (and banner-N-narrow.webp, another stretch of the same edge, for phones)
-  ink-*.webp       one printed stroke per black square, from the five 17:00 photos of the flag's print
+  ink-*.webp       the printed block (source photos/black-shape.webp), fitted to each black square
   cuts.json        the border-image slice sizes of the banners and ink pieces, for previews/build_previews.py
 
 white.jpg repeats without seams: no photo has one area big enough to fill a page, so it is stitched
@@ -253,96 +253,93 @@ for i, (name, box, k) in enumerate(BANNERS, 1):         # a wide piece for scree
     cuts["banners-narrow"][i] = banner(name, box, k, f"banner-{i}-narrow.webp", seed=i + 10, Wc=800)
 
 
-# --- black squares: the printed strokes in the five 17:00 photos (yellow flag cloth, black screen print).
-# Each square is one stroke cut out with its real end: the end's two corners, the stroke's two long
-# sides and the ink's bleed into the cloth. The end is used again, turned round, for the other end.
-# The cloth is keyed out, so pinholes in the ink and the bleed show the page's gauze through them.
-STROKES = sorted(SRC.glob("20261210_1700*.jpg"))
-INK_K = np.array([36., 35., 31.])                      # the flag's ink, as in photo 16
+# --- black squares: the printed block in source photos/black-shape.webp (the shape to follow). Each square
+# is that block, cut through its middle and closed up (or lengthened with more of its own middle) to the
+# box's proportions, so the corners, sides and the bleed along the bottom are always the block's own. Each
+# gets its edges nudged a little differently, so no two are the same.
+INK_K = np.array([36., 35., 31.])                      # the flag's ink
 
 
-def otsu(v):
-    h, _ = np.histogram(v, 256, (0, 256))
-    p = h / h.sum()
-    best, t = 0, 128
-    for k in range(1, 255):
-        w0 = p[:k].sum()
-        if 0 < w0 < 1:
-            m0 = (p[:k] * np.arange(k)).sum() / w0
-            m1 = (p[k:] * np.arange(k, 256)).sum() / (1 - w0)
-            if w0 * (1 - w0) * (m0 - m1) ** 2 > best:
-                best, t = w0 * (1 - w0) * (m0 - m1) ** 2, k
-    return t
+def block():
+    a = load(SRC / "black-shape.webp")
+    L = boxblur(a.mean(2), 1)
+    al = np.clip((172 - L) / (172 - 85), 0, 1)              # the cloth and its weave shadows drop out
+    ys, xs = np.where(al > .04)
+    al, a = al[ys.min():ys.max() + 1, xs.min():xs.max() + 1], a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    rgb = decontaminate(a, al, np.array([214., 210., 199.]), INK_K)
+    lum = rgb.mean(2, keepdims=True)
+    rgb = np.clip(INK_K + (lum - 50) * .8, 0, 255) * np.ones(3)
+    return np.dstack([rgb, al])
 
 
-def stroke(path):
-    a = load(path, reduce=2)
-    L = a.mean(2)
-    Ls = boxblur(L, 6)
-    ink = Ls < otsu(Ls)
-    cols = np.where(ink.mean(0) > .5)[0]
-    run = max(np.split(cols, np.where(np.diff(cols) > 1)[0] + 1), key=len)
-    c0, c1 = run[0], run[-1]
-    rows = np.where(ink[:, c0:c1].mean(1) > .5)[0]
-    r0, r1 = rows.min(), rows.max()
-    if r0 > 20:                                   # the end is at the top: turn it to the bottom
-        a, L, ink = a[::-1], L[::-1], ink[::-1]
-        r0, r1 = L.shape[0] - 1 - r1, L.shape[0] - 1 - r0
-    core = ink & (boxblur(ink.astype(np.float32), 10) > .99)
-    paper = ~ink & (boxblur(ink.astype(np.float32), 10) < .01)
-    return dict(a=a, L=L, c0=c0, c1=c1, r0=r0, r1=r1, inkL=np.median(L[core]), bgL=np.median(L[paper]),
-                inkc=np.median(a[core], 0), bgc=np.median(a[paper], 0))
+def resize_rgba(x, w, h):
+    rgb = Image.fromarray(np.clip(x[..., :3], 0, 255).astype(np.uint8)).resize((w, h), Image.LANCZOS)
+    al = Image.fromarray((x[..., 3] * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS)
+    return np.dstack([np.asarray(rgb).astype(np.float32), np.asarray(al).astype(np.float32) / 255])
 
 
-def ink_piece(s, pos, flip, out, H=150):
-    w = s["c1"] - s["c0"]
-    m = int(.1 * w)
-    x0, x1 = s["c0"] - m, s["c1"] + m
-    end = int(.45 * w)
-    body = int(1.1 * w)
-    E = slice(s["r1"] - end, s["r1"] + m)
-    lo, hi = s["r0"] + int(.05 * w), s["r1"] - end - body
-    rb = int(lo + pos * max(hi - lo, 0))
-    B = slice(rb, rb + body)
-    paper, inkref = s["bgL"] * .82, s["inkL"] * 1.35            # the weave's own shadows stay paper; the core is solid
-    al = np.clip((paper - s["L"]) / (paper - inkref), 0, 1)
-    rgb = decontaminate(s["a"], al, s["bgc"], s["inkc"])
-    lum = rgb.mean(2, keepdims=True)                              # the flag's warm black, keeping the photo's grain
-    rgb = np.clip(INK_K + (lum - s["inkL"]) * .8, 0, 255) * np.ones(3)
-    rgba = np.dstack([rgb, al])[:, x0:x1]
-    e, bpart = rgba[E], rgba[B]
-    parts = [np.rot90(e, 2), bpart, e]
-    xf = int(.08 * w)                                     # cross-fade the joins
-    pic = parts[0]
-    for p in parts[1:]:
-        t = np.linspace(0, 1, xf)[:, None, None]
-        pic = np.concatenate([pic[:-xf], pic[-xf:] * (1 - t) + p[:xf] * t, p[xf:]], 0)
-    pic = np.rot90(pic, 1)                                # lying down: ends left and right
-    if flip & 1:
-        pic = pic[:, ::-1]
-    if flip & 2:
-        pic = pic[::-1]
-    sc = H / pic.shape[0]
-    rgb = scaled(pic[..., :3], sc)
-    alp = np.asarray(Image.fromarray((pic[..., 3] * 255).astype(np.uint8)).resize((rgb.shape[1], rgb.shape[0]), Image.LANCZOS))
-    img = Image.fromarray(rgb.astype(np.uint8)).convert("RGBA")
-    img.putalpha(Image.fromarray(alp))
-    img.save(OUT / out, quality=88, method=6)
-    edge = round(m * sc) + 4                              # the bleed band along each side
-    print(out, img.size)
-    return {"edge": edge, "end": edge + round(.06 * w * sc), "w": img.width, "h": img.height}
+def to_aspect(b, ratio, r):
+    """Close up or lengthen the block through its middle to width/height = ratio, keeping both ends."""
+    H, W = b.shape[:2]
+    want = int(H * ratio)
+    xf = int(H * .25)                                        # cross-fade width at each join
+    end = min(want // 2 + xf, W // 2)
+    left, right = b[:, :end], b[:, -end:]
+    pieces, total = [left], end
+    while total + end - xf < want:                           # longer than the block: add middle stretches
+        m = min(W - H, int(H * 1.5))
+        x = int(r.integers(H // 2, W - H // 2 - m))
+        mid = b[:, x:x + m]
+        pieces.append(mid)
+        total += mid.shape[1] - xf
+    pieces.append(right)
+    total += end - xf
+    out = pieces[0]
+    for p in pieces[1:]:
+        t = np.linspace(0, 1, xf)[None, :, None]
+        out = np.concatenate([out[:, :-xf], out[:, -xf:] * (1 - t) + p[:, :xf] * t, p[:, xf:]], 1)
+    over = out.shape[1] - want                               # trim the overlap evenly out of the middle join
+    if over > 0:
+        c = out.shape[1] // 2
+        out = np.concatenate([out[:, :c - over // 2], out[:, c - over // 2 + over:]], 1)
+    return out
 
 
-S = [stroke(p) for p in STROKES]
-for p, s in zip(STROKES, S):
-    print(p.name, "stroke", s["c1"] - s["c0"], "px wide; ink L", round(s["inkL"]), "cloth L", round(s["bgL"]))
-INK = {   # which black square gets which stroke: (stroke, where along it the middle is cut, flips)
-    "village": (3, .1, 0), "archive": (4, .2, 0), "btn-1": (0, .5, 0), "btn-2": (1, .4, 0), "btn-3": (2, .5, 0),
-    "copy": (3, .7, 1), "v-agenda": (4, .7, 2), "v-week": (0, 0, 3), "v-month": (1, 1, 1),
-    "l-ko": (2, 0, 2), "l-en": (3, .4, 3),
+def nudge(x, r, amp):
+    """Move the outline a little: the alpha is resampled through a smooth random field."""
+    H, W = x.shape[:2]
+    def field():
+        g = r.normal(0, 1, (5, max(3, W // max(H // 2, 1) + 2))).astype(np.float32)
+        g = np.asarray(Image.fromarray(g, "F").resize((W, H), Image.BICUBIC))
+        return g * amp
+    dy, dx = field(), field()
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    sy, sx = np.clip(yy + dy, 0, H - 1), np.clip(xx + dx, 0, W - 1)
+    y0, x0 = sy.astype(int), sx.astype(int)
+    y1, x1 = np.minimum(y0 + 1, H - 1), np.minimum(x0 + 1, W - 1)
+    fy, fx = sy - y0, sx - x0
+    A = x[..., 3]
+    a = (A[y0, x0] * (1 - fy) * (1 - fx) + A[y1, x0] * fy * (1 - fx) + A[y0, x1] * (1 - fy) * fx + A[y1, x1] * fy * fx)
+    return np.dstack([x[..., :3], a])
+
+
+BLOCK = block()
+INK = {   # box: its size in CSS px (from the preview at 1280 and 390 wide); drawn at 2x
+    "village": (298, 35), "archive": (209, 35), "archive-narrow": (87, 42), "btn-1": (330, 93), "btn-2": (330, 93),
+    "btn-3": (330, 93), "copy": (101, 36), "v-agenda": (86, 35), "v-week": (83, 35), "v-month": (89, 35),
+    "l-ko": (71, 35), "l-en": (75, 35),
 }
-for key, (si, pos, flip) in INK.items():
-    cuts["ink"][key] = ink_piece(S[si], pos, flip, f"ink-{key}.webp")
+for n, (key, (w, h)) in enumerate(INK.items()):
+    r = np.random.default_rng(100 + n)
+    b = BLOCK[:, ::-1] if n % 2 else BLOCK                    # every other one turned left-right
+    b = to_aspect(b, w / h, r)
+    b = nudge(b, r, amp=b.shape[0] * .012)
+    b = resize_rgba(b, w * 2, h * 2)
+    img = Image.fromarray(b[..., :3].astype(np.uint8)).convert("RGBA")
+    img.putalpha(Image.fromarray((np.clip(b[..., 3], 0, 1) * 255).astype(np.uint8)))
+    img.save(OUT / f"ink-{key}.webp", quality=88, method=6)
+    cuts["ink"][key] = {"w": w, "h": h}
+print("ink-*.webp", len(INK), "blocks")
 
 (OUT / "cuts.json").write_text(json.dumps(cuts, indent=1))
 print("cuts.json")

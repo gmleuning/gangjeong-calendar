@@ -30,11 +30,10 @@ a{color:var(--k);text-decoration-thickness:1.5px;text-underline-offset:3px}
 .en{font-family:var(--disp)}
 .btn .en,.lead,.two p,.note,.daily .en,footer .en,.copy .en{font-family:var(--f)}
 
-/* black squares: each is a real printed stroke cut from the photos (img/ink-*.webp), drawn with
-   border-image so its corners and bleed keep their size whatever the box. Text is knocked out to paper. */
+/* black squares: the printed block (img/ink-*.webp), fitted to each box at its own proportions and drawn
+   whole, never sliced. Text is knocked out to paper. */
 .ink{position:relative;isolation:isolate;color:var(--paper);background:none;border:0}
-.ink::before{content:"";position:absolute;inset:-4px -5px;z-index:-1;border:solid transparent;border-width:4px 6px;
-  border-image:var(--src) 16 24 fill / 4px 6px / 0 stretch}
+.ink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--src) center/100% 100% no-repeat}
 
 /* top bar: white gauze */
 .toolbar{position:sticky;top:0;z-index:10;background:var(--paper) var(--white) 0 0/1152px;
@@ -104,8 +103,7 @@ section:nth-of-type(5) h2{--src:url(../img/banner-5.webp);--st:17;--sb:37;--ss:1
 .seg button{font:400 15px var(--f);color:var(--k);background:transparent;border:1.5px solid var(--rule);padding:.38rem .85rem;cursor:pointer}
 .seg button:hover{background:rgba(235,211,95,.45)}
 .seg button[aria-pressed="true"]{color:var(--paper);border-color:transparent;position:relative;isolation:isolate}
-.seg button[aria-pressed="true"]::before{content:"";position:absolute;inset:-5px -6px;z-index:-1;border:solid transparent;border-width:4px 6px;
-  border-image:var(--src) 16 24 fill / 4px 6px / 0 stretch}
+.seg button[aria-pressed="true"]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--src) center/100% 100% no-repeat}
 .frame{position:relative;border:2px solid var(--rule);background:#fff}
 .frame iframe{display:block;width:100%;border:0}
 #cal{height:640px}#map{height:480px}
@@ -143,6 +141,7 @@ footer .inner{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space
 }
 .village{--src:url(../img/ink-village.webp)}
 .toolbar a.archive{--src:url(../img/ink-archive.webp)}
+@media (max-width:760px){.toolbar a.archive{--src:url(../img/ink-archive-narrow.webp)}}
 #sub-google{--src:url(../img/ink-btn-1.webp)}
 #sub-webcal{--src:url(../img/ink-btn-2.webp)}
 .actions .btn:nth-child(3){--src:url(../img/ink-btn-3.webp)}
