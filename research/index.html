@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강정 연구 자료실 · Gangjeong Research Archive</title>
+<meta name="description" content="강정 마을 주민과 활동가들을 위해 모은 학술 연구 모음 / An academic research collection gathered for the benefit of Gangjeong villagers and activists.">
+<style>
+  :root { --ink:#111; --grey:#888; --rule:#ddd; --hi:#ffff00; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:12px/1.45 Arial, "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color:var(--ink); background:#fff; }
+  a { color:var(--ink); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+
+  /* header: black bar with oversized faded wordmark */
+  header { position:relative; background:#000; height:36px; overflow:hidden; }
+  .wordmark { position:absolute; left:-6px; top:-34px; font:bold 96px/1 Arial, sans-serif; letter-spacing:-2px; color:#2b2b2b; white-space:nowrap; pointer-events:none; user-select:none; }
+  .bar { position:relative; display:flex; align-items:center; gap:18px; height:36px; padding:0 14px; max-width:1100px; margin:0 auto; }
+  .bar a { color:#fff; white-space:nowrap; }
+  .bar form { display:flex; margin-left:12px; }
+  .bar input { width:240px; height:24px; border:0; padding:0 6px; font-size:12px; }
+  .bar button { height:24px; width:30px; border:0; background:#ddd; cursor:pointer; }
+  .bar .right { margin-left:auto; display:flex; align-items:center; gap:14px; }
+  .bar .lang { cursor:pointer; color:#fff; background:none; border:0; font-size:12px; padding:0; }
+  .bar .lang.on { text-decoration:underline; }
+
+  .wrap { display:flex; gap:40px; max-width:1100px; margin:0 auto; padding:18px 14px 40px; }
+  main { flex:1; min-width:0; }
+  aside { width:250px; flex:none; }
+
+  .statement { border-left:3px solid var(--hi); padding:2px 0 2px 10px; margin:0 0 18px; color:#333; }
+  .statement p { margin:0 0 4px; }
+
+  .crumb { color:var(--grey); margin:0 0 4px; }
+  .dots { letter-spacing:2px; color:#333; }
+  .group { color:var(--grey); margin:14px 0 6px; }
+
+  .item { margin:0 0 16px; }
+  .item .t { font-weight:bold; font-size:12.5px; }
+  .item .a, .item .a a { color:var(--grey); }
+  .item .v { color:#333; }
+  .item .d { margin-top:1px; color:#222; }
+  .item .tags a, .tagline a { color:var(--grey); }
+  .mt { color:var(--grey); font-size:11px; }
+
+  .pager { margin:24px 0 0; display:flex; gap:4px; flex-wrap:wrap; }
+  .pager a, .pager span { border:1px solid #bbb; padding:3px 8px; min-width:26px; text-align:center; }
+  .pager .cur { background:#eee; }
+
+  /* sidebar */
+  .hilinks a { background:var(--hi); padding:0 1px; }
+  .box { margin-top:22px; }
+  .box h3 { font-size:10px; font-weight:normal; color:var(--grey); text-transform:uppercase; letter-spacing:.5px; margin:0 0 6px; border-bottom:1px solid var(--rule); padding-bottom:3px; }
+  .box ul { list-style:none; margin:0; padding:0; border:1px solid var(--rule); }
+  .box li { padding:5px 7px; border-bottom:1px solid var(--rule); }
+  .box li:last-child { border-bottom:0; }
+  .box .n { color:var(--grey); }
+
+  /* detail view */
+  .detail h1 { font-size:26px; font-weight:normal; line-height:1.2; margin:6px 0 4px; }
+  .detail .sub { color:#444; font-size:14px; margin:0 0 8px; }
+  .detail .by, .detail .by a { font-weight:bold; color:var(--ink); }
+  .detail dl { display:grid; grid-template-columns:110px 1fr; gap:3px 10px; margin:12px 0; }
+  .detail dt { color:var(--grey); }
+  .detail dd { margin:0; }
+  .abstract { margin:14px 0; max-width:680px; white-space:pre-line; }
+  .abstract h4 { font-size:11px; color:var(--grey); font-weight:normal; margin:0 0 4px; }
+  .links a { background:var(--hi); margin-right:10px; }
+  .links .full { background:#000; color:#fff; padding:1px 5px; }
+  .unlock { margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .unlock .go, .unlock form button { background:#000; color:#fff; border:0; padding:2px 7px; font-size:12px; cursor:pointer; }
+  .unlock form { display:inline-flex; gap:4px; }
+  .unlock input { height:22px; font-size:12px; padding:0 5px; border:1px solid #999; width:170px; }
+  .unlock .err { color:#c00; }
+  .coll h1 { font-size:26px; font-weight:normal; margin:6px 0 10px; }
+  .coll .desc { max-width:640px; margin:0 0 20px; color:#222; white-space:pre-line; }
+  .coll .entry { margin:0 0 12px; }
+  .coll .entry .a, .coll .entry .a a { color:var(--grey); }
+  .coll .entry .t { font-weight:bold; }
+  .cite { border:1px solid var(--rule); padding:8px; margin-top:14px; max-width:680px; overflow:hidden; }
+  .box .acc { font-size:13px; letter-spacing:.5px; }
+  .cite button { float:right; font-size:11px; }
+  .empty { color:var(--grey); }
+  .toggle { cursor:pointer; color:var(--grey); text-decoration:underline; background:none; border:0; padding:0; font-size:11px; }
+
+  @media (max-width:760px) {
+    .wrap { flex-direction:column; gap:10px; }
+    aside { width:auto; }
+    .bar .nav-extra, #requestLink { display:none; }
+    .bar { gap:12px; }
+    .bar form { margin-left:0; flex:1; }
+    .bar input { width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark" aria-hidden="true">GANGJEONG 강정</div>
+  <div class="bar">
+    <a href="#/" data-i18n="library">자료실</a>
+    <a href="#/collections" data-i18n="collectionsNav">컬렉션</a>
+    <a href="#" id="mainSiteLink" class="nav-extra" data-i18n="calendar">강정 달력</a>
+    <form id="searchForm" role="search">
+      <input id="q" type="search" autocomplete="off" aria-label="Search">
+      <button type="submit" aria-label="Search">&#9906;</button>
+    </form>
+    <div class="right">
+      <a href="#" id="requestLink" data-i18n="request">열람 신청</a>
+      <button class="lang" data-lang="ko">한</button>
+      <button class="lang" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="main"></main>
+  <aside>
+    <div class="hilinks">
+      <a href="#" id="requestLink2" data-i18n="requestShort">열람 신청</a> |
+      <a href="#" id="guideLink" data-i18n="guide">번역 안내</a> |
+      <a href="#" id="contactLink" data-i18n="contact">연락</a>
+    </div>
+    <div id="side"></div>
+  </aside>
+</div>
+
+<!-- Fallback copies of the data files, used when catalogue.json / tags.json can't be fetched (e.g. opening the file locally). -->
+<script type="application/json" id="fallback-catalogue">[{"id": "A0001", "added": "2026-12-09", "title_original": "Showing Up in Gangjeong Village: The Work of Place, Peace, and Appearance at the Jeju Naval Base", "title_ko": "", "title_en": "Showing Up in Gangjeong Village: The Work of Place, Peace, and Appearance at the Jeju Naval Base", "authors": ["Grant Leuning"], "year": 2024, "type": "thesis", "published_in": "University of California San Diego (PhD dissertation)", "language": "en", "abstract_original": "", "abstract_ko": "", "abstract_en": "", "translation_status": "", "description_ko": "", "description_en": "", "collections": ["gangjeong-history"], "doi": "", "publisher_url": "", "open_access_url": "", "korean_db_url": "", "citation": "Leuning, Grant. 2024. \"Showing Up in Gangjeong Village: The Work of Place, Peace, and Appearance at the Jeju Naval Base.\" PhD dissertation, University of California San Diego."}, {"id": "A0002", "added": "2026-12-08", "title_original": "예시 항목: 한국어 논문 제목", "title_ko": "예시 항목: 한국어 논문 제목", "title_en": "Sample item: English title of a Korean article", "authors": ["저자 / Author"], "year": 2015, "type": "article", "published_in": "학술지 이름 / Journal name 12(3)", "language": "ko", "abstract_original": "예시 초록입니다. 실제 항목으로 바꿔 주세요.", "abstract_ko": "예시 초록입니다. 실제 항목으로 바꿔 주세요.", "abstract_en": "Sample abstract. Replace with a real item.", "translation_status": "machine-unreviewed", "description_ko": "", "description_en": "", "collections": ["haenyeo", "jeju-history"], "doi": "", "publisher_url": "", "open_access_url": "", "korean_db_url": "https://www.kci.go.kr/", "citation": "저자. 2015. 「예시 항목」. 『학술지』 12(3)."}, {"id": "A0003", "added": "2026-12-08", "title_original": "Sample item: an English-language chapter", "title_ko": "예시 항목: 영어 단행본 챕터", "title_en": "Sample item: an English-language chapter", "authors": ["Author One", "Author Two"], "year": 2019, "type": "chapter", "published_in": "Edited Volume Title (Publisher)", "language": "en", "abstract_original": "Sample abstract for layout testing. Replace with a real item.", "abstract_ko": "레이아웃 확인용 예시 초록입니다.", "abstract_en": "Sample abstract for layout testing. Replace with a real item.", "translation_status": "machine-reviewed", "description_ko": "", "description_en": "", "collections": ["visual-studies", "philosophy"], "doi": "https://doi.org/10.0000/example", "publisher_url": "", "open_access_url": "", "korean_db_url": "", "citation": "Author One and Author Two. 2019. \"Sample Chapter.\" In Edited Volume Title. Publisher."}]</script>
+<script type="application/json" id="fallback-collections">[{"id": "gureombi", "ko": "구럼비", "en": "Gureombi", "description_ko": "강정 해안의 구럼비 바위와 그 파괴, 그리고 그것을 지키려 한 사람들에 관한 연구.", "description_en": "Work on the Gureombi rock at Gangjeong's shore, its destruction, and those who tried to protect it."}, {"id": "gangjeong-history", "ko": "강정 역사", "en": "Gangjeong History", "description_ko": "강정 마을의 역사와 해군기지 건설에 맞선 2007년 이후의 투쟁에 관한 연구.", "description_en": "Work on Gangjeong village's history and the struggle against the naval base since 2007."}, {"id": "4-3", "ko": "4·3", "en": "4·3", "description_ko": "1947–1954년 제주 4·3과 그 기억, 진상규명에 관한 연구.", "description_en": "Research on the Jeju April Third events of 1947–1954, their memory and the search for truth."}, {"id": "jeju-history", "ko": "제주 역사", "en": "Jeju History", "description_ko": "제주의 탐라 시대부터 근현대까지의 역사, 4·3과 그 기억을 다룬 연구.", "description_en": "Scholarship on Jeju's past from Tamna to the present, including 4·3 and its memory."}, {"id": "shamanism", "ko": "무속", "en": "Shamanism", "description_ko": "제주의 무속, 신화, 굿과 신당에 관한 연구.", "description_en": "Studies of Jeju shamanism: its myths, rituals (gut) and shrines."}, {"id": "haenyeo", "ko": "해녀", "en": "Haenyeo", "description_ko": "제주 해녀의 물질, 공동체, 신앙, 그리고 그 이미지에 관한 연구.", "description_en": "Studies of Jeju's women divers: their work, communities, ritual life and representation."}, {"id": "peace-studies", "ko": "평화학", "en": "Peace Studies", "description_ko": "평화, 비폭력, 갈등 전환과 평화의 섬 제주에 관한 연구.", "description_en": "Research on peace, nonviolence, conflict transformation and Jeju as an 'island of peace'."}, {"id": "demilitarization", "ko": "탈군사화", "en": "Demilitarization", "description_ko": "군사기지, 군사화, 그리고 이에 맞선 저항과 탈군사화 운동에 관한 연구.", "description_en": "Work on military bases, militarization, and the movements that resist and undo them."}, {"id": "visual-studies", "ko": "시각 연구", "en": "Visual Studies", "description_ko": "사진, 벽화, 공공미술 등 제주와 강정의 이미지에 관한 연구.", "description_en": "Research on images of Jeju and Gangjeong: photography, murals and public art."}, {"id": "film-theory", "ko": "영화 이론", "en": "Film Theory", "description_ko": "제주를 담은 영화와 영화 이론에 관한 연구.", "description_en": "Film theory and studies of cinema that depicts Jeju."}, {"id": "tourism", "ko": "관광", "en": "Tourism", "description_ko": "관광과 개발이 제주의 장소와 삶에 미친 영향에 관한 연구.", "description_en": "Studies of tourism and development and their effects on Jeju's places and lives."}, {"id": "gender-studies", "ko": "젠더 연구", "en": "Gender Studies", "description_ko": "제주와 한국의 젠더, 여성의 노동과 삶에 관한 연구.", "description_en": "Research on gender and on women's work and lives in Jeju and Korea."}, {"id": "decolonization", "ko": "탈식민화", "en": "Decolonization", "description_ko": "식민주의의 유산과 탈식민적 실천에 관한 연구.", "description_en": "Work on the legacies of colonialism and on decolonial practice."}, {"id": "critical-theory", "ko": "비판이론", "en": "Critical Theory", "description_ko": "자료실의 연구를 읽는 데 쓰이는 비판이론의 텍스트.", "description_en": "Critical theory texts that inform how the archive's research is read."}, {"id": "philosophy", "ko": "철학", "en": "Philosophy", "description_ko": "장소, 현상학 등 자료실과 관련된 철학 텍스트.", "description_en": "Philosophical texts relevant to the archive, including on place and phenomenology."}]</script>
+
+<script>
+/* ---------- Settings: fill these in ---------- */
+const CONFIG = {
+  catalogueUrl: "catalogue.json",
+  collectionsUrl: "collections.json",
+  mainSite: "../",                      // the Gangjeong calendar page
+  formUrl: "",                          // Google Form for access requests
+  guideUrl: { ko: "", en: "" },         // Translation guide, one monolingual document per page language
+  contact: "",                          // e.g. mailto:someone@example.org
+  filesBase: "",                        // set to https://gangjeong-archive-files.gmleuning.workers.dev once TOKEN_SECRET works
+  perPage: 20
+};
+
+/* ---------- Interface text ---------- */
+const T = {
+  ko: {
+    library:"자료실", collectionsNav:"컬렉션", calendar:"강정 달력", request:"열람 신청", requestShort:"열람 신청",
+    guide:"번역 안내", contact:"연락", collectionsBox:"컬렉션", accession:"등록번호",
+    statement1:"이 자료는 강정 마을 주민과 활동가들을 위해 모은 학술 연구 모음입니다.",
+    statement2:"논문 원문 열람을 원하시면 신청서를 작성해 주세요.",
+    searchPh:"제목, 저자, 초록, 컬렉션 검색", results:"검색 결과", items:"건", noResults:"결과가 없습니다.",
+    allCollections:"모든 컬렉션", authors:"저자", year:"연도", type:"종류", venue:"발표처", language:"언어",
+    abstract:"초록", showOriginal:"원문 초록 보기", hideOriginal:"원문 초록 숨기기", noAbstract:"초록 준비 중",
+    doi:"DOI", publisher:"출판사", openAccess:"공개 사본", koreanDb:"국내 DB",
+    fullText:"원문 보기", unlock:"원문 잠금 해제", password:"열람 비밀번호", enter:"확인",
+    wrongPw:"비밀번호가 맞지 않습니다.", netErr:"연결할 수 없습니다. 잠시 후 다시 시도해 주세요.", lock:"다시 잠그기",
+    citation:"인용", copy:"복사", copied:"복사됨", back:"← 자료실",
+    mtUnreviewed:"기계 번역 · 검토 전", mtReviewed:"기계 번역 · 검토 완료", published:"출판된 번역",
+    today:"오늘", notFound:"항목을 찾을 수 없습니다.", loading:"불러오는 중…",
+    typeNames:{article:"논문", chapter:"단행본 챕터", thesis:"학위논문", "conference paper":"학술대회 발표문", report:"보고서"},
+    langNames:{ko:"한국어", en:"영어", "ko-en":"한국어·영어"}
+  },
+  en: {
+    library:"Library", collectionsNav:"Collections", calendar:"Gangjeong calendar", request:"Request access", requestShort:"request access",
+    guide:"translation guide", contact:"contact", collectionsBox:"Collections", accession:"Accession no.",
+    statement1:"This is an academic research collection gathered for the benefit of Gangjeong villagers and activists.",
+    statement2:"For access to the articles, please fill out the request form.",
+    searchPh:"Search titles, authors, abstracts, collections", results:"Search results", items:"items", noResults:"Nothing found.",
+    allCollections:"All collections", authors:"Authors", year:"Year", type:"Type", venue:"Published in", language:"Language",
+    abstract:"Abstract", showOriginal:"show original abstract", hideOriginal:"hide original abstract", noAbstract:"Abstract in preparation",
+    doi:"DOI", publisher:"Publisher", openAccess:"Open access", koreanDb:"Korean database",
+    fullText:"Full text", unlock:"Unlock full text", password:"archive password", enter:"enter",
+    wrongPw:"Wrong password.", netErr:"Couldn't connect. Please try again later.", lock:"lock again",
+    citation:"Citation", copy:"copy", copied:"copied", back:"← Library",
+    mtUnreviewed:"machine translation · unreviewed", mtReviewed:"machine translation · reviewed", published:"published translation",
+    today:"today", notFound:"Item not found.", loading:"Loading…",
+    typeNames:{article:"article", chapter:"chapter", thesis:"thesis", "conference paper":"conference paper", report:"report"},
+    langNames:{ko:"Korean", en:"English", "ko-en":"Korean–English"}
+  }
+};
+
+/* ---------- State ---------- */
+let LANG = "ko";
+try { LANG = localStorage.getItem("gra-lang") || (navigator.language.startsWith("ko") ? "ko" : "en"); } catch (e) {}
+let ITEMS = [], COLS = {}, COL_LIST = [];
+const $ = s => document.querySelector(s);
+const t = k => T[LANG][k];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Unlock: the Worker checks the password and returns a time-limited token ---------- */
+let TOKEN = null;
+try { const s = JSON.parse(localStorage.getItem("gra-token") || "null"); if (s && s.expires > Date.now()) TOKEN = s; } catch (e) {}
+const unlocked = () => !!(TOKEN && TOKEN.expires > Date.now());
+function saveToken(tok) {
+  TOKEN = tok;
+  try { tok ? localStorage.setItem("gra-token", JSON.stringify(tok)) : localStorage.removeItem("gra-token"); } catch (e) {}
+}
+function fileUrl(it) {
+  return CONFIG.filesBase.replace(/\/+$/, "") + "/file/" + encodeURIComponent(it.id) + "?t=" + encodeURIComponent(TOKEN.token);
+}
+async function unlock(password) {
+  try {
+    const r = await fetch(CONFIG.filesBase.replace(/\/+$/, "") + "/unlock", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password })
+    });
+    if (r.status === 401) return "wrongPw";
+    if (!r.ok) return "netErr";
+    saveToken(await r.json());
+    return "";
+  } catch (e) { return "netErr"; }
+}
+
+/* ---------- Field helpers ---------- */
+const otherLang = () => LANG === "ko" ? "en" : "ko";
+function title(it) { return it["title_" + LANG] || it.title_original || it["title_" + otherLang()]; }
+function abstractFor(it) {
+  // Prefer abstract in the reader's language, then the archive description, then the original.
+  const a = it["abstract_" + LANG];
+  if (a) return { text: a, translated: it.language !== LANG && it.language !== "ko-en" };
+  const d = it["description_" + LANG];
+  if (d) return { text: d, translated: false };
+  if (it.abstract_original) return { text: it.abstract_original, translated: false };
+  return { text: "", translated: false };
+}
+function statusLabel(s) {
+  return { "machine-unreviewed": t("mtUnreviewed"), "machine-reviewed": t("mtReviewed"), "published": t("published") }[s] || "";
+}
+function colName(id) { return COLS[id] ? COLS[id][LANG] : id; }
+function haystack(it) {
+  return [it.id, it.title_original, it.title_ko, it.title_en, (it.authors||[]).join(" "), it.published_in, it.year,
+          it.abstract_original, it.abstract_ko, it.abstract_en, it.description_ko, it.description_en,
+          (it.collections||[]).map(x => COLS[x] ? COLS[x].ko + " " + COLS[x].en + " " + x : x).join(" ")]
+         .join(" ").toLowerCase();
+}
+function clip(s, n) { s = s || ""; return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s; }
+
+/* ---------- Rendering ---------- */
+function authorLinks(it) {
+  return (it.authors||[]).map(a => `<a href="#/search/${encodeURIComponent(a)}">${esc(a)}</a>`).join(", ");
+}
+function colLinks(it) {
+  return (it.collections||[]).map(x => `<a href="#/collection/${encodeURIComponent(x)}">${esc(colName(x))}</a>`).join(" · ");
+}
+function itemHTML(it) {
+  const ab = abstractFor(it);
+  const label = ab.translated ? statusLabel(it.translation_status) : "";
+  return `<div class="item">
+    <div><a class="t" href="#/item/${esc(it.id)}">${esc(title(it))}</a> <span class="a">${authorLinks(it)}</span></div>
+    <div class="v">${esc(it.published_in || "")}${it.year ? ", " + esc(it.year) : ""}</div>
+    ${ab.text ? `<div class="d">${esc(clip(ab.text, 320))}${label ? ` <span class="mt">(${esc(label)})</span>` : ""}</div>` : ""}
+    ${(it.collections||[]).length ? `<div class="tags">${colLinks(it)}</div>` : ""}
+  </div>`;
+}
+function statementHTML() {
+  const form = CONFIG.formUrl ? `<a href="${esc(CONFIG.formUrl)}" target="_blank" rel="noopener"><b>${esc(t("request"))} →</b></a>` : "";
+  return `<div class="statement"><p>${esc(t("statement1"))}</p><p>${esc(t("statement2"))} ${form}</p></div>`;
+}
+function groupLabel(date) {
+  const today = new Date().toISOString().slice(0, 10);
+  return date === today ? t("today") : date;
+}
+function listHTML(list, heading, page, baseHash) {
+  if (!list.length) return `${heading}<p class="empty">${esc(t("noResults"))}</p>`;
+  const pages = Math.ceil(list.length / CONFIG.perPage);
+  page = Math.min(Math.max(1, page), pages);
+  const slice = list.slice((page - 1) * CONFIG.perPage, page * CONFIG.perPage);
+  let html = heading, last = null;
+  for (const it of slice) {
+    if (it.added !== last) { html += `<div class="group"><span class="dots">.....</span><br>${esc(groupLabel(it.added))}</div>`; last = it.added; }
+    html += itemHTML(it);
+  }
+  if (pages > 1) {
+    html += `<div class="pager">`;
+    for (let p = 1; p <= pages; p++) {
+      html += p === page ? `<span class="cur">${p}</span>` : `<a href="${baseHash}/p/${p}">${p}</a>`;
+    }
+    html += `</div>`;
+  }
+  return html;
+}
+function byAdded(a, b) { return (b.added || "").localeCompare(a.added || "") || a.id.localeCompare(b.id); }
+
+function renderHome(page) {
+  $("#main").innerHTML = statementHTML() + listHTML([...ITEMS].sort(byAdded), "", page, "#");
+}
+function renderSearch(q, page) {
+  $("#q").value = q;
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = ITEMS.filter(it => { const h = haystack(it); return terms.every(w => h.includes(w)); }).sort(byAdded);
+  const head = `<div class="crumb">${esc(t("results"))}: “${esc(q)}” — ${hits.length} ${esc(t("items"))}</div>`;
+  $("#main").innerHTML = listHTML(hits, head, page, "#/search/" + encodeURIComponent(q));
+}
+function renderCollection(id) {
+  const c = COLS[id];
+  if (!c) { $("#main").innerHTML = `<p class="empty">${esc(t("notFound"))}</p>`; return; }
+  const hits = ITEMS.filter(it => (it.collections||[]).includes(id))
+    .sort((a, b) => ((a.authors||[])[0] || "").localeCompare((b.authors||[])[0] || "") || title(a).localeCompare(title(b)));
+  const desc = c["description_" + LANG] || c["description_" + otherLang()] || "";
+  $("#main").innerHTML = `<div class="coll">
+    <h1>${esc(c[LANG])}</h1>
+    ${desc ? `<div class="desc">${esc(desc)}</div>` : ""}
+    ${hits.length ? hits.map(it => `<div class="entry"><div class="a">${authorLinks(it)}</div><a class="t" href="#/item/${esc(it.id)}">${esc(title(it))}</a></div>`).join("")
+                  : `<p class="empty">${esc(t("noResults"))}</p>`}
+  </div>`;
+}
+function renderAllCollections() {
+  const counts = countsOf("collections");
+  $("#main").innerHTML = `<div class="crumb">${esc(t("allCollections"))}</div>` +
+    COL_LIST.map(c => `<div class="item"><a class="t" href="#/collection/${esc(c.id)}">${esc(c[LANG])}</a> <span class="a">${esc(c[otherLang()])} · ${counts[c.id] || 0}</span></div>`).join("");
+}
+function fileBlockHTML(it) {
+  if (!CONFIG.filesBase) return "";
+  if (unlocked()) {
+    return `<div class="links"><a class="full" href="${esc(fileUrl(it))}" target="_blank" rel="noopener">${esc(t("fullText"))}</a>` +
+           ` <button class="toggle" id="lockBtn">${esc(t("lock"))}</button></div>`;
+  }
+  return `<div class="unlock">
+    <button class="go" id="unlockBtn">${esc(t("unlock"))}</button>
+    <form id="pwForm" hidden><input type="password" id="pw" autocomplete="current-password" placeholder="${esc(t("password"))}"><button type="submit">${esc(t("enter"))}</button></form>
+    <span class="err" id="pwErr"></span>
+  </div>`;
+}
+function renderItem(id) {
+  const it = ITEMS.find(x => x.id === id);
+  if (!it) { $("#main").innerHTML = `<p class="empty">${esc(t("notFound"))}</p>`; return; }
+  const ab = abstractFor(it);
+  const label = ab.translated ? statusLabel(it.translation_status) : "";
+  const alt = title(it) !== it.title_original ? it.title_original : (it["title_" + otherLang()] || "");
+  const links = [
+    it.doi && `<a href="${esc(it.doi)}" target="_blank" rel="noopener">${esc(t("doi"))}</a>`,
+    it.publisher_url && `<a href="${esc(it.publisher_url)}" target="_blank" rel="noopener">${esc(t("publisher"))}</a>`,
+    it.open_access_url && `<a href="${esc(it.open_access_url)}" target="_blank" rel="noopener">${esc(t("openAccess"))}</a>`,
+    it.korean_db_url && `<a href="${esc(it.korean_db_url)}" target="_blank" rel="noopener">${esc(t("koreanDb"))}</a>`
+  ].filter(Boolean).join("");
+  const showOrig = ab.translated && it.abstract_original && it.abstract_original !== ab.text;
+  $("#main").innerHTML = `<div class="detail">
+    <div class="crumb"><a href="#/">${esc(t("back"))}</a></div>
+    <h1>${esc(title(it))}</h1>
+    ${alt ? `<div class="sub">${esc(alt)}</div>` : ""}
+    <div class="by">${authorLinks(it)}</div>
+    <dl>
+      <dt>${esc(t("type"))}</dt><dd>${esc(t("typeNames")[it.type] || it.type || "")}</dd>
+      <dt>${esc(t("language"))}</dt><dd>${esc(t("langNames")[it.language] || it.language || "")}</dd>
+    </dl>
+    ${it.citation ? `<div class="cite"><button id="copyCite">${esc(t("copy"))}</button><b>${esc(t("citation"))}</b><br>${esc(it.citation)}</div>` : ""}
+    <div class="abstract"><h4>${esc(t("abstract"))}${label ? ` · <span class="mt">${esc(label)}</span>` : ""}</h4>${ab.text ? esc(ab.text) : `<span class="empty">${esc(t("noAbstract"))}</span>`}</div>
+    ${showOrig ? `<button class="toggle" id="origBtn">${esc(t("showOriginal"))}</button><div class="abstract" id="orig" hidden>${esc(it.abstract_original)}</div>` : ""}
+    ${links ? `<div class="links">${links}</div>` : ""}
+    ${fileBlockHTML(it)}
+  </div>`;
+  renderSidebar(it);
+  const ob = $("#origBtn");
+  if (ob) ob.onclick = () => { const o = $("#orig"); o.hidden = !o.hidden; ob.textContent = t(o.hidden ? "showOriginal" : "hideOriginal"); };
+  const cb = $("#copyCite");
+  if (cb) cb.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(it.citation).then(() => cb.textContent = t("copied")); };
+  const ub = $("#unlockBtn");
+  if (ub) ub.onclick = () => { ub.hidden = true; $("#pwForm").hidden = false; $("#pw").focus(); };
+  const pf = $("#pwForm");
+  if (pf) pf.onsubmit = async e => {
+    e.preventDefault();
+    const pw = $("#pw").value;
+    if (!pw) return;
+    pf.querySelector("button").disabled = true;
+    const err = await unlock(pw);
+    if (err) { $("#pwErr").textContent = t(err); pf.querySelector("button").disabled = false; $("#pw").select(); }
+    else renderItem(id);
+  };
+  const lb = $("#lockBtn");
+  if (lb) lb.onclick = () => { saveToken(null); renderItem(id); };
+}
+
+function countsOf(field) {
+  const c = {};
+  ITEMS.forEach(it => (it[field]||[]).forEach(x => c[x] = (c[x] || 0) + 1));
+  return c;
+}
+function boxHTML(heading, rows) {
+  return rows.length ? `<div class="box"><h3>${esc(heading)}</h3><ul>${rows.map(r => `<li>${r}</li>`).join("")}</ul></div>` : "";
+}
+// On an item page: accession number, the item's collections and its tags. Elsewhere: all collections with counts.
+function renderSidebar(it) {
+  if (it) {
+    $("#side").innerHTML =
+      boxHTML(t("accession"), [`<span class="acc">${esc(it.id)}</span>`]) +
+      boxHTML(t("collectionsBox"), (it.collections||[]).map(x => `<a href="#/collection/${encodeURIComponent(x)}">${esc(colName(x))}</a>`));
+  } else {
+    const counts = countsOf("collections");
+    $("#side").innerHTML = boxHTML(t("collectionsBox"),
+      COL_LIST.map(c => `<a href="#/collection/${esc(c.id)}">${esc(c[LANG])}</a> <span class="n">${counts[c.id] || 0}</span>`));
+  }
+}
+function applyChrome() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll(".lang").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
+  $("#q").placeholder = t("searchPh");
+  const set = (sel, url) => { const a = $(sel); if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } };
+  $("#mainSiteLink").href = CONFIG.mainSite;
+  set("#requestLink", CONFIG.formUrl); set("#requestLink2", CONFIG.formUrl);
+  set("#guideLink", CONFIG.guideUrl[LANG]);
+  if (CONFIG.contact) $("#contactLink").href = CONFIG.contact;
+}
+
+/* ---------- Routing: #/ , #/p/2 , #/item/A0001 , #/collection/haenyeo , #/collections , #/search/term ---------- */
+function route() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  const pageOf = i => parts[i] === "p" ? parseInt(parts[i + 1], 10) || 1 : 1;
+  applyChrome(); renderSidebar(null);
+  if (parts[0] === "item") renderItem(parts[1]);
+  else if (parts[0] === "collection") renderCollection(parts[1]);
+  else if (parts[0] === "collections") renderAllCollections();
+  else if (parts[0] === "search") renderSearch(parts[1] || "", pageOf(2));
+  else renderHome(pageOf(0));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Data loading ---------- */
+async function load(url, fallbackId) {
+  try { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); }
+  catch (e) { return JSON.parse(document.getElementById(fallbackId).textContent); }
+}
+(async function init() {
+  $("#main").textContent = T[LANG].loading;
+  [ITEMS, COL_LIST] = await Promise.all([load(CONFIG.catalogueUrl, "fallback-catalogue"), load(CONFIG.collectionsUrl, "fallback-collections")]);
+  COL_LIST.forEach(c => COLS[c.id] = c);
+  $("#searchForm").onsubmit = e => { e.preventDefault(); const q = $("#q").value.trim(); location.hash = q ? "#/search/" + encodeURIComponent(q) : "#/"; };
+  document.querySelectorAll(".lang").forEach(b => b.onclick = () => {
+    LANG = b.dataset.lang; try { localStorage.setItem("gra-lang", LANG); } catch (e) {} route();
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
