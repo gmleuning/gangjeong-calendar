@@ -1203,10 +1203,10 @@ function byAdded(a, b) { return (b.added || "").localeCompare(a.added || "") || 
    Each slot draws a group by weight; an item counts in the first group it belongs to.
    When a group runs out, its slots fall to the random group. */
 const HOME_MIX = [
-  { w: 40, cols: ["gangjeong-history"] },
-  { w: 10, cols: ["haenyeo", "jeju-history", "shamanism"] },
+  { w: 50, cols: ["gangjeong-history", "4-3", "jeju-history", "korean-history"] },
+  { w: 10, cols: ["haenyeo", "shamanism"] },
   { w: 20, cols: ["demilitarization", "peace-studies"] },
-  { w: 30, cols: null }                       // anything
+  { w: 20, cols: null }                       // anything
 ];
 function seededRandom(seedText) {
   let h = 1779033703 ^ seedText.length;
