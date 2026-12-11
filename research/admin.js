@@ -2,7 +2,7 @@
    #/admin              every item in the master catalogue, with search and filters,
                         plus Export (spreadsheet of the whole catalogue) and Import
    #/admin/A0001        edit one item
-   Saving goes through BACKEND (see the bottom of this file). */
+   Saving goes through BACKEND (see the bottom of this file): the cloud master behind the worker. */
 (function () {
   "use strict";
   const SEP = " | ";
@@ -303,65 +303,57 @@
     if (parts[1]) renderEdit(parts[1]); else renderList(LIST_STATE);
   }
 
-  /* ---------- BACKEND: where the master catalogue lives ----------
-     Local: the master is catalogue.json in B:\0_ReSource\gangjeong-research-archive on this computer.
-     Chrome or Edge asks once for that folder; saving writes catalogue.json and catalogue.js there,
-     backs up catalogue.json to _backup_page_edits\ and logs each change in _page_edits_log.csv,
-     exactly like the editor in _catalogue.html. node publish.js --apply then puts it on the site. */
-  let DIR = null, backedUp = false;
-  async function dir() {
-    if (DIR && ((await DIR.queryPermission({ mode: "readwrite" })) === "granted" || (await DIR.requestPermission({ mode: "readwrite" })) === "granted")) return DIR;
-    if (!window.showDirectoryPicker) throw new Error("Admin needs Chrome or Edge on the computer that holds the archive folder.");
-    const h = await window.showDirectoryPicker({ id: "gra-tools", mode: "readwrite" });
-    try { await h.getFileHandle("catalogue.json"); }
-    catch (e) { throw new Error("Pick B:\\0_ReSource\\gangjeong-research-archive (the folder with catalogue.json)."); }
-    return (DIR = h);
+  /* ---------- BACKEND: the master catalogue lives in the cloud, behind the research worker ----------
+     Log in with the admin password; the worker reads and writes R2 _admin/catalogue.json, keeps every
+     previous version in _admin/history/, and serves the public catalogue from it (live within a minute).
+     catalogue.json on B is a working copy: publish.js and r2_upload.js sync it (master.js). */
+  const API = (typeof CONFIG !== "undefined" ? CONFIG.filesBase : "").replace(/\/+$/, "") + "/admin";
+  let AUTH = null, VERSION = null;
+  try { const s = JSON.parse(localStorage.getItem("gra-admin-token") || "null"); if (s && s.expires > Date.now()) AUTH = s; } catch (e) {}
+  function setAuth(a) { AUTH = a; try { a ? localStorage.setItem("gra-admin-token", JSON.stringify(a)) : localStorage.removeItem("gra-admin-token"); } catch (e) {} }
+  async function api(method, path, body) {
+    let r;
+    try {
+      r = await fetch(API + path, { method, headers: Object.assign({ "Content-Type": "application/json" }, AUTH ? { Authorization: "Bearer " + AUTH.token } : {}),
+        body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+    } catch (e) { throw new Error("Couldn't reach the archive server. Check the connection and try again."); }
+    if (r.status === 401 && path !== "/login") { setAuth(null); throw new Error("Your admin login ran out. Log in again; nothing was saved."); }
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || ("Server error " + r.status));
+    return { data, version: r.headers.get("X-Version") };
   }
-  async function readText(d, name) { try { return await (await (await d.getFileHandle(name)).getFile()).text(); } catch (e) { return null; } }
-  async function writeText(d, name, text) { const w = await (await d.getFileHandle(name, { create: true })).createWritable(); await w.write(text); await w.close(); }
-  const csvCell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
   const BACKEND = window.GRA_ADMIN_BACKEND || {
-    where: () => "master: catalogue.json on this computer",
+    where: () => "master: cloud (live on the site within a minute of saving)",
     async ready() {
-      if (DIR) return true;
-      shell(`<h1>Admin</h1><p>Admin edits the master catalogue on this computer. Pick the folder
-        <b>B:\\0_ReSource\\gangjeong-research-archive</b> when Chrome asks.</p>
-        <div class="bar"><button id="admPick">Open the archive folder</button><button class="sec" id="admLeave">Leave admin</button><span class="msg" id="admMsg"></span></div>`);
+      if (AUTH && AUTH.expires > Date.now()) return true;
+      shell(`<h1>Admin</h1>
+        <form id="admLogin" class="bar"><input type="password" id="admPw" autocomplete="current-password" placeholder="admin password" style="height:24px;font-size:12px">
+        <button type="submit">Log in</button><button type="button" class="sec" id="admLeave">Leave admin</button><span class="msg" id="admMsg"></span></form>`);
       $("#admLeave").onclick = leave;
-      $("#admPick").onclick = async () => {
-        try { await dir(); route(location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent)); }
-        catch (e) { msg(e.name === "AbortError" ? "No folder picked." : e.message, true); }
+      $("#admPw").focus();
+      $("#admLogin").onsubmit = async ev => {
+        ev.preventDefault();
+        const pw = $("#admPw").value; if (!pw) return;
+        msg("Checking…");
+        try {
+          const { data } = await api("POST", "/login", { password: pw });
+          setAuth(data); MASTER = null;
+          route(location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent));
+        } catch (e) { msg(e.message === "wrong password" ? "Wrong password." : e.message, true); $("#admPw").select(); }
       };
       return false;
     },
     async load() {
-      const t = await readText(await dir(), "catalogue.json");
-      if (t === null) throw new Error("catalogue.json not found in that folder.");
-      return JSON.parse(t.replace(/^\ufeff/, ""));
+      const { data, version } = await api("GET", "/catalogue");
+      VERSION = version;
+      return data;
     },
     async save(batch, why) {
-      const d = await dir();
-      const text = await readText(d, "catalogue.json");
-      const disk = JSON.parse(text.replace(/^\ufeff/, ""));
-      if (!backedUp) {
-        const b = await d.getDirectoryHandle("_backup_page_edits", { create: true });
-        await writeText(b, "catalogue-" + new Date().toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15) + ".json", text);
-        backedUp = true;
-      }
-      const now = new Date().toISOString(), log = [];
-      for (const { id, changes } of batch) {
-        const e = disk.find(x => x.id === id);
-        if (!e) throw new Error(id + " is not in catalogue.json on disk. Nothing was saved.");
-        for (const [k, v] of Object.entries(changes)) { log.push([now, id, k, JSON.stringify(e[k] ?? ""), JSON.stringify(v)]); e[k] = v; }
-        e.edited = now.slice(0, 10);
-      }
-      await writeText(d, "catalogue.json", JSON.stringify(disk, null, 2));
-      await writeText(d, "catalogue.js", "window.CATALOGUE = " + JSON.stringify(disk) + ";\n");
-      let lt = await readText(d, "_page_edits_log.csv");
-      if (lt === null) lt = "\ufeff" + ["Time", "ID", "Field", "Old", "New"].map(csvCell).join(",") + "\r\n";
-      await writeText(d, "_page_edits_log.csv", lt + log.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n");
-      return `Saved ${log.length} field${log.length === 1 ? "" : "s"} (${why}) to catalogue.json. Run node publish.js --apply to put it on the site.`;
-    }
+      const { data } = await api("POST", "/save", { version: VERSION, why, batch });
+      VERSION = data.version;
+      return `Saved ${data.fields} field${data.fields === 1 ? "" : "s"} (${why}). Live on the site within a minute.`;
+    },
+    logout() { setAuth(null); MASTER = null; }
   };
 
   window.GRAdmin = { route };
