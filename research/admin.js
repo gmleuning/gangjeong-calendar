@@ -2,6 +2,7 @@
    #/admin              every item in the master catalogue, with search and filters,
                         plus Export (spreadsheet of the whole catalogue) and Import
    #/admin/A0001        edit one item
+   #/admin/new          add an article: pick its file, fill in the fields; the worker gives it the next A-number
    Saving goes through BACKEND (see the bottom of this file): the cloud master behind the worker. */
 (function () {
   "use strict";
@@ -172,6 +173,7 @@
     shell(`<h1>Admin · master catalogue</h1>
       <div class="msg">${MASTER.length} items · ${MASTER.length - nDeac} live · ${nDeac} de-accessioned · ${nCheck} need checking · ${esc(BACKEND.where())}</div>
       <div class="bar">
+        <a class="btn" href="#/admin/new">Add article</a>
         <button id="admExport">Export spreadsheet</button>
         <button id="admImportBtn">Import spreadsheet</button><input type="file" id="admFile" accept=".xlsx,.xls,.csv" hidden>
         <button class="sec" id="admReload">Reload</button>
@@ -244,12 +246,27 @@
   function renderEdit(id) {
     const e = MASTER.find(x => x.id === id);
     if (!e) { shell(`<p>No item ${esc(id)}. <a href="#/admin">← Admin</a></p>`); return; }
-    const cols = window.GRA_COLLECTIONS || [];
     const d = e.deaccessioned;
     let h = `<div class="crumb"><a href="#/admin">← Admin</a> · <a href="#/item/${esc(id)}">public page</a></div>
       <h1>Edit ${esc(id)}</h1>
       ${d ? `<div class="msg err">De-accessioned ${esc(d.date || "")} · ${esc(d.reason || "")}${d.note ? ": " + esc(d.note) : ""}</div>` : ""}
       <div class="ro">File: ${esc(e.file || "")}<br>Added ${esc(e.added || "")}${e.edited ? " · edited " + esc(e.edited) : ""}</div>`;
+    h += fieldsHtml(e);
+    h += `<div class="bar"><button id="admSave">Save</button><a class="btn" style="background:#ddd;color:#111" href="#/admin">Cancel</a><span class="msg" id="admMsg"></span></div>`;
+    shell(h);
+    $("#admSave").onclick = async () => {
+      const ch = readFields(e, true);
+      if (!Object.keys(ch).length) { msg("Nothing changed."); return; }
+      $("#admSave").disabled = true; msg("Saving…");
+      try { const r = await BACKEND.save([{ id, changes: ch }], "edit " + id); await loadMaster(true); msg(r || "Saved."); setTimeout(() => { if (location.hash === "#/admin/" + id) renderEdit(id); }, 900); }
+      catch (err) { msg(err.name === "AbortError" ? "Cancelled." : err.message, true); $("#admSave").disabled = false; }
+    };
+  }
+
+  // The form fields for one entry (an empty object for a new article).
+  function fieldsHtml(e) {
+    const cols = window.GRA_COLLECTIONS || [];
+    let h = "";
     for (const [k, label, kind] of FIELDS) {
       h += `<label for="f_${k}">${esc(label)}</label>`;
       if (kind === "collections") {
@@ -259,9 +276,10 @@
       } else if (kind === "area" || kind === "lines") h += `<textarea id="f_${k}">${esc(valueFor(e, k, kind))}</textarea>`;
       else h += `<input type="text" id="f_${k}" value="${esc(valueFor(e, k, kind))}">`;
     }
-    h += `<div class="bar"><button id="admSave">Save</button><a class="btn" style="background:#ddd;color:#111" href="#/admin">Cancel</a><span class="msg" id="admMsg"></span></div>`;
-    shell(h);
-    $("#admSave").onclick = async () => {
+    return h;
+  }
+  // What the form holds; with onlyChanged, just the fields that differ from e.
+  function readFields(e, onlyChanged) {
       const ch = {};
       for (const [k, , kind] of FIELDS) {
         let v;
@@ -275,13 +293,60 @@
           else if (kind === "year") v = cellValue("year", raw);
           else v = raw.trim();
         }
-        if (!same(e[k] === undefined ? empty(k) : e[k], v)) ch[k] = v;
+        if (!onlyChanged ? !same(empty(k), v) : !same(e[k] === undefined ? empty(k) : e[k], v)) ch[k] = v;
       }
-      if (!Object.keys(ch).length) { msg("Nothing changed."); return; }
-      $("#admSave").disabled = true; msg("Saving…");
-      try { const r = await BACKEND.save([{ id, changes: ch }], "edit " + id); await loadMaster(true); msg(r || "Saved."); setTimeout(() => { if (location.hash === "#/admin/" + id) renderEdit(id); }, 900); }
-      catch (err) { msg(err.name === "AbortError" ? "Cancelled." : err.message, true); $("#admSave").disabled = false; }
+      return ch;
+  }
+
+  /* ---------- add an article ---------- */
+  const normTitle = s => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  const normDoi = s => String(s || "").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim();
+  function renderAdd() {
+    let h = `<div class="crumb"><a href="#/admin">← Admin</a></div>
+      <h1>Add article</h1>
+      <div class="ro">It gets the next accession number (A${String(nextNumber()).padStart(4, "0")} now). Its file is stored in the cloud
+        as "A-number_Surname. Title (Year)", and it shows on the site within a minute.</div>
+      <label for="f_file">File (PDF)</label><input type="file" id="f_file" accept=".pdf,application/pdf">
+      <div class="ro" id="admFileInfo"></div>`;
+    h += fieldsHtml({});
+    h += `<div id="admDup"></div>
+      <div class="bar"><button id="admAdd">Add to the archive</button><a class="btn" style="background:#ddd;color:#111" href="#/admin">Cancel</a><span class="msg" id="admMsg"></span></div>`;
+    shell(h);
+    $("#f_file").onchange = () => {
+      const f = $("#f_file").files[0];
+      $("#admFileInfo").textContent = f ? `${f.name} · ${(f.size / 1048576).toFixed(1)} MB` : "";
     };
+    let confirmedDup = false;
+    const inputs = document.querySelectorAll(".adm input, .adm textarea");
+    inputs.forEach(x => x.addEventListener("input", () => { confirmedDup = false; $("#admDup").innerHTML = ""; }));
+    $("#admAdd").onclick = async () => {
+      const file = $("#f_file").files[0];
+      if (!file) { msg("Pick the article's file first.", true); return; }
+      const fields = readFields({}, false);
+      if (!(fields.title_original || fields.title_en || fields.title_ko)) { msg("Give the article a title.", true); return; }
+      if (!confirmedDup) {
+        const t = [fields.title_original, fields.title_en, fields.title_ko].map(normTitle).filter(Boolean), d = normDoi(fields.doi);
+        const dups = MASTER.filter(e => (d && normDoi(e.doi) === d) || [e.title_original, e.title_en, e.title_ko].map(normTitle).some(x => x && t.includes(x)));
+        if (dups.length) {
+          $("#admDup").innerHTML = `<div class="msg err" style="margin:8px 0">Already in the catalogue with the same title or DOI: ` +
+            dups.map(e => `<a href="#/admin/${esc(e.id)}">${esc(e.id)}</a> ${esc(titleOf(e))}`).join("; ") +
+            `. Press the button again to add it anyway.</div>`;
+          confirmedDup = true; return;
+        }
+      }
+      $("#admAdd").disabled = true; msg("Uploading " + file.name + "…");
+      try {
+        const r = await BACKEND.add(file, fields);
+        await loadMaster(true);
+        shell(`<div class="crumb"><a href="#/admin">← Admin</a></div><h1>Added ${esc(r.id)}</h1>
+          <p class="msg">Stored as ${esc(r.key)}. It shows on the site within a minute.</p>
+          <div class="bar"><a class="btn" href="#/admin/new">Add another</a><a class="btn" style="background:#ddd;color:#111" href="#/admin/${esc(r.id)}">Edit ${esc(r.id)}</a>
+          <a class="btn" style="background:#ddd;color:#111" href="#/item/${esc(r.id)}">Public page</a></div>`);
+      } catch (err) { msg(err.message, true); $("#admAdd").disabled = false; }
+    };
+  }
+  function nextNumber() {
+    return MASTER.reduce((mx, e) => { const m = /^A(\d{4,})$/.exec(e.id || ""); return m ? Math.max(mx, Number(m[1])) : mx; }, 0) + 1;
   }
 
   async function loadMaster(force) {
@@ -300,7 +365,7 @@
     if (!(await BACKEND.ready())) return;
     try { await loadMaster(); }
     catch (e) { shell(`<p class="msg err">${esc(e.name === "AbortError" ? "No folder picked." : e.message)}</p><p><button id="admRetry">Try again</button></p>`); $("#admRetry").onclick = () => { MASTER = null; route(parts); }; return; }
-    if (parts[1]) renderEdit(parts[1]); else renderList(LIST_STATE);
+    if (parts[1] === "new") renderAdd(); else if (parts[1]) renderEdit(parts[1]); else renderList(LIST_STATE);
   }
 
   /* ---------- BACKEND: the master catalogue lives in the cloud, behind the research worker ----------
@@ -352,6 +417,19 @@
       const { data } = await api("POST", "/save", { version: VERSION, why, batch });
       VERSION = data.version;
       return `Saved ${data.fields} field${data.fields === 1 ? "" : "s"} (${why}). Live on the site within a minute.`;
+    },
+    async add(file, fields) {
+      const fd = new FormData();
+      fd.append("file", file); fd.append("fields", JSON.stringify(fields)); fd.append("version", VERSION || "");
+      let r;
+      try { r = await fetch(API + "/add", { method: "POST", headers: AUTH ? { Authorization: "Bearer " + AUTH.token } : {}, body: fd, cache: "no-store" }); }
+      catch (e) { throw new Error("Couldn't reach the archive server. Check the connection and try again; nothing was added."); }
+      if (r.status === 401) { setAuth(null); throw new Error("Your admin login ran out. Log in again; nothing was added."); }
+      if (r.status === 404) throw new Error("The archive server can't add articles yet: its update hasn't been deployed.");
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.error || ("Server error " + r.status));
+      VERSION = data.version;
+      return data;
     },
     logout() { setAuth(null); MASTER = null; }
   };
