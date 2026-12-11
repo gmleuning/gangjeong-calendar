@@ -1058,7 +1058,7 @@ Translation: [paste]
 <script>
 /* ---------- Settings: fill these in ---------- */
 const CONFIG = {
-  catalogueUrl: "catalogue.json",
+  catalogueUrl: ["https://gangjeong-archive-files.gmleuning.workers.dev/catalogue", "catalogue.json"], // live master first, then the copy in this repo
   collectionsUrl: "collections.json",
   mainSite: "../",                      // the Gangjeong calendar page
   formUrl: "",                          // Google Form for access requests
@@ -1364,7 +1364,7 @@ function renderAdmin(parts) {
   $("#main").textContent = t("loading");
   ADMIN_JS = ADMIN_JS || new Promise((ok, bad) => {
     const s = document.createElement("script");
-    s.src = "admin.js?v=1"; s.onload = ok; s.onerror = () => { ADMIN_JS = null; bad(); };
+    s.src = "admin.js?v=2"; s.onload = ok; s.onerror = () => { ADMIN_JS = null; bad(); };
     document.head.appendChild(s);
   });
   ADMIN_JS.then(() => window.GRAdmin.route(parts), () => { $("#main").textContent = t("netErr"); });
@@ -1409,9 +1409,11 @@ function route() {
 }
 
 /* ---------- Data loading ---------- */
-async function load(url, fallbackId) {
-  try { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); }
-  catch (e) { return JSON.parse(document.getElementById(fallbackId).textContent); }
+async function load(urls, fallbackId) {
+  for (const url of [].concat(urls)) {
+    try { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); } catch (e) {}
+  }
+  return JSON.parse(document.getElementById(fallbackId).textContent);
 }
 (async function init() {
   $("#main").textContent = T[LANG].loading;
