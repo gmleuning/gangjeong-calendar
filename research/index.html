@@ -1364,7 +1364,7 @@ function renderAdmin(parts) {
   $("#main").textContent = t("loading");
   ADMIN_JS = ADMIN_JS || new Promise((ok, bad) => {
     const s = document.createElement("script");
-    s.src = "admin.js?v=2"; s.onload = ok; s.onerror = () => { ADMIN_JS = null; bad(); };
+    s.src = "admin.js?v=3"; s.onload = ok; s.onerror = () => { ADMIN_JS = null; bad(); };
     document.head.appendChild(s);
   });
   ADMIN_JS.then(() => window.GRAdmin.route(parts), () => { $("#main").textContent = t("netErr"); });
