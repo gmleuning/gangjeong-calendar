@@ -21,4 +21,7 @@ and drawn with two pen widths. It has the 2,350 common syllables; NanumSquare co
 `HersheySans-400/600/800.woff2`: Hershey Sans, single-line, from the same collection
 (`p5_single_line_svg_fonts/single_line_svg_fonts/Hershey/HersheySans1.svg`), drawn with the same square pen by
 `draw_square.py`; the full stops, commas and curly quotes are redrawn as squares. The Hershey Fonts were originally
-created by Dr. A. V. Hershey while working at the U.S. National Bureau of Standards. Used by the calendar page.
+created by Dr. A. V. Hershey while working at the U.S. National Bureau of Standards. The format of the
+font data in this distribution was originally created by James Hurt, Cognition, Inc., 900 Technology Park Drive,
+Billerica, MA 01821 (mit-eddie!ci-dandelion!hurt). Free for any use as long as these acknowledgements travel with the
+font data and it isn't converted to the U.S. NTIS format. SVG version by Windell H. Oskay. Used by the calendar page.
