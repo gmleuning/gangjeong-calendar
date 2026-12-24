@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구럼비 · Gureombi</title>
+<meta name="description" content="Gureombi was a single shelf of rock, 1.2 kilometres long, on the shore of Gangjeong Village, Jeju. Memories and photographs. 구럼비는 강정마을 바닷가의 1.2km 너럭바위였다.">
+<meta name="theme-color" content="#ebd35f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="구럼비 · Gureombi">
+<meta property="og:description" content="A rock on the shore of Gangjeong Village, remembered by the people who knew it.">
+<meta property="og:url" content="https://gangjeong.org/gureombi/">
+<meta property="og:image" content="https://gangjeong.org/gureombi/wake-up.jpg">
+<style>
+/* Black ink on yellow paper: one printed leaflet, set like gmas.gangjeong.org. Titles in the Hershey Roman fonts
+   (A. V. Hershey, 1967), text in Routed Gothic (Darren Embry, SIL Open Font License), Korean in NanumSquare. */
+@font-face{font-family:"Hershey Simplex";font-display:swap;src:url(hershey-simplex.woff2) format("woff2")}
+@font-face{font-family:"Hershey Duplex";font-display:swap;src:url(hershey-duplex.woff2) format("woff2")}
+@font-face{font-family:"Hershey Complex";font-display:swap;src:url(hershey-complex.woff2) format("woff2")}
+@font-face{font-family:"Hershey Triplex";font-display:swap;src:url(hershey-triplex.woff2) format("woff2")}
+@font-face{font-family:"Routed Gothic";font-display:swap;src:url(routed-gothic.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(../fonts/NanumSquare-700.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(../fonts/NanumSquare-800.woff2) format("woff2")}
+:root{color-scheme:light;--y:#ebd35f;--k:#1b1a18;--m:clamp(16px,2.2vw,34px);--ko:NanumSquare,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--text:"Routed Gothic",var(--ko)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--y);color:var(--k);font:400 18px/1.42 var(--text);font-synthesis:none;word-break:keep-all;overflow-wrap:break-word}
+[lang=ko]{font-family:var(--ko);font-weight:700}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+p,figure,blockquote,ol{margin:0;padding:0}
+p+p{margin-top:.7em}
+.fold{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 22px;padding:12px var(--m) 10px;font:400 17px/1.2 "Hershey Simplex",var(--ko);text-transform:uppercase}
+.fold a{text-decoration:none;padding:5px 0}.fold a:hover{text-decoration:underline;text-decoration-thickness:4px}.fold a:first-child{margin-right:auto}
+h1{margin:0;font:800 clamp(80px,17.5vw,330px)/.92 var(--ko);letter-spacing:-.05em}
+h1 span{display:block;font:400 .42em/1 "Hershey Triplex",var(--ko);letter-spacing:-.045em;text-transform:uppercase;margin:.16em 0 .2em}
+h2{margin:0 0 .45em;font:400 31px/1.16 "Hershey Complex",var(--ko);text-transform:uppercase}
+h2 [lang=ko]{font-weight:800;font-size:.9em}
+.leaf{display:grid;grid-template-columns:minmax(0,7.3fr) minmax(0,4.7fr);gap:0 var(--m);padding-left:var(--m);align-items:start}
+.leaf>*,.pair>*{min-width:0}
+.stack>*+*{margin-top:calc(var(--m)*1.3)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--m)}
+.pad{padding-right:var(--m)}
+.big{font-size:clamp(21px,1.85vw,27px);line-height:1.38}
+.solid{background:var(--k);color:var(--y);padding:clamp(18px,2.2vw,34px)}
+.small,cite,figcaption{font-size:15px;line-height:1.4}
+/* pictures are printed in black on the paper; the link opens each one in colour */
+img{display:block;width:100%;height:auto;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.35) brightness(1.12)}
+figcaption{padding-top:7px}
+.edge{margin-left:calc(var(--m)*-1)}.edge figcaption{padding-left:var(--m)}
+blockquote p[lang=ko]{font-size:21px;line-height:1.5}
+cite{display:block;margin-top:.7em;font-style:normal}
+.shout p:first-child{font:800 clamp(30px,3.5vw,60px)/1.22 var(--ko);letter-spacing:-.03em}
+.shout p+p{font-size:clamp(21px,1.85vw,27px);line-height:1.3}
+.dates{list-style:none}
+.dates li+li{margin-top:1.1em}
+.dates time{display:block;font:400 25px/1.2 "Hershey Duplex",var(--ko);text-transform:uppercase;margin-bottom:.15em}
+.end{padding:44px var(--m) 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px var(--m)}
+.end h2{font:400 18px/1.3 "Hershey Duplex",var(--ko);margin-bottom:.2em}
+@media(max-width:860px){
+.leaf{display:block;padding:0 var(--m)}.leaf>*+*{margin-top:34px}
+/* on a phone the introduction follows the first picture */
+main.leaf{display:flex;flex-direction:column;align-items:stretch;gap:34px}main>.stack{display:contents}main>.stack>*{margin-top:0}h1,h1+figure,.first{order:-1}
+.pad{padding-right:0}.stack>*+*{margin-top:34px}
+.solid{margin-left:9vw;margin-right:calc(var(--m)*-1)}
+.edge{margin-right:calc(var(--m)*-1)}.edge figcaption{padding-right:var(--m)}
+h1{font-size:30vw}
+.end{grid-template-columns:1fr}}
+@media(max-width:560px){.pair{display:block}.pair>*+*{margin-top:34px}.fold{gap:0 16px;font-size:16px}.fold a{padding:8px 0}}
+</style>
+</head>
+<body>
+<nav class="fold" aria-label="Pages">
+<a href="../">Gangjeong <span lang="ko">강정</span></a>
+<a href="../">Calendar</a>
+<a href="../research/">Research Archive</a>
+<a href="https://gmas.gangjeong.org/">Media Activism School</a>
+</nav>
+<main class="leaf">
+<div class="stack">
+<h1 lang="ko">구럼비 <span lang="en">Gureombi</span></h1>
+<figure class="edge">
+<a href="wake-up.jpg"><img src="wake-up.jpg" width="1920" height="1280" alt="A large yellow board hand-painted in black Korean letters, “Wake up, Gureombi,” lying on trestles in a workshop hung with protest T-shirts."></a>
+<figcaption><span lang="ko">“구럼비야 일어나라.”</span> “Wake up, Gureombi.” A hand-painted sign.</figcaption>
+</figure>
+<div class="pair">
+<section class="solid" aria-label="Dates">
+<ol class="dates">
+<li><time datetime="2007-08-20">August 20, 2007</time><p lang="ko">주민투표에서 725명 가운데 680명이 해군기지에 반대했다.</p><p>The village votes. Of 725 people, 680 are against the naval base.</p></li>
+<li><time datetime="2011-09-02">September 2, 2011</time><p lang="ko">새벽에 경찰이 들어와 바위에서 살던 사람들을 몰아냈다.</p><p>Police come at dawn and drive out the people living on the rock.</p></li>
+<li><time datetime="2012-03-07">March 7, 2012</time><p lang="ko">발파가 시작되었다. 일주일 뒤 정부는 이런 바위가 제주 해안 곳곳에 있다고 발표했다.</p><p>The blasting begins. A week later the government states that rock like this is found all along Jeju’s coast.</p></li>
+<li><time datetime="2016">2016</time><p lang="ko">제주해군기지가 문을 열었다.</p><p>The Jeju Naval Base opens.</p></li>
+<li><time datetime="2020-03-07">March 7, 2020</time><p lang="ko">송강호와 사하자가 허가 없이 기지에 들어갔다. 송강호는 남은 바위 위에서 기도했고, 사하자는 그 위에 누웠다. 송강호는 이 일로 감옥에 갇혔다.</p><p>Song Kang-ho and Sahaja enter the base without permission. On the piece of rock that is left, Song prays and Sahaja lies down. Song is imprisoned for it.</p></li>
+</ol>
+</section>
+<div class="stack">
+<blockquote>
+<p lang="ko">“아버지에게 낚시를 배우고 어머니에게 먹을 것과 못 먹는 것을 구분하고 장만하는 법을 배웠으며 친우들과 수많은 추억을 쌓았던 곳이 구럼비 바위 중덕 바닷가였습니다.”</p>
+<p>“The Jungdeok shore, on Gureombi, was where I learned to fish from my father, learned from my mother what could be eaten and what could not and how to prepare it, and made countless memories with my friends.”</p>
+<cite><span lang="ko">고권일</span> Go Gwon-il, villager, 2016</cite>
+</blockquote>
+<blockquote>
+<p lang="ko">“수많은 사람들이 구럼비 앞에서 기도하고 약속했어요. … 이런 맹세를 저 바위가 들었고 그것을 기억하며 여전히 살아서 누워있다고 생각하죠.”</p>
+<p>“Countless people prayed and made promises before Gureombi. [...] People believe that the rock remembers, even as it lays there alive.”</p>
+<cite><span lang="ko">송강호</span> Song Kang-ho, peace activist</cite>
+</blockquote>
+<blockquote>
+<p lang="ko">“내 님을 껴안듯이 따뜻함이 느껴져요. 이렇게 눕잖아요? 이렇게 누워요. 좋잖아요? 물침대예요. 이런 바위가 제주도에는 없습니다.”</p>
+<p>“Often, I can feel warmth from it. When I lay down on Gureombi like this, it feels good, like a waterbed. There are no other rocks like this on Jeju Island.”</p>
+<cite><span lang="ko">양윤모</span> Yang Yoon-mo, film critic, who lived on the rock, 2011</cite>
+</blockquote>
+</div>
+</div>
+</div>
+
+<div class="stack" style="padding-top:12px">
+<section class="pad first">
+<p class="big" lang="ko">구럼비는 강정마을 바닷가를 따라 1.2km 이어지던 하나의 너럭바위였다. 마을 사람들은 여기서 고기를 잡고, 물을 긷고, 기도하고, 쉬었다. 2012년, 제주해군기지를 짓기 위해 폭파되었다.</p>
+<p class="big">Gureombi was a single shelf of rock that ran for 1.2 kilometres along the shore of Gangjeong Village. People fished from it, drew water from it, prayed on it and rested on it. In 2012 it was blasted to build the Jeju Naval Base.</p>
+</section>
+<figure>
+<a href="fence-06-interview.jpg"><img src="fence-06-interview.jpg" width="1280" height="719" alt="A person being interviewed looks up, a finger at their lips. Subtitle: I loved standing on Gureombi and gazing endlessly."></a>
+<figcaption class="pad"><span lang="ko">“구럼비에 서서 하염없이 바라보는 걸 좋아했었어요.”</span> Still from <a href="https://gmas.gangjeong.org/fence">FENCE</a>, 2026.</figcaption>
+</figure>
+<section class="pad">
+<h2>The rock <span lang="ko">바위</span></h2>
+<p lang="ko">제주 해안의 바위는 대부분 검고 구멍이 많고 뾰족하다. 구럼비는 매끄러웠다. 맨발로 걸을 수 있었고, 누울 수 있었다. 이름은 바위 둘레에 자라던 구럼비낭, 곧 까마귀쪽나무에서 왔다고도 하고, 아홉 암자를 뜻하는 구암비에서 왔다고도 한다.</p>
+<p>Most of Jeju’s shore is black, porous and sharp. Gureombi was smooth. You could walk on it barefoot, and you could lie down. Some say it is named for the gureombi trees that grew around it. Others trace the name to guambi, nine hermitages.</p>
+</section>
+<blockquote class="solid shout">
+<p lang="ko">강정이 구럼비고, 구럼비가 강정이다.</p>
+<p>Gangjeong is the Gureombi. Gureombi is the Gangjeong.</p>
+<cite><span lang="ko">강정마을 주민</span> A villager</cite>
+</blockquote>
+<section class="pad">
+<h2>Grandmother Water <span lang="ko">할망물</span></h2>
+<p lang="ko">바위 틈에서 맑은 샘이 솟았다. 그 가운데 하나인 할망물에서 마을 사람들은 제를 지낼 때 쓸 정결한 물을 길었다. 민물과 바닷물이 만나는 웅덩이에는 붉은발말똥게와 맹꽁이, 제주새뱅이가 살았다. 바위에서 농성하던 사람들의 부엌은 지금도 할망물식당이라는 이름으로 밥을 짓는다.</p>
+<p>Springs rose through the rock. From one, Halmangmul, villagers drew the pure water they needed for ritual. In the pools where fresh water met the sea lived red-clawed crabs, narrow-mouthed toads and Jeju freshwater shrimp. The kitchen that fed the people occupying the rock still cooks today, and still carries the spring’s name.</p>
+</section>
+</div>
+</main>
+
+<div class="leaf" style="grid-template-columns:minmax(0,4.7fr) minmax(0,7.3fr);margin-top:calc(var(--m)*1.3)">
+<div class="stack">
+<blockquote>
+<p lang="ko">“물이 있는 바로 근처에만 가면 우리의 먹거리가 엄청나게 많이 있었고, 그래서 이제 우리 먹거리를 구하는 곳이기도 하고, 일상에 지쳤을 때 … 휴식도 취할 수 있는 그런 곳이라고 봅니다.”</p>
+<p>“If you went near the water, there was a lot of food for us, so it was a place where we went fishing, where we ate, it was a place where we could relax when we were tired of daily life.”</p>
+<cite><span lang="ko">김성규</span> Kim Sung-Kyu, farmer and poet</cite>
+</blockquote>
+<section>
+<h2>See the rock <span lang="ko">바위를 보려면</span></h2>
+<p lang="ko">구럼비를 찍은 사진은 사용 허락을 받는 대로 여기에 싣는다. 그때까지는 조성봉 감독의 영화 〈구럼비, 바람이 분다〉에서 바위를 볼 수 있다.</p>
+<p>Photographs of the rock itself will be added here as permission is given. Until then you can see it in Cho Sung-bong’s film <a href="https://www.youtube.com/watch?v=1gIrKvIwUI8">Gureombi, The Wind Is Blowing</a>.</p>
+</section>
+</div>
+<div class="stack">
+<figure>
+<a href="fence-08-sea.jpg"><img src="fence-08-sea.jpg" width="1280" height="719" alt="Open sea, with loose black boulders along the shore. Subtitle: Someday a different voice will emerge from this village of Gangjeong again."></a>
+<figcaption class="pad"><span lang="ko">구럼비가 아닌 다른 바닷가.</span> The shore today. These loose boulders are not Gureombi. Still from <a href="https://gmas.gangjeong.org/fence">FENCE</a>, 2026.</figcaption>
+</figure>
+<blockquote class="solid shout">
+<p lang="ko">아침에 우리가 일어나면 ‘구럼비야 일어나라’라고 말합니다. 나는 그것이 일어날 것만 같습니다.</p>
+<p>When we wake up in the morning, we say, “Wake up, Gureombi.” And I feel like that’s going to happen.</p>
+<cite><span lang="ko">사하자</span> Sahaja, peace activist</cite>
+</blockquote>
+</div>
+</div>
+
+<footer class="end small">
+<div><h2>Rock, springs, voices</h2><p>Grant Leuning, <a href="https://escholarship.org/uc/item/4dc9x971">Showing Up in Gangjeong Village</a>, 2024: the villager, Kim Sung-Kyu, Song Kang-ho and Sahaja. Yang Yoon-mo was recorded by Jane Jin Kaisen in 2011.</p></div>
+<div><h2>Press</h2><p>Go Gwon-il: <a href="http://h21.hani.co.kr/arti/politics/politics_general/42172.html">Hankyoreh21, August 2, 2016</a>. Vote and blasting: <a href="https://www.khan.co.kr/article/201203071448221">Kyunghyang Shinmun, March 7, 2012</a>. Government statement: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148729599">Korea Policy Briefing, March 14, 2012</a>.</p></div>
+<div><h2>Pictures</h2><p>Printed in black here. Click or tap one to see it in colour.</p></div>
+</footer>
+</body>
+</html>
