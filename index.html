@@ -22,7 +22,9 @@
 @font-face{font-family:Kordansun;font-weight:800;font-display:swap;src:url(fonts/Kordansun-800.woff2) format("woff2")}
 @font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(fonts/NanumSquare-700.woff2) format("woff2")}
 @font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(fonts/NanumSquare-800.woff2) format("woff2")}
-:root{color-scheme:light;--y:#ebd35f;--k:#1b1a18;--m:clamp(16px,2.2vw,34px);
+:root{color-scheme:light;--y:#ebd35f;--k:#1b1a18;--m:clamp(18px,2.4vw,40px);
+  --t:clamp(120px,10.4vw,200px);--g:clamp(24px,3.4vw,60px);--row:clamp(52px,6vw,104px); /* title column, gap across, gap down */
+ 
   --ko:Kordansun,"Routed Gothic",NanumSquare,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --triplex:"Hershey Triplex",var(--ko);--complex:"Hershey Complex",var(--ko);--duplex:"Hershey Duplex",var(--ko);
   --simplex:"Hershey Simplex",var(--ko);--text:"Routed Gothic",var(--ko)}
@@ -38,83 +40,80 @@ img{display:block;width:100%;height:auto}
 .fold a{text-decoration:none;padding:5px 0}.fold a:first-child{margin-right:auto}
 .fold a:hover,.fold a[aria-current]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
 
-/* title blocks: every line, Korean and English, is justified to the block's width. The three numbers on each line
+/* titles only: every line, Korean and English, is justified to the block's width. The three numbers on each line
    are measured from the fonts by fonts/justify_titles.py; run it again after changing a title's words. */
 .lk{display:block;container-type:inline-size;margin:0;font-weight:400;overflow-x:clip}
-.ln{display:block;white-space:nowrap;font-kerning:none;font-size:calc(100cqw*var(--z));letter-spacing:var(--t);margin-left:var(--x)}
+.ln{display:block;white-space:nowrap;font-kerning:none;font-size:calc(100cqw*var(--z));letter-spacing:var(--t2);margin-left:var(--x)}
 .ln.ko{font-family:var(--ko);font-weight:800;line-height:1.02}
 .ln.tri{font-family:var(--triplex);font-weight:400;word-spacing:-.18em;text-transform:uppercase;line-height:1}
 .ln.cpx{font-family:var(--complex);font-weight:400;word-spacing:-.18em;text-transform:uppercase;line-height:1.12}
-.ln.txt{font-family:var(--text);font-weight:400;line-height:1.3}
-h1.lk{margin:0 var(--m);width:min(100% - var(--m)*2,170vh)}
+/* the main title ends where the third of the four columns below it ends */
+h1.lk{margin:calc(var(--m)*.5) var(--m) 0;width:calc((100% - var(--m)*2)*.75 + var(--t)/4)}
 h1 .narrow{display:none}
-h1 .tri{margin-top:.14em}
+h1 .tri{margin-top:.16em}
+h2 .cpx{margin-top:.1em}
+h2 .cpx+.ko{margin-top:.5em}
 
-/* five columns: titles down the first, everything else across the other four */
-.leaf{display:grid;grid-template-columns:clamp(150px,14vw,270px) minmax(0,1fr);gap:calc(var(--m)*1.5) var(--m);padding:calc(var(--m)*.8) 0 0 var(--m)}
+/* titles down the first column, everything else in four columns beside it */
+.leaf{display:grid;grid-template-columns:var(--t) minmax(0,1fr);gap:var(--row) var(--g);padding:calc(var(--row)*.55) var(--m) 0}
 .leaf>*{min-width:0}
-.pad{padding-right:var(--m)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px var(--m)}
-.lead{grid-column:2;font-size:clamp(20px,1.6vw,25px);line-height:1.36;text-wrap:balance}
-.note{font-size:15px;line-height:1.4;margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px var(--g)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--g)}
+.lead{grid-column:2;font-size:clamp(18px,1.4vw,22px);text-wrap:balance}
+.four strong{display:block;font:800 clamp(20px,1.55vw,25px)/1.3 var(--ko)}
+.four [lang=en]{display:block;font-size:17px;line-height:1.36;margin-top:3px;text-wrap:balance}
+.note{font-size:15px;line-height:1.45;margin-top:16px}
 
-h2 .cpx+.ko{margin-top:.34em}
+/* the four daily actions stand over the calendar's four columns */
+.daily .t{font:400 clamp(52px,4.5vw,84px)/1 var(--triplex);letter-spacing:-.045em;margin:0 0 .16em -.05em}
+.daily .t span{font:800 .68em/1 var(--ko);letter-spacing:0;margin-left:.05em}
+.strip{margin-bottom:calc(var(--row)*-.45)}
 
-/* the four daily actions stand on the calendar's top edge */
-.daily{display:grid;grid-template:auto auto/repeat(4,minmax(0,1fr));gap:0 var(--m)}
-.daily li{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:7px 0}
-.daily .t{align-self:end}
-.strip{margin-bottom:calc(var(--m)*-1)}
-
-.seg{display:flex;flex-direction:column;align-items:flex-start;margin-top:18px}
-.seg button{font:400 18px/1.2 var(--duplex);text-transform:uppercase;color:inherit;background:none;border:0;border-radius:0;padding:7px 0;cursor:pointer}
+.seg{display:flex;flex-direction:column;align-items:flex-start;margin-top:20px}
+.seg button{font:400 17px/1.2 var(--duplex);text-transform:uppercase;color:inherit;background:none;border:0;border-radius:0;padding:7px 0;cursor:pointer}
 .seg button:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
-.seg button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.seg button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 
 /* Google's calendar and map keep their own colours, on white */
-.frame{border:solid var(--k);border-width:3px 0 3px 3px;background:#fff}
+.frame{background:#fff}
 .frame iframe{display:block;width:100%;border:0}
-#cal{height:720px}#map{height:560px}
+#cal{height:720px}#map{height:540px}
 
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--k)}
-.acts li+li{border-left:3px solid var(--k)}
-.acts a{display:flex;height:100%;align-items:flex-end;padding:18px 20px 14px;text-decoration:none}
-.acts .lk{flex:1}
-.acts a:hover,.acts a:focus-visible{background:rgba(255,255,255,.35)}
-.copy{display:flex;margin-top:14px;border:3px solid var(--k)}
+.acts a{display:block;text-decoration:none}
+.acts strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.acts a:hover strong{text-decoration-thickness:4px}
+.acts .copy{display:flex;align-self:start;border:2px solid var(--k)}
 .copy input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 10px;color:inherit;background:none;border:0;border-radius:0}
-.copy button{font:400 18px/1 var(--duplex);text-transform:uppercase;color:inherit;background:none;border:0;border-left:3px solid var(--k);border-radius:0;padding:10px 16px;cursor:pointer}
+.copy button{font:400 17px/1 var(--duplex);text-transform:uppercase;white-space:nowrap;color:inherit;background:none;border:0;border-left:2px solid var(--k);border-radius:0;padding:10px 12px;cursor:pointer}
 .copy button:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
-.copy :focus-visible{outline-offset:-6px}
+.copy :focus-visible{outline-offset:-5px}
+.acts+.note{margin-top:26px}
 
-.print{margin-top:calc(var(--m)*1.5)}
+.print{margin-top:var(--row)}
 .print img{aspect-ratio:3.3/1;object-fit:cover;object-position:50% 82%;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.35) brightness(1.12)}
 .end{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;padding:26px var(--m) max(20px,env(safe-area-inset-bottom,0px));font-size:15px}
 
-/* below this the four events no longer fit side by side: the time stands beside its name instead */
-@media(max-width:1100px){
+@media(max-width:940px){
+:root{--t:140px}
 .fold a:first-child{flex-basis:100%}
-.leaf{grid-template-columns:minmax(0,1fr);padding:calc(var(--m)*.8) var(--m) 0;gap:18px}
-.leaf>h2,.side h2{width:190px;margin-top:20px}.leaf>.lead{grid-column:1}
-.pad{padding-right:0}
-.daily{grid-template:none/1fr 1fr;gap:22px calc(var(--m)*2)}
-.daily li{grid-row:auto;grid-template:none/minmax(0,4fr) minmax(0,6fr);gap:0 16px;align-items:center}
-.daily .t{align-self:center}
+h1.lk{width:calc((100% - var(--m)*2)*.88)}
+.leaf{grid-template-columns:minmax(0,1fr);gap:24px}
+.leaf>h2,.side h2{width:var(--t)}.leaf>h2,.side{margin-top:34px}.lead{grid-column:1}
+.four{grid-template-columns:1fr 1fr;gap:32px var(--g)}
 .strip{margin-bottom:0}
 .side{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 32px}
-.sets{display:flex;flex-wrap:wrap;gap:0 34px}.seg{flex-direction:row;gap:20px;margin-top:8px}
-.frame{margin:0 calc(var(--m)*-1);border-width:3px 0}
+.sets{display:flex;flex-wrap:wrap;gap:0 34px}.seg{flex-direction:row;gap:20px;margin-top:10px}
 #cal{height:640px}#map{height:440px}}
-@media(max-width:860px){
-.acts{grid-template-columns:minmax(0,1fr)}.acts li+li{border-left:0;border-top:3px solid var(--k)}.acts .lk{max-width:400px}}
-@media(max-width:760px){
-.daily{grid-template-columns:minmax(0,1fr);gap:20px;max-width:500px}.daily li{grid-template-columns:minmax(0,3.4fr) minmax(0,6.6fr)}}
-@media(max-width:640px){
-.leaf>h2,.side h2{width:152px}
-h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .tri{margin-top:.06em}
-.fold{gap:0 14px;font-size:clamp(13px,3.72vw,17px)}.fold a{padding:8px 0}
-.two{grid-template-columns:minmax(0,1fr)}.lead.two{gap:12px}
+@media(max-width:560px){
+:root{--t:118px}
+h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .tri{margin-top:.1em}
+h1.lk{width:calc((100% - var(--m)*2)*.78)}
+.fold{gap:0 14px;font-size:clamp(12.5px,3.58vw,17px)}.fold a{padding:8px 0}
+.two,.four{grid-template-columns:minmax(0,1fr)}.lead.two{gap:12px}.four{gap:26px}
+.daily li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 16px;align-items:start}
+.daily .t{font-size:43px;margin-top:-3px}.daily [lang=en]{font-size:16px}.daily .t [lang=ko]{font-size:.68em}
 .seg button{padding:12px 0}
+.frame{margin:0 calc(var(--m)*-1)}
 .print img{aspect-ratio:2/1;object-position:50% 86%}
 #cal{height:560px}#map{height:380px}}
 </style>
@@ -127,29 +126,29 @@ h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .tri{margin-top:.06em}
 </nav>
 <header>
 <h1 class="lk">
-<span class="wide"><span class="ln ko" style="--z:0.111402;--t:0.0000em;--x:-0.0320em">강정마을 공동체 달력</span> <span class="ln tri" lang="en" style="--z:0.055343;--t:-0.0450em;--x:-0.0780em">Gangjeong Community Calendar</span></span>
-<span class="narrow"><span class="ln ko" style="--z:0.267666;--t:0.0000em;--x:-0.0320em">강정마을</span> <span class="ln ko" style="--z:0.204280;--t:0.0000em;--x:-0.0320em">공동체 달력</span> <span class="ln tri" lang="en" style="--z:0.165262;--t:-0.0450em;--x:-0.0780em">Gangjeong</span> <span class="ln tri" lang="en" style="--z:0.163452;--t:-0.0450em;--x:-0.0780em">Community</span> <span class="ln tri" lang="en" style="--z:0.193723;--t:-0.0450em;--x:-0.0780em">Calendar</span></span>
+<span class="wide"><span class="ln ko" style="--z:0.111402;--t2:0.0000em;--x:-0.0320em">강정마을 공동체 달력</span> <span class="ln tri" lang="en" style="--z:0.055343;--t2:-0.0450em;--x:-0.0780em">Gangjeong Community Calendar</span></span>
+<span class="narrow"><span class="ln ko" style="--z:0.267666;--t2:0.0000em;--x:-0.0320em">강정마을</span> <span class="ln ko" style="--z:0.204280;--t2:0.0000em;--x:-0.0320em">공동체 달력</span> <span class="ln tri" lang="en" style="--z:0.165262;--t2:-0.0450em;--x:-0.0780em">Gangjeong</span> <span class="ln tri" lang="en" style="--z:0.163452;--t2:-0.0450em;--x:-0.0780em">Community</span> <span class="ln tri" lang="en" style="--z:0.193723;--t2:-0.0450em;--x:-0.0780em">Calendar</span></span>
 </h1>
 </header>
 <main>
 <div class="leaf">
-  <div class="lead two pad">
+  <div class="lead two">
     <p>강정마을의 일정, 모임, 행사를 한곳에. 누구나 구독하고 일정을 제출할 수 있습니다.</p>
     <p lang="en">Events, meetings, and actions in Gangjeong Village. Anyone can subscribe or submit an event.</p>
   </div>
 
-  <h2 class="lk" id="h-daily"><span class="ln ko" style="--z:0.577367;--t:0.0000em;--x:-0.0940em">매일</span> <span class="ln cpx" lang="en" style="--z:0.169348;--t:0.0000em;--x:-0.0410em">Every day</span></h2>
-  <section class="strip pad" aria-labelledby="h-daily">
-    <ol class="daily">
-      <li><div class="lk t"><span class="ln tri" data-cap=".37" style="--z:0.370000;--t:-0.0438em;--x:-0.0780em">07:00</span></div><div class="lk"><b class="ln ko" data-cap=".1695" style="--z:0.169500;--t:0.0092em;--x:-0.0640em">생명평화 백배</b><span class="ln txt" lang="en" data-cap=".1" style="--z:0.079652;--t:0.0000em;--x:-0.1250em">100 Bows of Life and Peace</span></div></li>
-      <li><div class="lk t"><span class="ln tri" data-cap=".37" style="--z:0.370000;--t:-0.0271em;--x:-0.1450em">11:00</span></div><div class="lk"><b class="ln ko" data-cap=".1695" style="--z:0.169500;--t:0.0024em;--x:-0.0640em">생명평화 미사</b><span class="ln txt" lang="en" data-cap=".1" style="--z:0.100000;--t:0.0333em;--x:-0.0938em">Peace and Life Mass</span></div></li>
-      <li><div class="lk t"><span class="ln tri" data-cap=".37" style="--z:0.370000;--t:-0.0271em;--x:-0.1450em">12:00</span></div><div class="lk"><b class="ln ko" data-cap=".1695" style="--z:0.169500;--t:0.2073em;--x:-0.0740em">인간띠 잇기</b><span class="ln txt" lang="en" data-cap=".1" style="--z:0.100000;--t:0.4000em;--x:-0.0938em">Human Chain</span></div></li>
-      <li><div class="lk t"><span class="ln ko" lang="ko" data-cap=".31" style="--z:0.310000;--t:1.4208em;--x:-0.0320em">함께</span></div><div class="lk"><b class="ln ko" data-cap=".1695" style="--z:0.110516;--t:0.0000em;--x:-0.0320em">할망물식당 공동 식사</b><span class="ln txt" lang="en" data-cap=".1" style="--z:0.062196;--t:0.0000em;--x:-0.0703em">Shared meal, Halmangmul Sikdang</span><span class="ln txt" lang="en" data-cap=".1" style="--z:0.067134;--t:0.0000em;--x:-0.0625em">(Grandmother Water Restaurant)</span></div></li>
+  <h2 class="lk" id="h-daily"><span class="ln ko" style="--z:0.577367;--t2:0.0000em;--x:-0.0940em">매일</span> <span class="ln cpx" lang="en" style="--z:0.169348;--t2:0.0000em;--x:-0.0410em">Every day</span></h2>
+  <section class="strip" aria-labelledby="h-daily">
+    <ol class="daily four">
+      <li><div class="t">07:00</div><div><strong>생명평화 백배</strong><span lang="en">100 Bows of Life and Peace</span></div></li>
+      <li><div class="t">11:00</div><div><strong>생명평화 미사</strong><span lang="en">Peace and Life Mass</span></div></li>
+      <li><div class="t">12:00</div><div><strong>인간띠 잇기</strong><span lang="en">Human Chain</span></div></li>
+      <li><div class="t"><span lang="ko">함께</span></div><div><strong>할망물식당 공동 식사</strong><span lang="en">Shared meal, Halmangmul Sikdang (Grandmother Water Restaurant)</span></div></li>
     </ol>
   </section>
 
   <div class="side">
-    <h2 class="lk" id="h-cal"><span class="ln ko" style="--z:0.570451;--t:0.0000em;--x:-0.0430em">달력</span> <span class="ln cpx" lang="en" style="--z:0.183385;--t:0.0000em;--x:-0.0740em">Calendar</span></h2>
+    <h2 class="lk" id="h-cal"><span class="ln ko" style="--z:0.570451;--t2:0.0000em;--x:-0.0430em">달력</span> <span class="ln cpx" lang="en" style="--z:0.183385;--t2:0.0000em;--x:-0.0740em">Calendar</span></h2>
     <div class="sets">
       <div class="seg" role="group" aria-label="보기 View">
         <button type="button" id="v-agenda" data-mode="AGENDA" aria-pressed="true">목록 List</button>
@@ -164,28 +163,28 @@ h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .tri{margin-top:.06em}
   </div>
   <section aria-labelledby="h-cal">
     <div class="frame"><iframe id="cal" title="강정마을 공동체 달력 Gangjeong Community Calendar" loading="lazy"></iframe></div>
-    <p class="note pad">시간은 한국 표준시(KST) 기준입니다. <span lang="en">Times are Korea Standard Time.</span></p>
+    <p class="note">시간은 한국 표준시(KST) 기준입니다. <span lang="en">Times are Korea Standard Time.</span></p>
   </section>
 
-  <h2 class="lk" id="h-join"><span class="ln ko" style="--z:0.544662;--t:0.0000em;--x:-0.0320em">구독</span> <span class="ln cpx" lang="en" style="--z:0.168011;--t:0.0000em;--x:-0.0740em">Subscribe</span> <span class="ln ko" style="--z:0.251557;--t:0.0000em;--x:-0.0740em">일정 제출</span> <span class="ln cpx" lang="en" style="--z:0.104976;--t:0.0000em;--x:-0.0740em">Submit an event</span></h2>
-  <section class="pad" aria-labelledby="h-join">
-    <ul class="acts">
-      <li><a id="sub-google" href="#"><span class="lk"><b class="ln ko" data-cap=".122" style="--z:0.122000;--t:0.0120em;--x:-0.0320em">구글 캘린더에 추가</b> <span class="ln txt" lang="en" data-cap=".072" style="--z:0.072000;--t:0.1467em;--x:-0.0469em">Add to Google Calendar</span></span></a></li>
-      <li><a id="sub-webcal" href="#"><span class="lk"><b class="ln ko" data-cap=".122" style="--z:0.121014;--t:0.0000em;--x:-0.0420em">아이폰 · 맥 · 아웃룩</b> <span class="ln txt" lang="en" data-cap=".072" style="--z:0.058348;--t:0.0000em;--x:-0.0703em">Subscribe on iPhone, Mac, or Outlook</span></span></a></li>
-      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdEj8x1ELDrN-eAVfngxY-0Ml0CB95QInjftHtV3WrApkxbsw/viewform"><span class="lk"><b class="ln ko" data-cap=".14" style="--z:0.140000;--t:0.2216em;--x:-0.0740em">일정 제출하기</b> <span class="ln txt" lang="en" data-cap=".072" style="--z:0.072000;--t:0.1671em;--x:-0.0703em">Submit an event (form)</span></span></a></li>
+  <h2 class="lk" id="h-join"><span class="ln ko" style="--z:0.544662;--t2:0.0000em;--x:-0.0320em">구독</span> <span class="ln cpx" lang="en" style="--z:0.168011;--t2:0.0000em;--x:-0.0740em">Subscribe</span> <span class="ln ko" style="--z:0.251557;--t2:0.0000em;--x:-0.0740em">일정 제출</span> <span class="ln cpx" lang="en" style="--z:0.104976;--t2:0.0000em;--x:-0.0740em">Submit an event</span></h2>
+  <section aria-labelledby="h-join">
+    <ul class="acts four">
+      <li><a id="sub-google" href="#"><strong>구글 캘린더에 추가</strong><span lang="en">Add to Google Calendar</span></a></li>
+      <li><a id="sub-webcal" href="#"><strong>아이폰 · 맥 · 아웃룩</strong><span lang="en">Subscribe on iPhone, Mac, or Outlook</span></a></li>
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdEj8x1ELDrN-eAVfngxY-0Ml0CB95QInjftHtV3WrApkxbsw/viewform"><strong>일정 제출하기</strong><span lang="en">Submit an event (form)</span></a></li>
+      <li class="copy"><input id="ics" readonly aria-label="iCal 주소 iCal address"><button type="button" id="copy">복사 Copy</button></li>
     </ul>
-    <div class="copy"><input id="ics" readonly aria-label="iCal 주소 iCal address"><button type="button" id="copy">복사 Copy</button></div>
     <p class="note">문의사항, 건의사항, 이메일을 통한 행사 제출: <a href="mailto:gleuning@ucsd.edu">gleuning@ucsd.edu</a><br><span lang="en">Questions, concerns, or email event submissions: gleuning@ucsd.edu</span></p>
   </section>
 
-  <h2 class="lk" id="h-map"><span class="ln ko" style="--z:0.560224;--t:0.0000em;--x:-0.0830em">지도</span> <span class="ln cpx" lang="en" data-cap=".24" style="--z:0.240000;--t:1.0243em;--x:-0.0410em">Map</span></h2>
+  <h2 class="lk" id="h-map"><span class="ln ko" style="--z:0.560224;--t2:0.0000em;--x:-0.0830em">지도</span> <span class="ln cpx" lang="en" data-cap=".3" style="--z:0.300000;--t2:0.6077em;--x:-0.0410em">Map</span></h2>
   <section aria-labelledby="h-map">
     <div class="frame"><iframe id="map" title="강정마을 지도 Map of Gangjeong Village" loading="lazy" src="https://www.google.com/maps/d/embed?mid=1GNojQO5AssNh3QuiVEvG9eCkVb_2RQA&amp;hl=ko&amp;ehbc=666666"></iframe></div>
-    <p class="note pad"><a href="https://www.google.com/maps/d/viewer?mid=1GNojQO5AssNh3QuiVEvG9eCkVb_2RQA">구글 지도에서 열기 · <span lang="en">Open in Google Maps</span></a></p>
+    <p class="note"><a href="https://www.google.com/maps/d/viewer?mid=1GNojQO5AssNh3QuiVEvG9eCkVb_2RQA">구글 지도에서 열기 · <span lang="en">Open in Google Maps</span></a></p>
   </section>
 
-  <h2 class="lk" id="h-about"><span class="ln ko" style="--z:0.267666;--t:0.0000em;--x:-0.0320em">강정마을</span> <span class="ln cpx" lang="en" style="--z:0.158228;--t:0.0000em;--x:-0.0740em">Gangjeong</span> <span class="ln cpx" lang="en" style="--z:0.233318;--t:0.0000em;--x:-0.0080em">Village</span></h2>
-  <section class="two pad" aria-labelledby="h-about">
+  <h2 class="lk" id="h-about"><span class="ln ko" style="--z:0.267666;--t2:0.0000em;--x:-0.0320em">강정마을</span> <span class="ln cpx" lang="en" style="--z:0.158228;--t2:0.0000em;--x:-0.0740em">Gangjeong</span> <span class="ln cpx" lang="en" style="--z:0.233318;--t2:0.0000em;--x:-0.0080em">Village</span></h2>
+  <section class="two" aria-labelledby="h-about">
       <p>7,000일 동안 강정마을 생명평화운동은 제주도에서 군사주의와 환경 파괴에 맞서 싸워왔습니다. 2007년 마을의 정신적·문화적 중심지인 구럼비 바위를 지키기 위한 투쟁으로 시작된 이 운동은 동아시아 현대사에서 가장 오랫동안 지속된 비폭력 저항운동 가운데 하나가 되었습니다. 해군기지는 2016년에 완공되었으며, 현재는 태평양 지역에서 한국과 미국 해군의 작전을 지원하는 역할을 하고 있습니다. 그러나 마을 주민들과 활동가들은 여전히 저항을 이어가고 있습니다. 매일 오전 7시 ‘생명평화 백배’, 오전 11시 ‘생명평화 미사’, 정오 12시 ‘인간띠 잇기’, 그리고 할망물식당에서 함께하는 공동 식사를 통해 그들의 실천은 계속되고 있습니다.</p>
       <p lang="en">For 7,000 days, the Gangjeong Village Peace and Life Movement has been challenging militarism and environmental destruction on Jeju Island, South Korea. Beginning in 2007 with the defense of Gureombi Rock, the spiritual and cultural heart of the village, it became one of the most sustained nonviolent resistance movements in recent East Asian history. The base was completed in 2016 and today serves South Korean and US naval operations in the Pacific. Villagers and activists continue their resistance with four daily actions: the 100 Bows of Life and Peace at 7am, the Peace and Life Mass at 11:00, the Human Chain at 12:00, and a shared meal at the Halmangmul Sikdang (Grandmother Water Restaurant).</p>
   </section>

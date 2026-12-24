@@ -1,10 +1,10 @@
 """Justify the Korean and English titles of index.html: every line of a title block runs to the same width.
 
-Each line is an element with class "ln" and one of ko / tri / cpx / txt (its font). This script measures the
+Each line is an element with class "ln" and one of ko / tri / cpx (its font). This script measures the
 line's outlines in that font and writes three numbers into its style attribute, so that the ink itself, not the
 glyph boxes, starts and ends flush with the block:
   --z  font size, as a fraction of the block's width
-  --t  letter-spacing, em
+  --t2 letter-spacing, em
   --x  left margin, em (takes out the first glyph's side bearing)
 data-cap="0.3" limits --z for short words; the rest of the width is then made up with letter-spacing.
 
@@ -17,8 +17,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = {k: TTFont(ROOT / f) for k, f in {
     "ko": "fonts/Kordansun-800.woff2", "txt": "gureombi/routed-gothic.woff2",
     "tri": "gureombi/hershey-triplex.woff2", "cpx": "gureombi/hershey-complex.woff2"}.items()}
-#        fallback order, uppercase, letter-spacing, word-spacing: as in the page's CSS
-STYLE = {"ko": (("ko", "txt"), False, 0, 0), "txt": (("txt",), False, 0, 0),
+#        fallback order (Routed Gothic has the space), uppercase, letter-spacing, word-spacing: as in the page's CSS
+STYLE = {"ko": (("ko", "txt"), False, 0, 0),
          "tri": (("tri", "txt"), True, -.045, -.18), "cpx": (("cpx", "txt"), True, 0, -.18)}
 
 
@@ -45,11 +45,11 @@ def line(m):
     if cap and size > float(cap[1]):
         size = float(cap[1])
         track += (1 / size - ink) / (len(text) - 1)
-    return f'<{tag} class="ln {kind}"{attrs} style="--z:{size:.6f};--t:{track:.4f}em;--x:{-lo:.4f}em">{m["text"]}</{tag}>'
+    return f'<{tag} class="ln {kind}"{attrs} style="--z:{size:.6f};--t2:{track:.4f}em;--x:{-lo:.4f}em">{m["text"]}</{tag}>'
 
 
 page = ROOT / "index.html"
 src = page.read_text(encoding="utf-8")
-out, n = re.subn(r'<(?P<tag>\w+) class="ln (?P<kind>ko|tri|cpx|txt)"(?P<attrs>[^>]*)>(?P<text>[^<]+)</(?P=tag)>', line, src)
+out, n = re.subn(r'<(?P<tag>\w+) class="ln (?P<kind>ko|tri|cpx)"(?P<attrs>[^>]*)>(?P<text>[^<]+)</(?P=tag)>', line, src)
 page.write_text(out, encoding="utf-8")
 print(n, "lines justified")
