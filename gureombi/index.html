@@ -13,15 +13,18 @@
 <meta property="og:image" content="https://gangjeong.org/gureombi/wake-up.jpg">
 <style>
 /* Black ink on yellow paper: one printed leaflet, set like gmas.gangjeong.org. Titles in the Hershey Roman fonts
-   (A. V. Hershey, 1967), text in Routed Gothic (Darren Embry, SIL Open Font License), Korean in NanumSquare. */
+   (A. V. Hershey, 1967), text in Routed Gothic (Darren Embry, SIL Open Font License), Korean in
+   Kordansun, a single-line AutoCAD font, with NanumSquare for any syllable it lacks. */
 @font-face{font-family:"Hershey Simplex";font-display:swap;src:url(hershey-simplex.woff2) format("woff2")}
 @font-face{font-family:"Hershey Duplex";font-display:swap;src:url(hershey-duplex.woff2) format("woff2")}
 @font-face{font-family:"Hershey Complex";font-display:swap;src:url(hershey-complex.woff2) format("woff2")}
 @font-face{font-family:"Hershey Triplex";font-display:swap;src:url(hershey-triplex.woff2) format("woff2")}
 @font-face{font-family:"Routed Gothic";font-display:swap;src:url(routed-gothic.woff2) format("woff2")}
+@font-face{font-family:Kordansun;font-weight:700;font-display:swap;src:url(../fonts/Kordansun-700.woff2) format("woff2")}
+@font-face{font-family:Kordansun;font-weight:800;font-display:swap;src:url(../fonts/Kordansun-800.woff2) format("woff2")}
 @font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(../fonts/NanumSquare-700.woff2) format("woff2")}
 @font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(../fonts/NanumSquare-800.woff2) format("woff2")}
-:root{color-scheme:light;--y:#ebd35f;--k:#1b1a18;--m:clamp(16px,2.2vw,34px);--ko:NanumSquare,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--text:"Routed Gothic",var(--ko)}
+:root{color-scheme:light;--y:#ebd35f;--k:#1b1a18;--m:clamp(16px,2.2vw,34px);--ko:Kordansun,"Routed Gothic",NanumSquare,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--text:"Routed Gothic",var(--ko)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--y);color:var(--k);font:400 18px/1.42 var(--text);font-synthesis:none;word-break:keep-all;overflow-wrap:break-word}
@@ -32,7 +35,7 @@ p,figure,blockquote,ol{margin:0;padding:0}
 p+p{margin-top:.7em}
 .fold{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 22px;padding:12px var(--m) 10px;font:400 17px/1.2 "Hershey Simplex",var(--ko);text-transform:uppercase}
 .fold a{text-decoration:none;padding:5px 0}.fold a:hover{text-decoration:underline;text-decoration-thickness:4px}.fold a:first-child{margin-right:auto}
-h1{margin:0;font:800 clamp(80px,17.5vw,330px)/.92 var(--ko);letter-spacing:-.05em}
+h1{margin:0;font:800 clamp(80px,17.5vw,330px)/.92 var(--ko);letter-spacing:0}
 h1 span{display:block;font:400 .42em/1 "Hershey Triplex",var(--ko);letter-spacing:-.045em;text-transform:uppercase;margin:.16em 0 .2em}
 h2{margin:0 0 .45em;font:400 31px/1.16 "Hershey Complex",var(--ko);text-transform:uppercase}
 h2 [lang=ko]{font-weight:800;font-size:.9em}
@@ -50,7 +53,7 @@ figcaption{padding-top:7px}
 .edge{margin-left:calc(var(--m)*-1)}.edge figcaption{padding-left:var(--m)}
 blockquote p[lang=ko]{font-size:21px;line-height:1.5}
 cite{display:block;margin-top:.7em;font-style:normal}
-.shout p:first-child{font:800 clamp(30px,3.5vw,60px)/1.22 var(--ko);letter-spacing:-.03em}
+.shout p:first-child{font:800 clamp(30px,3.5vw,60px)/1.22 var(--ko);letter-spacing:0}
 .shout p+p{font-size:clamp(21px,1.85vw,27px);line-height:1.3}
 .dates{list-style:none}
 .dates li+li{margin-top:1.1em}
