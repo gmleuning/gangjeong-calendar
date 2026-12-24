@@ -1,4 +1,4 @@
-"""Justify the Korean and English titles of index.html: every line of a title block runs to the same width.
+"""Justify the Korean and English titles of the calendar and Gureombi pages: every line of a title block runs to the same width.
 
 Each line is an element with class "ln" and one of ko / en / sub (Korean, main English, section English). This script measures the
 line's outlines in that font and writes three numbers into its style attribute, so that the ink itself, not the
@@ -47,8 +47,8 @@ def line(m):
     return f'<{tag} class="ln {kind}"{attrs} style="--z:{size:.6f};--t2:{track:.4f}em;--x:{-lo:.4f}em">{m["text"]}</{tag}>'
 
 
-page = ROOT / "index.html"
-src = page.read_text(encoding="utf-8")
-out, n = re.subn(r'<(?P<tag>\w+) class="ln (?P<kind>ko|en|sub)"(?P<attrs>[^>]*)>(?P<text>[^<]+)</(?P=tag)>', line, src)
-page.write_text(out, encoding="utf-8")
-print(n, "lines justified")
+for page in (ROOT / "index.html", ROOT / "gureombi/index.html"):
+    src = page.read_text(encoding="utf-8")
+    out, n = re.subn(r'<(?P<tag>\w+) class="ln (?P<kind>ko|en|sub)"(?P<attrs>[^>]*)>(?P<text>[^<]+)</(?P=tag)>', line, src)
+    page.write_text(out, encoding="utf-8")
+    print(page.relative_to(ROOT), n, "lines justified")
