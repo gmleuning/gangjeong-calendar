@@ -49,6 +49,20 @@ h1 .en{margin-top:.12em}h1 .narrow{display:none}
 .frame{grid-column:2/4;background:#fff}
 .frame iframe{display:block;width:100%;height:460px;border:0}
 
+/* the full text of the bows, and the score of the Human Chain */
+.text .call{display:block;margin:.5em 0 0 1.2em}
+.long{margin:var(--row) var(--m) 0;padding-top:18px;border-top:4px solid var(--k)}
+.long h2{margin:0;font:700 clamp(24px,2.1vw,34px)/1.2 var(--f)}.long h2[lang=en],.long h2 [lang=en],section[lang=en].long h2{font-weight:600}
+.long h2 [lang=en],.long h3 [lang=en],.by>[lang=en],.by>[lang=ko]{display:block}
+.by{margin:10px 0 28px;font-size:16px;max-width:46em}
+.bows{columns:3;column-gap:var(--g);counter-reset:b}
+.bows li{counter-increment:b;position:relative;padding-left:2.5em;margin-bottom:.75em;break-inside:avoid;font-size:17px;line-height:1.4}
+.bows li::before{content:counter(b);position:absolute;left:0;font-weight:600}
+.score>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.5fr);gap:14px var(--g);padding:16px 0 22px;border-top:1.5px solid var(--k)}
+.score h3{margin:0;font:700 clamp(20px,1.55vw,25px)/1.3 var(--f)}.score h3 [lang=en]{font-weight:600;font-size:.82em}
+.score ul{grid-column:2/4}.score ul li{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);padding:2px 0}
+.say{grid-column:2}.say[lang=en]{grid-column:3}.say p+p{margin-top:.8em}
+
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--g)}
 .four strong{display:block;font:700 clamp(20px,1.55vw,25px)/1.3 var(--f)}
 .four [lang=en]{display:block;font-size:17px;line-height:1.36;margin-top:3px;text-wrap:balance}
@@ -68,11 +82,13 @@ h1 .en{margin-top:.12em}h1 .narrow{display:none}
 h1.lk{width:calc((100% - var(--m)*2)*.88)}
 .sheet{grid-template-columns:1fr 1fr}
 .facts{grid-row:auto;grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}.facts>div+div{margin-top:0}
-.frame{grid-column:1/3}.frame iframe{height:400px}
+.frame{grid-column:1/3}.bows{columns:2}
+.score>li{grid-template-columns:1fr 1fr}.score h3,.score ul{grid-column:1/3}.say{grid-column:1}.say[lang=en]{grid-column:2}.frame iframe{height:400px}
 .four{grid-template-columns:1fr 1fr;gap:32px var(--g)}}
 @media(max-width:560px){
 h1 .wide{display:none}h1 .narrow{display:block}
 h1.lk{width:calc((100% - var(--m)*2)*.78)}
 .fold{gap:0 14px;font-size:clamp(12.5px,3.58vw,17px)}.fold a{padding:8px 0}
 .sheet,.facts,.four{grid-template-columns:minmax(0,1fr)}.facts,.frame{grid-column:auto}.sheet{gap:32px}
+.bows{columns:1}.score>li{grid-template-columns:minmax(0,1fr)}.score h3,.score ul,.say,.say[lang=en]{grid-column:auto}.score ul li{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 0}
 .frame{margin:0 calc(var(--m)*-1)}.frame iframe{height:360px}}
