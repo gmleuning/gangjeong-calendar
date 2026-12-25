@@ -8,21 +8,26 @@
 <meta name="theme-color" content="#ebd35f">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="fonts/KordansunSquare-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/KordansunSquare-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/KordansunSquare-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/HersheySans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/HersheySans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HersheySans-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Black ink on yellow paper, after gmas.gangjeong.org. Two single-line plotter fonts, both drawn with the same square
    pen by fonts/draw_square.py: English in Hershey Sans (A. V. Hershey, 1967), Korean in Kordansun, an AutoCAD font,
    with NanumSquare for any syllable it lacks. No black panels: black is for type, rules and pictures; the introduction has a darker yellow one. */
-@font-face{font-family:"Hershey Sans";font-weight:400;font-display:swap;src:url(fonts/HersheySans-400.woff2) format("woff2")}
-@font-face{font-family:"Hershey Sans";font-weight:600;font-display:swap;src:url(fonts/HersheySans-600.woff2) format("woff2")}
-@font-face{font-family:"Hershey Sans";font-weight:800;font-display:swap;src:url(fonts/HersheySans-800.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:400;font-display:swap;src:url(fonts/KordansunSquare-400.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:700;font-display:swap;src:url(fonts/KordansunSquare-700.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:800;font-display:swap;src:url(fonts/KordansunSquare-800.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:400;font-display:swap;src:url(fonts/NanumSquare-400.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(fonts/NanumSquare-700.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(fonts/NanumSquare-800.woff2) format("woff2")}
+/* font-display:block and the preloads keep a fallback font from flashing up before these arrive */
+@font-face{font-family:"Hershey Sans";font-weight:400;font-display:block;src:url(fonts/HersheySans-400.woff2) format("woff2")}
+@font-face{font-family:"Hershey Sans";font-weight:600;font-display:block;src:url(fonts/HersheySans-600.woff2) format("woff2")}
+@font-face{font-family:"Hershey Sans";font-weight:800;font-display:block;src:url(fonts/HersheySans-800.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:400;font-display:block;src:url(fonts/KordansunSquare-400.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:700;font-display:block;src:url(fonts/KordansunSquare-700.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:800;font-display:block;src:url(fonts/KordansunSquare-800.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:400;font-display:block;src:url(fonts/NanumSquare-400.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:700;font-display:block;src:url(fonts/NanumSquare-700.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:800;font-display:block;src:url(fonts/NanumSquare-800.woff2) format("woff2")}
 :root{color-scheme:light;--y:#ebd35f;--k:#1b1a18;--m:clamp(18px,2.4vw,40px);
   --t:clamp(120px,10.4vw,200px);--g:clamp(24px,3.4vw,60px);--row:clamp(52px,6vw,104px); /* title column, gap across, gap down */
 

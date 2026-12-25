@@ -13,19 +13,26 @@
 <meta property="og:description" content="A single shelf of rock on the shore of Gangjeong Village, Jeju.">
 <meta property="og:url" content="https://gangjeong.org/gureombi/">
 <meta property="og:image" content="https://gangjeong.org/gureombi/wake-up.jpg">
+<link rel="preload" href="../fonts/KordansunSquare-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/KordansunSquare-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/KordansunSquare-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/HersheySans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/HersheySans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/HersheySans-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Black ink on yellow paper: one printed leaflet, set like the calendar page. Two single-line plotter fonts, both drawn
    with the same square pen by fonts/draw_square.py: English in Hershey Sans (A. V. Hershey, 1967), Korean in
    Kordansun, an AutoCAD font, with NanumSquare for any syllable it lacks. */
-@font-face{font-family:"Hershey Sans";font-weight:400;font-display:swap;src:url(../fonts/HersheySans-400.woff2) format("woff2")}
-@font-face{font-family:"Hershey Sans";font-weight:600;font-display:swap;src:url(../fonts/HersheySans-600.woff2) format("woff2")}
-@font-face{font-family:"Hershey Sans";font-weight:800;font-display:swap;src:url(../fonts/HersheySans-800.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:400;font-display:swap;src:url(../fonts/KordansunSquare-400.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:700;font-display:swap;src:url(../fonts/KordansunSquare-700.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:800;font-display:swap;src:url(../fonts/KordansunSquare-800.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:400;font-display:swap;src:url(../fonts/NanumSquare-400.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(../fonts/NanumSquare-700.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(../fonts/NanumSquare-800.woff2) format("woff2")}
+/* font-display:block and the preloads keep a fallback font from flashing up before these arrive */
+@font-face{font-family:"Hershey Sans";font-weight:400;font-display:block;src:url(../fonts/HersheySans-400.woff2) format("woff2")}
+@font-face{font-family:"Hershey Sans";font-weight:600;font-display:block;src:url(../fonts/HersheySans-600.woff2) format("woff2")}
+@font-face{font-family:"Hershey Sans";font-weight:800;font-display:block;src:url(../fonts/HersheySans-800.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:400;font-display:block;src:url(../fonts/KordansunSquare-400.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:700;font-display:block;src:url(../fonts/KordansunSquare-700.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:800;font-display:block;src:url(../fonts/KordansunSquare-800.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:400;font-display:block;src:url(../fonts/NanumSquare-400.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:700;font-display:block;src:url(../fonts/NanumSquare-700.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:800;font-display:block;src:url(../fonts/NanumSquare-800.woff2) format("woff2")}
 :root{color-scheme:light;--y:#ebd35f;--k:#1b1a18;--m:clamp(16px,2.2vw,34px);--f:"Hershey Sans","Kordansun Square",NanumSquare,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

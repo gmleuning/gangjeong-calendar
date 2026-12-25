@@ -1,14 +1,15 @@
 /* The page of one daily event. Type, colour and the day's four blocks are the same as on the calendar page (index.html):
    change both together. */
-@font-face{font-family:"Hershey Sans";font-weight:400;font-display:swap;src:url(../fonts/HersheySans-400.woff2) format("woff2")}
-@font-face{font-family:"Hershey Sans";font-weight:600;font-display:swap;src:url(../fonts/HersheySans-600.woff2) format("woff2")}
-@font-face{font-family:"Hershey Sans";font-weight:800;font-display:swap;src:url(../fonts/HersheySans-800.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:400;font-display:swap;src:url(../fonts/KordansunSquare-400.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:700;font-display:swap;src:url(../fonts/KordansunSquare-700.woff2) format("woff2")}
-@font-face{font-family:"Kordansun Square";font-weight:800;font-display:swap;src:url(../fonts/KordansunSquare-800.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:400;font-display:swap;src:url(../fonts/NanumSquare-400.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(../fonts/NanumSquare-700.woff2) format("woff2")}
-@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(../fonts/NanumSquare-800.woff2) format("woff2")}
+/* font-display:block and the preloads keep a fallback font from flashing up before these arrive */
+@font-face{font-family:"Hershey Sans";font-weight:400;font-display:block;src:url(../fonts/HersheySans-400.woff2) format("woff2")}
+@font-face{font-family:"Hershey Sans";font-weight:600;font-display:block;src:url(../fonts/HersheySans-600.woff2) format("woff2")}
+@font-face{font-family:"Hershey Sans";font-weight:800;font-display:block;src:url(../fonts/HersheySans-800.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:400;font-display:block;src:url(../fonts/KordansunSquare-400.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:700;font-display:block;src:url(../fonts/KordansunSquare-700.woff2) format("woff2")}
+@font-face{font-family:"Kordansun Square";font-weight:800;font-display:block;src:url(../fonts/KordansunSquare-800.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:400;font-display:block;src:url(../fonts/NanumSquare-400.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:700;font-display:block;src:url(../fonts/NanumSquare-700.woff2) format("woff2")}
+@font-face{font-family:NanumSquare;font-weight:800;font-display:block;src:url(../fonts/NanumSquare-800.woff2) format("woff2")}
 :root{color-scheme:light;--y:#ebd35f;--k:#1b1a18;--m:clamp(18px,2.4vw,40px);--g:clamp(24px,3.4vw,60px);--row:clamp(44px,5vw,84px);
   --f:"Hershey Sans","Kordansun Square",NanumSquare,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}
