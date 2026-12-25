@@ -11,7 +11,7 @@
 <style>
 /* Black ink on yellow paper, after gmas.gangjeong.org. Two single-line plotter fonts, both drawn with the same square
    pen by fonts/draw_square.py: English in Hershey Sans (A. V. Hershey, 1967), Korean in Kordansun, an AutoCAD font,
-   with NanumSquare for any syllable it lacks. No black panels: black is for type, rules and pictures. */
+   with NanumSquare for any syllable it lacks. No black panels: black is for type, rules and pictures; the introduction has a darker yellow one. */
 @font-face{font-family:"Hershey Sans";font-weight:400;font-display:swap;src:url(fonts/HersheySans-400.woff2) format("woff2")}
 @font-face{font-family:"Hershey Sans";font-weight:600;font-display:swap;src:url(fonts/HersheySans-600.woff2) format("woff2")}
 @font-face{font-family:"Hershey Sans";font-weight:800;font-display:swap;src:url(fonts/HersheySans-800.woff2) format("woff2")}
@@ -57,7 +57,8 @@ h2 .sub+.ko{margin-top:.5em}
 .leaf>*{min-width:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px var(--g)}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--g)}
-.lead{grid-column:2;font-size:clamp(18px,1.4vw,22px);text-wrap:balance}
+/* the introduction: a darker yellow panel at the left margin, as wide as the main title */
+.lead{grid-column:1/-1;width:calc(75% + var(--t)/4);padding:clamp(14px,1.5vw,24px) clamp(16px,1.7vw,28px);background:rgb(27 26 24/.2);font-size:clamp(18px,1.4vw,22px);text-align:left}
 .lead p+p{margin-top:.5em}
 .four strong{display:block;font:700 clamp(20px,1.55vw,25px)/1.3 var(--f)}
 .four [lang=en]{display:block;font-size:17px;line-height:1.36;margin-top:3px;text-wrap:balance}
@@ -102,7 +103,7 @@ h2 .sub+.ko{margin-top:.5em}
 .fold a:first-child{flex-basis:100%}
 h1.lk{width:calc((100% - var(--m)*2)*.88)}
 .leaf{grid-template-columns:minmax(0,1fr);gap:24px}
-.leaf>h2,.side h2{width:var(--t)}.leaf>h2,.side{margin-top:34px}.lead{grid-column:1}
+.leaf>h2,.side h2{width:var(--t)}.leaf>h2,.side{margin-top:34px}.lead{width:auto}
 .four{grid-template-columns:1fr 1fr;gap:32px var(--g)}
 .strip{margin-bottom:0}
 .side{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 32px}
