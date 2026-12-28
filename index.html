@@ -267,8 +267,10 @@ h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .en{margin-top:.1em}
      the colours of single events. An ID is in Google Calendar under the calendar's settings, "Integrate calendar".
      A calendar without an ID is left out; the Korean one stands in for a missing English one. */
   var CAL = {
-    events: { ko: "13539d9d3ed2b9c962a01c9f2ee1b8a127cf785b4903d718b95bf68abfbd3a63@group.calendar.google.com", en: "" },
-    daily: { ko: "", en: "" }
+    events: { ko: "13539d9d3ed2b9c962a01c9f2ee1b8a127cf785b4903d718b95bf68abfbd3a63@group.calendar.google.com",  /* 강정마을 공동체 일정표 */
+              en: "7b1ffda26f5c703e9b76dcb433e3394c9c5f71740816f5cb4931c76243373843@group.calendar.google.com" }, /* Gangjeong Community Events */
+    daily: { ko: "9c2c32d41a785810cdd9beff975253c0ab80e8c5fd461e92322fccf7fb50ff10@group.calendar.google.com",   /* 강정마을 매일 일정 */
+             en: "4c462bd8145a354f1ff66caa0f9cc6a7c385e31b9174a6dc7b37257a3b317a69@group.calendar.google.com" }   /* Gangjeong Daily Events */
   };
   var COLOR = { events: "#7986CB", daily: "#0B8043" };
   function idOf(kind, lang){ return CAL[kind][lang] || CAL[kind].ko; }
