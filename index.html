@@ -17,7 +17,7 @@
 <style>
 /* Black ink on yellow paper, after gmas.gangjeong.org. Two single-line plotter fonts, both drawn with the same square
    pen by fonts/draw_square.py: English in Hershey Sans (A. V. Hershey, 1967), Korean in Kordansun, an AutoCAD font,
-   with NanumSquare for any syllable it lacks. No black panels: black is for type, rules and pictures; the introduction has a darker yellow one. */
+   with NanumSquare for any syllable it lacks. Black is for type, rules and pictures, and one panel: the introduction. */
 /* font-display:block and the preloads keep a fallback font from flashing up before these arrive */
 @font-face{font-family:"Hershey Sans";font-weight:400;font-display:block;src:url(fonts/HersheySans-400.woff2) format("woff2")}
 @font-face{font-family:"Hershey Sans";font-weight:600;font-display:block;src:url(fonts/HersheySans-600.woff2) format("woff2")}
@@ -64,8 +64,15 @@ h2 .sub+.ko{margin-top:.5em}
 .leaf>*{min-width:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px var(--g)}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--g)}
-/* the introduction: a darker yellow panel at the left margin, as wide as the main title */
-.lead{grid-column:1/-1;width:calc(75% + var(--t)/4);padding:clamp(14px,1.5vw,24px) clamp(16px,1.7vw,28px);background:rgb(27 26 24/.2);font-size:clamp(18px,1.4vw,22px);text-align:left}
+/* the count of days, above the daily actions: the number, and what it counts beside it */
+.count{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px clamp(16px,1.7vw,28px)}
+.count[hidden]{display:none}
+.count .n{font:800 clamp(84px,10.4vw,200px)/.8 var(--f);letter-spacing:-.02em;margin-left:-.04em;white-space:nowrap}
+.count .n span+span{margin-left:.08em;font-size:.5em;letter-spacing:0}
+.count .of{font:600 clamp(20px,1.55vw,25px)/1.3 var(--f)}
+.count [lang=en]{display:block;font-size:.9em;text-wrap:balance}
+/* the introduction: yellow on a black panel between the daily actions and the calendar, as wide as the main title */
+.lead{grid-column:1/-1;width:calc(75% + var(--t)/4);padding:clamp(14px,1.5vw,24px) clamp(16px,1.7vw,28px);background:var(--k);color:var(--y);font-weight:800;font-size:clamp(18px,1.4vw,22px);text-align:left}
 .lead p+p{margin-top:.5em}
 .four strong{display:block;font:700 clamp(20px,1.55vw,25px)/1.3 var(--f)}
 .four [lang=en]{display:block;font-size:17px;line-height:1.36;margin-top:3px;text-wrap:balance}
@@ -142,10 +149,15 @@ h1.lk{width:calc((100% - var(--m)*2)*.78)}
 </header>
 <main>
 <div class="leaf">
-  <div class="lead">
-    <p>강정마을의 일정, 모임, 행사를 한곳에. 누구나 구독하고 일정을 제출할 수 있습니다.</p>
-    <p lang="en">Events, meetings, and actions in Gangjeong Village. Anyone can subscribe or submit an event.</p>
-  </div>
+  <p class="count" id="count" hidden><span class="n"><span id="days"></span><span>일째</span></span> <span class="of">2007년 5월 18일부터 센 투쟁의 날수<span lang="en">Days of struggle since May 18, 2007</span></span></p>
+  <script>
+  /* day 1 is 18 May 2007, so 17 May is day 0; the number turns at midnight in Korea (UTC+9, no summer time) */
+  (function(){
+    var box = document.getElementById("count"), days = document.getElementById("days");
+    function tick(){ days.textContent = Math.floor((Date.now() + 9 * 36e5 - Date.UTC(2007, 4, 17)) / 864e5); }
+    tick(); box.hidden = false; setInterval(tick, 60000);
+  })();
+  </script>
 
   <div class="side">
     <h2 class="lk" id="h-daily"><span class="ln ko" style="--z:0.555864;--t2:0.0350em;--x:-0.0780em">매일</span> <span class="ln sub" lang="en" style="--z:0.183217;--t2:0.0200em;--x:-0.0910em">Every day</span></h2>
@@ -159,6 +171,11 @@ h1.lk{width:calc((100% - var(--m)*2)*.78)}
       <li><a href="daily/shared-meal/"><span class="t">12:45<span lang="ko">쯤</span></span><strong>공동 식사</strong><span lang="en">Shared meal</span><span class="at">할망물식당<span lang="en">Halmangmul Sikdang (Grandmother Water Restaurant)</span></span></a></li>
     </ol>
   </section>
+
+  <div class="lead">
+    <p>강정마을의 일정, 모임, 행사를 한곳에. 누구나 구독하고 일정을 제출할 수 있습니다.</p>
+    <p lang="en">Events, meetings, and actions in Gangjeong Village. Anyone can subscribe or submit an event.</p>
+  </div>
 
   <div class="side">
     <h2 class="lk" id="h-cal"><span class="ln ko" style="--z:0.549451;--t2:0.0350em;--x:-0.0260em">달력</span> <span class="ln sub" lang="en" style="--z:0.189681;--t2:0.0200em;--x:-0.0580em">Calendar</span></h2>
