@@ -286,10 +286,10 @@
   - **2014년 3월 26일.** 강정법률지원모금위원회가 ‘걱정마 벌금폭탄, 우리가 있다’를 내걸고 출범해, 활동가들에게 부과된 벌금을 낼 돈을 모은다.
 - **11 September 2014.** Won Se-Hoon, former NIS director, convicted of political interference including running psychological operations on the Jeju Naval Base Issue. The conviction will be overturned by the corrupted Supreme Court. *Source:* <https://shinmoongo.net/64251>.
   - **2014년 9월 11일.** 원세훈 전 국가정보원장이 제주 해군기지 문제에 대한 심리전을 포함한 정치 개입 혐의로 유죄를 선고받는다. 이 판결은 이후 부패한 대법원에서 뒤집힌다.
-- **4 November 2014.** Saebyeoldang, an ancient sacred indigenous shrine, destroyed for military access road construction. *Source:* <https://m.cafe.daum.net/peacekj/496a/1567>.
-  - **2014년 11월 4일.** 오래된 마을 신당인 새별당이 군사용 진입도로 공사로 파괴된다.
-- **7 November 2014.** Villagers set up a protest tent inside the village for the withdrawal of the military housing (officers' quarters) project. *Source:* No source found.
-  - **2014년 11월 7일.** 주민들이 군관사 건립 철회를 요구하며 마을 안에 농성 천막을 설치한다.
+- **25 October 2014.** Villagers and base opponents set up a protest tent at the entrance to the military housing (officers' quarters) construction site in the village, demanding that the project be withdrawn. *Source:* 연합뉴스, 21 January 2015, <https://www.yna.co.kr/view/AKR20150121128100056>.
+  - **2014년 10월 25일.** 주민들과 해군기지 반대단체들이 군관사 건립 철회를 요구하며 마을 안 군관사 공사장 출입구에 농성 천막을 설치한다.
+- **4 November 2014.** Saebyeoldang, an ancient sacred village shrine of Gangjeong's fishers and haenyeo, is badly damaged by an excavator on land taken for the naval base's cruise port. *Source:* <https://m.cafe.daum.net/peacekj/496a/1567>.
+  - **2014년 11월 4일.** 강정 어부와 해녀들의 오래된 마을 신당인 새별당이 해군기지 크루즈항 부지로 수용된 땅에서 굴착기에 크게 훼손된다.
 - **11 November 2014.** Gangjeong Village Council passes a formal resolution demanding withdrawal of the Navy's plan to build military housing without the consent of the residents. *Source:* Han Mun Seong.
   - **2014년 11월 11일.** 강정마을회가 주민 동의 없는 해군의 군관사 건립 계획을 철회하라고 요구하는 결의안을 공식 의결한다.
 
@@ -379,10 +379,10 @@
   - **2021년 1월.** 세계적인 코로나19 유행에 따른 해상 운항 제한으로 크루즈항이 폐쇄되고 크루즈 터미널 운영이 중단된다.
 - **31 May 2021.** "Co-Prosperity and Harmony" reconciliation ceremony between Gangjeong Village and the Jeju Governor. *Source:* 현창민, 프레시안, 31 May 2021, <https://pressian.com/pages/articles/2021053115001472950>.
   - **2021년 5월 31일.** 강정마을과 제주도지사의 ‘상생 화합’ 공동선언식이 열린다.
-- **18 June 2021.** WIN WIN Agreement (Gangjeong Community Co-Prosperity and Recovery Plan) passed in the Jeju Provincial Council. *Source:* <https://www.headlinejeju.co.kr/news/articleView.html?idxno=453726>.
-  - **2021년 6월 18일.** 강정마을 상생협약(강정 공동체 상생·회복 계획) 동의안이 제주도의회에서 통과된다.
 - **25 June 2021.** Former ROK Navy Rear Admiral Yoo Yeong-sik is quoted describing Jeju as "an unsinkable aircraft carrier." *Source:* 이진우 et al., 매일경제, 25 June 2021, <https://www.mk.co.kr/news/economy/9927447>.
   - **2021년 6월 25일.** 유영식 예비역 해군 준장이 제주를 “절대 침몰하지 않는 항공모함”에 비유한 발언이 보도된다.
+- **30 June 2021.** WIN WIN Agreement (Gangjeong Community Co-Prosperity and Recovery Plan) passed by the Jeju Provincial Council, 33 to 4 with 1 abstention, after a committee approved an amended version on 18 June. *Source:* 헤드라인제주, <http://www.headlinejeju.co.kr/news/articleView.html?idxno=455016>; 헤드라인제주, <https://www.headlinejeju.co.kr/news/articleView.html?idxno=453726>.
+  - **2021년 6월 30일.** 강정마을 상생협약(강정 공동체 상생·회복 계획) 동의안이 제주도의회 본회의에서 찬성 33명, 반대 4명, 기권 1명으로 통과된다. 앞서 6월 18일 상임위원회가 수정안을 가결했다.
 - **27 October 2021.** Dr. Song Kang-ho released after 578 days of imprisonment. *Source:* Anabaptist World, 17 November 2021, <https://anabaptistworld.org/south-korean-activist-leaves-prison/>.
   - **2021년 10월 27일.** 송강호 박사가 578일간의 수감 생활을 마치고 석방된다.
 
