@@ -1,0 +1,12 @@
+// 이 페이지의 글과 사진. The text and pictures of this page.
+// A line that starts with // is not shown. A blank line starts a new paragraph.
+
+[한국어]
+2007년 5월 18일부터 센 투쟁의 날수.
+
+[English]
+Days of struggle since May 18, 2007.
+
+[Photos]
+// Put the picture in this folder, then add a line here: file name | Korean caption | English caption
+// example.jpg | 사진 설명 | What the picture shows

@@ -1,0 +1,12 @@
+// 이 페이지의 글과 사진. The text and pictures of this page.
+// A line that starts with // is not shown. A blank line starts a new paragraph.
+
+[한국어]
+2011년 9월 2일, 새벽에 경찰이 들어와 바위에서 살던 사람들을 몰아냈다.
+
+[English]
+September 2, 2011. Police come at dawn and drive out the people living on the rock.
+
+[Photos]
+// Put the picture in this folder, then add a line here: file name | Korean caption | English caption
+// example.jpg | 사진 설명 | What the picture shows

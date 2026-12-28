@@ -1,0 +1,12 @@
+// 이 페이지의 글과 사진. The text and pictures of this page.
+// A line that starts with // is not shown. A blank line starts a new paragraph.
+
+[한국어]
+2016년 2월 26일, 제주해군기지가 문을 열었다.
+
+[English]
+February 26, 2016. The Jeju Naval Base opens.
+
+[Photos]
+// Put the picture in this folder, then add a line here: file name | Korean caption | English caption
+// example.jpg | 사진 설명 | What the picture shows

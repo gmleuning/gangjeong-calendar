@@ -1,0 +1,12 @@
+// 이 페이지의 글과 사진. The text and pictures of this page.
+// A line that starts with // is not shown. A blank line starts a new paragraph.
+
+[한국어]
+2012년 3월 7일, 발파가 시작되었다. 일주일 뒤 정부는 이런 바위가 제주 해안 곳곳에 있다고 발표했다.
+
+[English]
+March 7, 2012. The blasting begins. A week later the government states that rock like this is found all along Jeju’s coast.
+
+[Photos]
+// Put the picture in this folder, then add a line here: file name | Korean caption | English caption
+// example.jpg | 사진 설명 | What the picture shows
