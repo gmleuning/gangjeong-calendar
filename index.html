@@ -110,14 +110,18 @@ h2 .sub+.ko{margin-top:.5em}
 .frame iframe{display:block;width:100%;border:0}
 #cal{height:720px}#map{height:540px}
 
-/* subscribe and submit, in one language at a time: the language buttons here and beside the calendar are the same switch */
+/* submit an event: three equal boxes with a hairline between each two */
+.send{--p:calc(var(--g)*.4);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 calc(var(--p)*2)}
+.send li{position:relative;padding:2px 0 4px}.send li+li::before{content:"";position:absolute;left:calc(var(--p)*-1);top:0;bottom:0;border-left:1px solid var(--k)}
+.send strong{display:block;margin-bottom:6px;font:700 clamp(18px,1.4vw,22px)/1.3 var(--f)}.send strong [lang=en]{display:block;font-weight:400;font-size:17px}
+.send a{font-size:min(17px,2.2vw);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.send a [lang=en]{font-size:inherit}.send a:hover{text-decoration-thickness:4px}
+/* subscribe, in one language at a time: the language buttons here and beside the calendar are the same switch */
 .join[data-lang=ko] [lang=en],.join[data-lang=en] [lang=ko]{display:none}
 .join .seg{flex-direction:row;gap:22px;margin:-7px 0 8px}
 .join li{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px var(--g);align-items:baseline;padding:10px 0;border-top:1px solid var(--k)}
 .join strong{font:700 clamp(18px,1.4vw,22px)/1.3 var(--f)}
 .join li a,.join li button{justify-self:start;font:400 17px/1.36 var(--f);color:inherit;background:none;border:0;border-radius:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .join li a:hover,.join li button:hover{text-decoration-thickness:4px}
-.join a[href^=mailto]{grid-column:span 2}
 
 .print{margin-top:var(--row)}
 .print img{aspect-ratio:3.3/1;object-fit:cover;object-position:50% 82%;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.35) brightness(1.12)}
@@ -137,6 +141,7 @@ h2 .sub+.ko{margin-top:.5em}
 #cal{height:640px}#map{height:440px}}
 /* a timetable: the times under the title, the rest under the count */
 @media(max-width:700px){
+.send{grid-template-columns:minmax(0,1fr)}.send li{padding:12px 0}.send li+li{border-top:1px solid var(--k)}.send li+li::before{content:none}.send a{font-size:17px}.send strong [lang=en]{display:inline}
 /* the number beside the title, the two lines under both, across the page; cqw is then the width of .every */
 .count{display:contents}.count .n{--n:min(var(--t)*.925,(100cqw - var(--t) - var(--g))/(var(--d)*.65));margin-top:calc(var(--t)*.055)}
 .halves{--room:100cqw;grid-column:1/-1;gap:calc(100cqw/32);margin-top:calc(100cqw/18)}
@@ -215,7 +220,26 @@ h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .en{margin-top:.1em}
     <p class="note">시간은 한국 표준시(KST) 기준입니다. <span lang="en">Times are Korea Standard Time.</span></p>
   </section>
 
-  <h2 class="lk" id="h-join"><span class="ln ko" style="--z:0.525486;--t2:0.0350em;--x:-0.0160em">구독</span> <span class="ln sub" lang="en" style="--z:0.170707;--t2:0.0200em;--x:-0.0410em">Subscribe</span> <span class="ln ko" style="--z:0.234412;--t2:0.0350em;--x:-0.0580em">일정 제출</span> <span class="ln sub" lang="en" style="--z:0.111012;--t2:0.0200em;--x:-0.0410em">Submit an event</span></h2>
+  <h2 class="lk" id="h-submit"><span class="ln ko" style="--z:0.234412;--t2:0.0350em;--x:-0.0580em">일정 제출</span> <span class="ln sub" lang="en" style="--z:0.111012;--t2:0.0200em;--x:-0.0410em">Submit an event</span></h2>
+  <section aria-labelledby="h-submit">
+    <ul class="send">
+      <li><strong>온라인 양식 <span lang="en">Online form</span></strong> <a href="https://docs.google.com/forms/d/e/1FAIpQLSdEj8x1ELDrN-eAVfngxY-0Ml0CB95QInjftHtV3WrApkxbsw/viewform">구글 양식 <span lang="en">Google Form</span></a></li>
+      <li><strong>이메일 <span lang="en">Email</span></strong> <a href="mailto:calendar@gangjeong.org">calendar@gangjeong.org</a></li>
+      <li><strong>문의 · 건의 <span lang="en">Questions, concerns</span></strong> <a href="mailto:deulso@gangjeong.org">deulso@gangjeong.org</a></li>
+    </ul>
+  </section>
+
+  <h2 class="lk" id="h-memorial"><span class="ln ko" style="--z:0.234962;--t2:0.0350em;--x:-0.0580em">기억의 날</span> <span class="ln sub" lang="en" style="--z:0.123900;--t2:0.0200em;--x:-0.0910em">Memorial Days</span></h2>
+  <section class="marks-box" aria-labelledby="h-memorial">
+    <ol class="marks four">
+      <li><a href="memorial/base-opening/"><span class="t">2.26</span><strong>해군기지 준공일</strong><span lang="en">Naval Base Opening</span><span class="at">2016년부터 매년<span lang="en">Every year since 2016</span></span></a></li>
+      <li><a href="memorial/gureombi-memorial-day/"><span class="t">3.7</span><strong>구럼비 기억의 날</strong><span lang="en">Gureombi Memorial Day</span><span class="at">2012년부터 매년<span lang="en">Every year since 2012</span></span></a></li>
+      <li><a href="memorial/gureombi-fencing-day/"><span class="t">9.2</span><strong>구럼비 기억행동의 날</strong><span lang="en">Gureombi Fencing Day</span><span class="at">2011년부터 매년<span lang="en">Every year since 2011</span></span></a></li>
+      <li><a href="memorial/1000-days/"><span class="t" data-next="n">8,000</span><strong>천 일마다</strong><span lang="en">Every 1,000 Days</span><span class="at"><span data-next="date-ko">2029년 4월 11일</span>, <span data-next="left-ko"></span><span lang="en"><span data-next="date-en">April 11, 2029</span>, <span data-next="left-en"></span></span></span></a></li>
+    </ol>
+  </section>
+
+  <h2 class="lk" id="h-join"><span class="ln ko" style="--z:0.525486;--t2:0.0350em;--x:-0.0160em">구독</span> <span class="ln sub" lang="en" style="--z:0.170707;--t2:0.0200em;--x:-0.0410em">Subscribe</span></h2>
   <section class="join" id="join" data-lang="ko" aria-labelledby="h-join">
     <div class="seg" role="group" aria-label="언어 Language">
       <button type="button" data-hl="ko" aria-pressed="true">한국어</button>
@@ -232,24 +256,7 @@ h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .en{margin-top:.1em}
         <a id="daily-webcal" href="#"><span lang="ko">아이폰 · 맥 · 아웃룩</span><span lang="en">iPhone, Mac, Outlook</span></a>
         <button type="button" id="daily-copy"><span lang="ko">iCal 주소 복사</span><span lang="en">Copy iCal address</span></button>
       </li>
-      <li><strong><span lang="ko">일정 제출</span><span lang="en">Submit an event</span></strong>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdEj8x1ELDrN-eAVfngxY-0Ml0CB95QInjftHtV3WrApkxbsw/viewform"><span lang="ko">온라인 양식</span><span lang="en">Online form</span></a>
-        <a href="mailto:calendar@gangjeong.org">calendar@gangjeong.org</a>
-      </li>
-      <li><strong><span lang="ko">문의 · 건의</span><span lang="en">Questions, concerns</span></strong>
-        <a href="mailto:deulso@gangjeong.org">deulso@gangjeong.org</a>
-      </li>
     </ul>
-  </section>
-
-  <h2 class="lk" id="h-memorial"><span class="ln ko" style="--z:0.234962;--t2:0.0350em;--x:-0.0580em">기억의 날</span> <span class="ln sub" lang="en" style="--z:0.123900;--t2:0.0200em;--x:-0.0910em">Memorial Days</span></h2>
-  <section class="marks-box" aria-labelledby="h-memorial">
-    <ol class="marks four">
-      <li><a href="memorial/base-opening/"><span class="t">2.26</span><strong>해군기지 준공일</strong><span lang="en">Naval Base Opening</span><span class="at">2016년부터 매년<span lang="en">Every year since 2016</span></span></a></li>
-      <li><a href="memorial/gureombi-memorial-day/"><span class="t">3.7</span><strong>구럼비 기억의 날</strong><span lang="en">Gureombi Memorial Day</span><span class="at">2012년부터 매년<span lang="en">Every year since 2012</span></span></a></li>
-      <li><a href="memorial/gureombi-fencing-day/"><span class="t">9.2</span><strong>구럼비 기억행동의 날</strong><span lang="en">Gureombi Fencing Day</span><span class="at">2011년부터 매년<span lang="en">Every year since 2011</span></span></a></li>
-      <li><a href="memorial/1000-days/"><span class="t" data-next="n">8,000</span><strong>천 일마다</strong><span lang="en">Every 1,000 Days</span><span class="at"><span data-next="date-ko">2029년 4월 11일</span>, <span data-next="left-ko"></span><span lang="en"><span data-next="date-en">April 11, 2029</span>, <span data-next="left-en"></span></span></span></a></li>
-    </ol>
   </section>
 
   <h2 class="lk" id="h-map"><span class="ln ko" style="--z:0.534474;--t2:0.0350em;--x:-0.0480em">지도</span> <span class="ln sub" lang="en" data-cap=".3" style="--z:0.300000;--t2:0.6917em;--x:-0.0910em">Map</span></h2>
@@ -258,7 +265,7 @@ h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .en{margin-top:.1em}
     <p class="note"><a href="https://www.google.com/maps/d/viewer?mid=1GNojQO5AssNh3QuiVEvG9eCkVb_2RQA">구글 지도에서 열기 · <span lang="en">Open in Google Maps</span></a></p>
   </section>
 
-  <h2 class="lk" id="h-about"><span class="ln ko" style="--z:0.257268;--t2:0.0350em;--x:-0.0020em">강정마을</span> <span class="ln sub" lang="en" style="--z:0.163319;--t2:0.0200em;--x:-0.0580em">Gangjeong</span> <span class="ln sub" lang="en" style="--z:0.246975;--t2:0.0200em;--x:0.0210em">Village</span></h2>
+  <h2 class="lk" id="h-about"><span class="ln ko" style="--z:0.530504;--t2:0.0350em;--x:-0.0020em">강정</span> <span class="ln ko" style="--z:0.171527;--t2:0.0350em;--x:-0.0290em">생명평화운동</span> <span class="ln sub" lang="en" style="--z:0.163319;--t2:0.0200em;--x:-0.0580em">Gangjeong</span> <span class="ln sub" lang="en" style="--z:0.123350;--t2:0.0200em;--x:-0.0910em">Peace and Life</span> <span class="ln sub" lang="en" style="--z:0.181192;--t2:0.0200em;--x:-0.0910em">Movement</span></h2>
   <section class="two" aria-labelledby="h-about">
       <p>7,000일 동안 강정마을 생명평화운동은 제주도에서 군사주의와 환경 파괴에 맞서 싸워왔습니다. 2007년 마을의 정신적·문화적 중심지인 구럼비 바위를 지키기 위한 투쟁으로 시작된 이 운동은 동아시아 현대사에서 가장 오랫동안 지속된 비폭력 저항운동 가운데 하나가 되었습니다. 해군기지는 2016년에 완공되었으며, 현재는 태평양 지역에서 한국과 미국 해군의 작전을 지원하는 역할을 하고 있습니다. 그러나 마을 주민들과 활동가들은 여전히 저항을 이어가고 있습니다. 매일 오전 7시 ‘생명평화 백배’, 오전 11시 ‘생명평화 미사’, 정오 12시 ‘인간띠 잇기’, 그리고 할망물식당에서 함께하는 공동 식사를 통해 그들의 실천은 계속되고 있습니다.</p>
       <p lang="en">For 7,000 days, the Gangjeong Village Peace and Life Movement has been challenging militarism and environmental destruction on Jeju Island, South Korea. Beginning in 2007 with the defense of Gureombi Rock, the spiritual and cultural heart of the village, it became one of the most sustained nonviolent resistance movements in recent East Asian history. The base was completed in 2016 and today serves South Korean and US naval operations in the Pacific. Villagers and activists continue their resistance with four daily actions: the 100 Bows of Life and Peace at 7am, the Peace and Life Mass at 11:00, the Human Chain at 12:00, and a shared meal at the Halmangmul Sikdang (Grandmother Water Restaurant).</p>
