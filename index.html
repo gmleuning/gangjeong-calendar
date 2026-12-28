@@ -64,14 +64,18 @@ h2 .sub+.ko{margin-top:.5em}
 .leaf>*{min-width:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px var(--g)}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--g)}
-/* the count of days, above the daily actions: the number, and what it counts beside it */
-.count{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px clamp(16px,1.7vw,28px)}
+/* every day: the title, the count of days beside it, and the four daily actions beneath the count */
+.every{grid-column:1/-1;display:grid;grid-template-columns:var(--t) minmax(0,1fr);gap:clamp(28px,3vw,52px) var(--g);align-items:start}
+.every>*{min-width:0}
+.every .side{grid-row:1/3}
+.count{container-type:inline-size;margin-top:calc(var(--t)*.055);display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px clamp(16px,1.7vw,28px)}
 .count[hidden]{display:none}
-.count .n{font:800 clamp(84px,10.4vw,200px)/.8 var(--f);letter-spacing:-.02em;margin-left:-.04em;white-space:nowrap}
+/* the number is as tall as the title beside it, or as wide as its column on a phone */
+.count .n{font:800 min(var(--t)*.925,27cqw)/.8 var(--f);letter-spacing:-.02em;margin-left:-.04em;white-space:nowrap}
 .count .n span+span{margin-left:.08em;font-size:.5em;letter-spacing:0}
-.count .of{font:600 clamp(20px,1.55vw,25px)/1.3 var(--f)}
-.count [lang=en]{display:block;font-size:.9em;text-wrap:balance}
-/* the introduction: yellow on a black panel between the daily actions and the calendar, as wide as the main title */
+.count .of{font:600 clamp(20px,1.55vw,25px)/1.3 var(--f);text-wrap:balance}
+.count [lang=en]{display:block;font-size:.9em}
+/* the introduction: yellow on a black panel at the left margin, as wide as the main title */
 .lead{grid-column:1/-1;width:calc(75% + var(--t)/4);padding:clamp(14px,1.5vw,24px) clamp(16px,1.7vw,28px);background:var(--k);color:var(--y);font-weight:800;font-size:clamp(18px,1.4vw,22px);text-align:left}
 .lead p+p{margin-top:.5em}
 .four strong{display:block;font:700 clamp(20px,1.55vw,25px)/1.3 var(--f)}
@@ -121,6 +125,7 @@ h1.lk{width:calc((100% - var(--m)*2)*.88)}
 .four{grid-template-columns:1fr 1fr;gap:32px var(--g)}
 .strip{margin-bottom:0}
 .side{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 32px}
+.every{margin-top:34px}.every .side{grid-row:auto;margin-top:0}.every .strip{grid-column:1/-1}
 .sets{display:flex;flex-wrap:wrap;gap:0 34px}.seg{flex-direction:row;gap:20px;margin-top:10px}
 #cal{height:640px}#map{height:440px}}
 @media(max-width:560px){
@@ -130,6 +135,7 @@ h1.lk{width:calc((100% - var(--m)*2)*.78)}
 .fold{gap:0 14px;font-size:clamp(12.5px,3.58vw,17px)}.fold a{padding:8px 0}
 .two,.four{grid-template-columns:minmax(0,1fr)}.four{gap:26px}
 .seg button{padding:12px 0}
+.count .of{font-size:17px}.every .note{font-size:14px;white-space:nowrap}
 .frame{margin:0 calc(var(--m)*-1)}
 .print img{aspect-ratio:2/1;object-position:50% 86%}
 #cal{height:560px}#map{height:380px}}
@@ -149,6 +155,16 @@ h1.lk{width:calc((100% - var(--m)*2)*.78)}
 </header>
 <main>
 <div class="leaf">
+  <div class="lead">
+    <p>강정마을의 일정, 모임, 행사를 한곳에. 누구나 구독하고 일정을 제출할 수 있습니다.</p>
+    <p lang="en">Events, meetings, and actions in Gangjeong Village. Anyone can subscribe or submit an event.</p>
+  </div>
+
+  <div class="every">
+  <div class="side">
+    <h2 class="lk" id="h-daily"><span class="ln ko" style="--z:0.555864;--t2:0.0350em;--x:-0.0780em">매일</span> <span class="ln sub" lang="en" style="--z:0.183217;--t2:0.0200em;--x:-0.0910em">Every day</span></h2>
+    <p class="note">월요일–토요일<br><span lang="en">Monday–Saturday</span></p>
+  </div>
   <p class="count" id="count" hidden><span class="n"><span id="days"></span><span>일째</span></span> <span class="of">2007년 5월 18일부터 센 투쟁의 날수<span lang="en">Days of struggle since May 18, 2007</span></span></p>
   <script>
   /* day 1 is 18 May 2007, so 17 May is day 0; the number turns at midnight in Korea (UTC+9, no summer time) */
@@ -158,11 +174,6 @@ h1.lk{width:calc((100% - var(--m)*2)*.78)}
     tick(); box.hidden = false; setInterval(tick, 60000);
   })();
   </script>
-
-  <div class="side">
-    <h2 class="lk" id="h-daily"><span class="ln ko" style="--z:0.555864;--t2:0.0350em;--x:-0.0780em">매일</span> <span class="ln sub" lang="en" style="--z:0.183217;--t2:0.0200em;--x:-0.0910em">Every day</span></h2>
-    <p class="note">월요일–토요일<br><span lang="en">Monday–Saturday</span></p>
-  </div>
   <section class="strip" aria-labelledby="h-daily">
     <ol class="daily four">
       <li><a href="daily/100-bows/"><span class="t">07:00</span><strong>생명평화 백배</strong><span lang="en">100 Bows of Life and Peace</span><span class="at">제주해군기지 정문 앞<span lang="en">Jeju Naval Base gate</span></span></a></li>
@@ -171,10 +182,6 @@ h1.lk{width:calc((100% - var(--m)*2)*.78)}
       <li><a href="daily/shared-meal/"><span class="t">12:45<span lang="ko">쯤</span></span><strong>공동 식사</strong><span lang="en">Shared meal</span><span class="at">할망물식당<span lang="en">Halmangmul Sikdang (Grandmother Water Restaurant)</span></span></a></li>
     </ol>
   </section>
-
-  <div class="lead">
-    <p>강정마을의 일정, 모임, 행사를 한곳에. 누구나 구독하고 일정을 제출할 수 있습니다.</p>
-    <p lang="en">Events, meetings, and actions in Gangjeong Village. Anyone can subscribe or submit an event.</p>
   </div>
 
   <div class="side">
