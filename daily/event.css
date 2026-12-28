@@ -31,6 +31,7 @@ dl,dd{margin:0}
 .ln.ko{font-weight:800;line-height:1.02}.ln[data-w="700"]{font-weight:700}
 .ln.en{font-weight:800;word-spacing:-.1em;text-transform:uppercase;line-height:1}
 h1.lk{margin:calc(var(--m)*.5) var(--m) 0;width:calc((100% - var(--m)*2)*.75)}
+h1.lk.short{width:calc((100% - var(--m)*2)*.42)} /* three syllables: letters as large as on the other pages, not twice that */
 h1 .en{margin-top:.12em}h1 .narrow{display:none}
 
 /* time and place, then the event in Korean and in English, with the map under the two texts */
@@ -84,7 +85,7 @@ h1 .en{margin-top:.12em}h1 .narrow{display:none}
 
 @media(max-width:940px){
 .fold a:first-child{flex-basis:100%}
-h1.lk{width:calc((100% - var(--m)*2)*.88)}
+h1.lk{width:calc((100% - var(--m)*2)*.88)}h1.lk.short{width:calc((100% - var(--m)*2)*.5)}
 .sheet{grid-template-columns:1fr 1fr}
 .facts{grid-row:auto;grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}.facts>div+div{margin-top:0}
 .frame{grid-column:1/3}.bows{columns:2}
@@ -98,7 +99,7 @@ h1.lk{width:calc((100% - var(--m)*2)*.88)}
 .daily .t{grid-row:1/4;margin-left:-.04em;font-size:calc(118px/3.25)}.daily .at{margin-top:6px}.daily .at,.daily [lang=en]{font-size:16px}}
 @media(max-width:560px){
 h1 .wide{display:none}h1 .narrow{display:block}
-h1.lk{width:calc((100% - var(--m)*2)*.78)}
+h1.lk,h1.lk.short{width:calc((100% - var(--m)*2)*.78)}
 .fold{gap:0 14px;font-size:clamp(12.5px,3.58vw,17px)}.fold a{padding:8px 0}
 .sheet,.facts,.four{grid-template-columns:minmax(0,1fr)}.facts,.frame{grid-column:auto}.sheet{gap:32px}
 .bows{columns:1}.score>li{grid-template-columns:minmax(0,1fr)}.score h3,.score ul,.say,.say[lang=en]{grid-column:auto}.score ul li{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 0}
