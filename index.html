@@ -52,8 +52,8 @@ img{display:block;width:100%;height:auto}
 .ln.ko{font-weight:800;line-height:1.02}
 .ln.en{font-weight:800;word-spacing:-.1em;text-transform:uppercase;line-height:1}
 .ln.sub{font-weight:600;word-spacing:-.1em;text-transform:uppercase;line-height:1.12}
-/* the main title ends where the third of the four columns below it ends */
-h1.lk{margin:calc(var(--m)*.5) var(--m) 0;width:calc((100% - var(--m)*2)*.75 + var(--t)/4)}
+/* the main title runs from margin to margin, and so does everything below it */
+h1.lk{margin:calc(var(--m)*.5) var(--m) 0}
 h1 .narrow{display:none}
 h1 .en{margin-top:.16em}
 h2 .sub{margin-top:.1em}
@@ -64,20 +64,21 @@ h2 .sub+.ko{margin-top:.5em}
 .leaf>*{min-width:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px var(--g)}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--g)}
-/* every day: the title and the count of days, then the four daily actions, parted by hairlines. The block is as wide as
-   the main title: what the count counts ends at its right edge, and so does the last time below */
-.every{grid-column:1/-1;width:calc(75% + var(--t)/4);margin-bottom:calc(var(--row)*-.3);container-type:inline-size;display:grid;grid-template-columns:var(--t) minmax(0,1fr);column-gap:var(--g);align-items:start}
+/* every day: the title and the count of days, then the four daily actions, parted by hairlines. The block runs
+   to the right margin, like the calendar below it: what the count counts ends there, and so does the last time */
+.every{grid-column:1/-1;margin-bottom:calc(var(--row)*-.3);container-type:inline-size;display:grid;grid-template-columns:var(--t) minmax(0,1fr);column-gap:var(--g);align-items:start}
 .every>*{min-width:0}
 .count{container-type:inline-size;margin-top:calc(var(--t)*.055);display:flex;justify-content:space-between;align-items:flex-end}
 .count[hidden]{display:none}
 .count .n{font:800 calc(var(--t)*.925)/.8 var(--f);letter-spacing:-.02em;margin-left:-.04em;white-space:nowrap} /* as tall as the title beside it */
 .count .n span+span{margin-left:.08em;font-size:.5em;letter-spacing:0}
-.count .of{display:block;font:600 max(17px,2.35cqw)/1.3 var(--f);white-space:nowrap}
+/* sized to fill what the number (3.26 title widths) and one gap leave of the row; its longer line is 17.2 em */
+.count .of{display:block;font:600 min((100cqw - var(--t)*3.26 - var(--g))/17.2,var(--t)*.3)/1.25 var(--f);white-space:nowrap}
 .count [lang=en]{display:block;font-size:.9em}
 .days{grid-column:1/-1;margin-top:clamp(18px,1.7vw,32px);padding:7px 0;border:solid var(--k);border-width:1px 0;font-size:clamp(15px,1.15vw,19px);line-height:1.3}
 .days [lang=en]{margin-left:.5em}
-/* the introduction: yellow on a black panel at the left margin, as wide as the main title */
-.lead{grid-column:1/-1;width:calc(75% + var(--t)/4);padding:clamp(14px,1.5vw,24px) clamp(16px,1.7vw,28px);background:var(--k);color:var(--y);font-weight:800;font-size:clamp(18px,1.4vw,22px);text-align:left}
+/* the introduction: yellow on a black panel, from margin to margin */
+.lead{grid-column:1/-1;padding:clamp(14px,1.5vw,24px) clamp(16px,1.7vw,28px);background:var(--k);color:var(--y);font-weight:800;font-size:clamp(18px,1.4vw,22px);text-align:left}
 .lead p+p{margin-top:.5em}
 .four strong{display:block;font:700 clamp(20px,1.55vw,25px)/1.3 var(--f)}
 .four [lang=en]{display:block;font-size:17px;line-height:1.36;margin-top:3px;text-wrap:balance}
@@ -90,12 +91,12 @@ h2 .sub+.ko{margin-top:.5em}
 .daily li+li::before{content:"";position:absolute;left:calc(var(--p)*-1);top:0;bottom:0;border-left:1px solid var(--k)}
 .daily li:last-child a>:not(.t){width:0;min-width:100%}
 .daily a{display:block;text-decoration:none}
-.daily .t{display:block;font:800 6.1cqw/1 var(--f);letter-spacing:-.02em;margin:0 0 .16em -.04em;white-space:nowrap}
+.daily .t{display:block;font:800 5.2cqw/1 var(--f);letter-spacing:-.02em;margin:0 0 .16em -.04em;white-space:nowrap}
 .daily .t span{display:inline;margin-left:.08em;font:800 .5em/1 var(--f);letter-spacing:0}
 .daily strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .daily a:hover strong,.daily a[aria-current] strong{text-decoration-thickness:4px}
 .daily .at{display:block;margin-top:12px;line-height:1.36;text-wrap:balance}
-.daily .at,.daily [lang=en]{font-size:clamp(15px,1.57cqw,17px)}
+.daily .at,.daily [lang=en]{font-size:clamp(15px,1.57cqw,18px)}
 
 .seg{display:flex;flex-direction:column;align-items:flex-start;margin-top:20px}
 .seg button{font:600 17px/1.2 var(--f);text-transform:uppercase;color:inherit;background:none;border:0;border-radius:0;padding:7px 0;cursor:pointer}
@@ -121,13 +122,11 @@ h2 .sub+.ko{margin-top:.5em}
 .print img{aspect-ratio:3.3/1;object-fit:cover;object-position:50% 82%;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.35) brightness(1.12)}
 .end{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;padding:26px var(--m) max(20px,env(safe-area-inset-bottom,0px));font-size:15px}
 
-@media(max-width:1200px){.every{width:auto}}
 @media(max-width:940px){
 :root{--t:140px}
 .fold a:first-child{flex-basis:100%}
-h1.lk{width:calc((100% - var(--m)*2)*.88)}
 .leaf{grid-template-columns:minmax(0,1fr);gap:24px}
-.leaf>h2,.side h2{width:var(--t)}.leaf>h2,.side{margin-top:34px}.lead{width:auto}
+.leaf>h2,.side h2{width:var(--t)}.leaf>h2,.side{margin-top:34px}
 .four{grid-template-columns:1fr 1fr;gap:32px var(--g)}
 .side{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 32px}
 .every{margin:34px 0 0}
@@ -143,7 +142,6 @@ h1.lk{width:calc((100% - var(--m)*2)*.88)}
 @media(max-width:560px){
 :root{--t:118px}
 h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .en{margin-top:.1em}
-h1.lk{width:calc((100% - var(--m)*2)*.78)}
 .fold{gap:0 14px;font-size:clamp(12.5px,3.58vw,17px)}.fold a{padding:8px 0}
 .two,.four{grid-template-columns:minmax(0,1fr)}.four{gap:26px}
 .seg button{padding:12px 0}
@@ -187,7 +185,7 @@ h1.lk{width:calc((100% - var(--m)*2)*.78)}
       <li><a href="daily/100-bows/"><span class="t">07:00</span><strong>생명평화 백배</strong><span lang="en">100 Bows of Life and Peace</span><span class="at">제주해군기지 정문 앞<span lang="en">Jeju Naval Base gate</span></span></a></li>
       <li><a href="daily/mass/"><span class="t">11:00</span><strong>생명평화 미사</strong><span lang="en">Peace and Life Mass</span><span class="at">생명평화 길거리 천막성당<span lang="en">Peace and Life Mass Tent</span></span></a></li>
       <li><a href="daily/human-chain/"><span class="t">12:00</span><strong>인간띠 잇기</strong><span lang="en">Human Chain</span><span class="at">구럼비 광장<span lang="en">Gureombi Plaza</span></span></a></li>
-      <li><a href="daily/shared-meal/"><span class="t">12:45<span lang="ko">쯤</span></span><strong>공동 식사</strong><span lang="en">Shared meal</span><span class="at">할망물식당<span lang="en">Halmangmul Sikdang (Grandmother Water Restaurant)</span></span></a></li>
+      <li><a href="daily/shared-meal/"><span class="t">12:45<span lang="ko">쯤</span></span><strong>할망물식당</strong><span lang="en">Halmangmul Sikdang (Grandmother Water Restaurant)</span></a></li>
     </ol>
   </section>
 
