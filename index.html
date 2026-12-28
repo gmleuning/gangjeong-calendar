@@ -68,14 +68,16 @@ h2 .sub+.ko{margin-top:.5em}
    to the right margin, like the calendar below it */
 .every{grid-column:1/-1;margin-bottom:calc(var(--row)*-.3);container-type:inline-size;display:grid;grid-template-columns:var(--t) minmax(0,1fr);column-gap:var(--g);align-items:start}
 .every>*{min-width:0}
-.count{container-type:inline-size;margin-top:calc(var(--t)*.055)}
+.count{--d:4;container-type:inline-size;margin-top:calc(var(--t)*.055);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:calc(var(--g)*.7)}
 .count[hidden]{display:none}
-/* the number, then what it counts, in Korean and in English, each on half of what is left of the row. --d is the number of
-   digits (set by the script), a digit is .646 em wide, and the longest line of the two texts 10.3 em */
-.count{--d:4;--n:calc(var(--t)*.925);--w:calc(var(--n)*var(--d)*.646);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--g);align-items:end}
-.halves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--g)}
+/* the number, then what it counts on two lines, Korean in the upper half of the number's height and English in the lower.
+   Each line runs to the right margin, so its size is the room beside the number over its own width in em. --d is the number
+   of digits (set by the script); a digit is .646 em wide */
+.count>*{--n:calc(var(--t)*.925);--room:calc(100cqw - var(--n)*(var(--d)*.646 - .04) - var(--g)*.7)}
 .count .n{font:800 var(--n)/.8 var(--f);letter-spacing:-.02em;margin-left:-.04em;white-space:nowrap} /* as tall as the title beside it */
-.count .of{font:600 min((100cqw - var(--w) - var(--g)*2)/20.6,var(--t)*.3)/1.25 var(--f);white-space:nowrap}
+.halves{display:flex;flex-direction:column;justify-content:space-between}
+.count .of{font:600 calc(var(--room)/14.74)/.8 var(--f);margin:-.046em 0 0 -.03em;white-space:nowrap}
+.count .of[lang=en]{font-size:calc(var(--room)/18.1);margin:0 0 .115em -.04em} /* its baseline on the number's */
 .days{grid-column:1/-1;margin-top:clamp(18px,1.7vw,32px);padding:7px 0;border:solid var(--k);border-width:1px 0;font-size:clamp(15px,1.15vw,19px);line-height:1.3}
 .days [lang=en]{margin-left:.5em}
 /* the introduction: yellow on a black panel, from margin to margin */
@@ -130,12 +132,14 @@ h2 .sub+.ko{margin-top:.5em}
 .side{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 32px}
 .every{margin:34px 0 0}
 /* the number beside the title, the two texts in a row of their own under both; widths are then those of .every */
-.count{display:contents}.count .n{font-size:min(var(--n),(100cqw - var(--t) - var(--g))/(var(--d)*.65));margin-top:calc(var(--t)*.055)}
-.halves{grid-column:1/-1;margin-top:20px}.count .of{font-size:min((100cqw - var(--g))/20.6,var(--t)*.2)}
+.count>*{--n:12.5cqw}
 .sets{display:flex;flex-wrap:wrap;gap:0 34px}.seg{flex-direction:row;gap:20px;margin-top:10px}
 #cal{height:640px}#map{height:440px}}
 /* a timetable: the times under the title, the rest under the count */
 @media(max-width:700px){
+/* the number beside the title, the two lines under both, across the page; cqw is then the width of .every */
+.count{display:contents}.count .n{--n:min(var(--t)*.925,(100cqw - var(--t) - var(--g))/(var(--d)*.65));margin-top:calc(var(--t)*.055)}
+.halves{--room:100cqw;grid-column:1/-1;gap:calc(100cqw/32);margin-top:calc(100cqw/18)}
 .join li{display:flex;flex-wrap:wrap;gap:2px 20px;padding:12px 0}.join strong{flex-basis:100%}.join li a,.join li button{padding:6px 0}
 .daily.four{grid-template-columns:minmax(0,1fr);gap:0}
 .daily li{padding:14px 0;text-align:left}.daily li+li{border-width:1px 0 0;border-top:1px solid var(--k)}
@@ -174,7 +178,7 @@ h1 .wide{display:none}h1 .narrow{display:block}h1 .narrow .en{margin-top:.1em}
 
   <section class="every" aria-labelledby="h-daily">
     <h2 class="lk" id="h-daily"><span class="ln ko" style="--z:0.555864;--t2:0.0350em;--x:-0.0780em">매일</span> <span class="ln sub" lang="en" style="--z:0.183217;--t2:0.0200em;--x:-0.0910em">Every day</span></h2>
-  <p class="count" id="count" hidden><span class="n" id="days"></span> <span class="halves"><span class="of">일째 투쟁<br>2007년 5월 18일부터</span> <span class="of" lang="en">days of struggle<br>since May 18, 2007</span></span></p>
+  <p class="count" id="count" hidden><span class="n" id="days"></span> <span class="halves"><span class="of">일째 투쟁 2007년 5월 18일부터</span> <span class="of" lang="en">days of struggle since May 18, 2007</span></span></p>
   <script>
   /* day 1 is 18 May 2007, so 17 May is day 0; the number turns at midnight in Korea (UTC+9, no summer time) */
   (function(){
