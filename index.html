@@ -14,6 +14,7 @@
 <link rel="preload" href="fonts/HersheySans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HersheySans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HersheySans-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/HersheySansNarrow-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Black ink on yellow paper, after gmas.gangjeong.org. Two single-line plotter fonts, both drawn with the same square
    pen by fonts/draw_square.py: English in Hershey Sans (A. V. Hershey, 1967), Korean in Kordansun, an AutoCAD font,
@@ -22,6 +23,7 @@
 @font-face{font-family:"Hershey Sans";font-weight:400;font-display:block;src:url(fonts/HersheySans-400.woff2) format("woff2")}
 @font-face{font-family:"Hershey Sans";font-weight:600;font-display:block;src:url(fonts/HersheySans-600.woff2) format("woff2")}
 @font-face{font-family:"Hershey Sans";font-weight:800;font-display:block;src:url(fonts/HersheySans-800.woff2) format("woff2")}
+@font-face{font-family:"Hershey Sans Narrow";font-weight:600;font-display:block;src:url(fonts/HersheySansNarrow-600.woff2) format("woff2")}
 @font-face{font-family:"Kordansun Square";font-weight:400;font-display:block;src:url(fonts/KordansunSquare-400.woff2) format("woff2")}
 @font-face{font-family:"Kordansun Square";font-weight:700;font-display:block;src:url(fonts/KordansunSquare-700.woff2) format("woff2")}
 @font-face{font-family:"Kordansun Square";font-weight:800;font-display:block;src:url(fonts/KordansunSquare-800.woff2) format("woff2")}
@@ -70,14 +72,15 @@ h2 .sub+.ko{margin-top:.5em}
 .every>*{min-width:0}
 .count{--d:4;container-type:inline-size;margin-top:calc(var(--t)*.055);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:calc(var(--g)*.7)}
 .count[hidden]{display:none}
-/* the number, then what it counts on two lines, Korean in the upper half of the number's height and English in the lower.
-   Each line runs to the right margin, so its size is the room beside the number over its own width in em. --d is the number
-   of digits (set by the script); a digit is .646 em wide */
-.count>*{--n:calc(var(--t)*.925);--room:calc(100cqw - var(--n)*(var(--d)*.646 - .04) - var(--g)*.7)}
+/* the number, then what it counts on two lines, Korean above English, equally high and equally wide: each runs to the right
+   margin, so its size is the room beside the number over its own width in em, and the English is set in a narrower cut
+   (fonts/draw_narrow.py). The number is as high as the two lines with a gap of a third of a line between them, and at most
+   as high as the title. --d is the number of digits (set by the script); a digit is .646 em wide */
+.count>*{--n:min(var(--t)*.925,(100cqw - var(--g)*.7)*.175/(1 + .175*(var(--d)*.646 - .04)));--room:calc(100cqw - var(--n)*(var(--d)*.646 - .04) - var(--g)*.7)}
 .count .n{font:800 var(--n)/.8 var(--f);letter-spacing:-.02em;margin-left:-.04em;white-space:nowrap} /* as tall as the title beside it */
 .halves{display:flex;flex-direction:column;justify-content:space-between}
 .count .of{font:600 calc(var(--room)/14.74)/.8 var(--f);margin:-.046em 0 0 -.03em;white-space:nowrap}
-.count .of[lang=en]{font-size:calc(var(--room)/18.1);margin:0 0 .115em -.04em} /* its baseline on the number's */
+.count .of[lang=en]{font-family:"Hershey Sans Narrow",var(--f);font-size:calc(var(--room)/12.7);letter-spacing:-.02em;margin:0 0 .04em -.03em} /* its baseline on the number's */
 .days{grid-column:1/-1;margin-top:clamp(18px,1.7vw,32px);padding:7px 0;border:solid var(--k);border-width:1px 0;font-size:clamp(15px,1.15vw,19px);line-height:1.3}
 .days [lang=en]{margin-left:.5em}
 /* the introduction: yellow on a black panel, from margin to margin */
@@ -136,7 +139,6 @@ h2 .sub+.ko{margin-top:.5em}
 .side{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 32px}
 .every{margin:34px 0 0}
 /* the number beside the title, the two texts in a row of their own under both; widths are then those of .every */
-.count>*{--n:12.5cqw}
 .sets{display:flex;flex-wrap:wrap;gap:0 34px}.seg{flex-direction:row;gap:20px;margin-top:10px}
 #cal{height:640px}#map{height:440px}}
 /* a timetable: the times under the title, the rest under the count */
@@ -144,7 +146,7 @@ h2 .sub+.ko{margin-top:.5em}
 .send{grid-template-columns:minmax(0,1fr)}.send li{padding:12px 0}.send li+li{border-top:1px solid var(--k)}.send li+li::before{content:none}.send a{font-size:17px}.send strong [lang=en]{display:inline}
 /* the number beside the title, the two lines under both, across the page; cqw is then the width of .every */
 .count{display:contents}.count .n{--n:min(var(--t)*.925,(100cqw - var(--t) - var(--g))/(var(--d)*.65));margin-top:calc(var(--t)*.055)}
-.halves{--room:100cqw;grid-column:1/-1;gap:calc(100cqw/32);margin-top:calc(100cqw/18)}
+.halves{--room:100cqw;grid-column:1/-1;gap:calc(100cqw/46);margin-top:calc(100cqw/18)}
 .join li{display:flex;flex-wrap:wrap;gap:2px 20px;padding:12px 0}.join strong{flex-basis:100%}.join li a,.join li button{padding:6px 0}
 .daily.four{grid-template-columns:minmax(0,1fr);gap:0}
 .daily li{padding:14px 0;text-align:left}.daily li+li{border-width:1px 0 0;border-top:1px solid var(--k)}

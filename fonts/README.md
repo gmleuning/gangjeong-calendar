@@ -25,3 +25,7 @@ created by Dr. A. V. Hershey while working at the U.S. National Bureau of Standa
 font data in this distribution was originally created by James Hurt, Cognition, Inc., 900 Technology Park Drive,
 Billerica, MA 01821 (mit-eddie!ci-dandelion!hurt). Free for any use as long as these acknowledgements travel with the
 font data and it isn't converted to the U.S. NTIS format. SVG version by Windell H. Oskay. Used by the calendar and Gureombi pages.
+
+`HersheySansNarrow-600.woff2`: the same Hershey centre lines squeezed sideways and drawn with an even pen by `draw_narrow.py`
+(letters, digits and comma only). The acknowledgements above apply to it too. Used for one line: the English beside the
+count of days on the calendar page, so that it is as high and as wide as the Korean line above it.
