@@ -259,8 +259,8 @@
 
 ## 2013
 
-- **1 January 2013.** National Assembly conditionally passes the 2013 Jeju Naval Base (civil-military complex tourist port) budget of about 10 billion won, requiring simulation verification; construction continued without interruption (70-day stop-work condition not followed). *Source:* Han Mun Seong; 서울신문, 2 January 2013, <https://m.go.seoul.co.kr/news/2013/01/02/20130102004012>; 참여연대 (PSPD), <https://peoplepower21.org/peace/985681>.
-  - **2013년 1월 1일.** 국회가 2013년도 제주 해군기지(민군복합형 관광미항) 예산 약 100억 원을 시뮬레이션 검증을 조건으로 통과시킨다. 그러나 공사는 중단 없이 계속된다(70일 공사 중지 조건 불이행).
+- **1 January 2013.** National Assembly conditionally passes the 2013 Jeju Naval Base (civil-military complex tourist port) budget of about 200.9 billion won, requiring simulation verification; construction continued without interruption (70-day stop-work condition not followed). *Source:* Han Mun Seong; 서울신문, 2 January 2013, <https://m.go.seoul.co.kr/news/2013/01/02/20130102004012>; 참여연대 (PSPD), <https://peoplepower21.org/peace/985681>.
+  - **2013년 1월 1일.** 국회가 2013년도 제주 해군기지(민군복합형 관광미항) 예산 약 2,009억 원을 시뮬레이션 검증을 조건으로 통과시킨다. 그러나 공사는 중단 없이 계속된다(70일 공사 중지 조건 불이행).
 - **27 January 2013.** Declaration of Demilitarized Peace Island: Song Kang-ho founds People Making Jeju a Demilitarized Peace Island, which releases a manifesto calling for a fully demilitarized Jeju. *Source:* GJV.
   - **2013년 1월 27일.** 비무장 평화의 섬 선언. 송강호가 ‘비무장 평화의 섬 제주를 만드는 사람들’을 창립하고, 이 단체가 제주의 완전한 비무장화를 요구하는 선언문을 발표한다.
 - **10 May 2013.** Jeju Naval Base Monitoring Tent for Illegal Construction Forcibly Removed. 4 people, including village chairman Kang Dong-gyun, arrested and detained. Resident Kim Mi-ryang thrown from Gangjeongcheon Bridge by police, seriously injured. *Source:* 참여연대 (PSPD), 10 May 2013, <https://peoplepower21.org/peace/1029219>.
