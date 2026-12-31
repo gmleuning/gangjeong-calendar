@@ -147,6 +147,13 @@
   "description_en": ""
  },
  {
+  "id": "maintenance-infrastructure",
+  "ko": "Maintenance and Infrastructure",
+  "en": "Maintenance and Infrastructure",
+  "description_ko": "",
+  "description_en": ""
+ },
+ {
   "id": "korean-language",
   "ko": "한국어 자료",
   "en": "Korean Language Texts",
