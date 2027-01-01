@@ -1265,11 +1265,12 @@ function renderCollection(id) {
     .sort((a, b) => ((a.authors||[])[0] || "").localeCompare((b.authors||[])[0] || "") || title(a).localeCompare(title(b)));
   const desc = c["description_" + LANG] || c["description_" + otherLang()] || "";
   const entry = it => `<div class="entry"><div class="a">${authorLinks(it)}</div><a class="t" href="#/item/${esc(it.id)}">${esc(title(it))}</a></div>`;
+  const byDate = (a, b) => (Number(a.year) || 9999) - (Number(b.year) || 9999) || a.id.localeCompare(b.id);
+  if (c.order === "date") hits.sort(byDate);   // e.g. a newsletter's issues, oldest first
   let body = hits.map(entry).join("");
   if (hits.length && Array.isArray(c.groups)) {
     // A collection with groups (Source Documents): each group under its heading, by year then accession number;
     // tagged items in no group follow at the end.
-    const byDate = (a, b) => (Number(a.year) || 9999) - (Number(b.year) || 9999) || a.id.localeCompare(b.id);
     const placed = new Set();
     body = c.groups.map(g => {
       const ids = new Set(g.ids || []);
