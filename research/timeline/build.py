@@ -40,6 +40,8 @@ PAGES = [
      "강정 마을과 제주 해군기지 연표 / A timeline of Gangjeong village and the Jeju naval base, with sources."),
     ("jeju-timeline", "제주 연표", "Jeju Timeline",
      "제주 4·3을 비롯한 제주 현대사 연표 / A timeline of modern Jeju history, including Jeju 4·3, with sources."),
+    ("43-timeline", "4·3 연표", "Jeju 4·3 Timeline",
+     "두 차례의 정부 진상조사보고서에 바탕한 제주 4·3 연표 / A timeline of Jeju 4·3 drawn from the two official investigation reports, with sources."),
 ]
 
 def both(tag, en, ko):
