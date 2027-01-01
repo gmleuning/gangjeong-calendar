@@ -14,6 +14,25 @@
   "description_en": "Work on Gangjeong village's history and the struggle against the naval base since 2007."
  },
  {
+  "id": "source-documents",
+  "ko": "원자료",
+  "en": "Source Documents",
+  "description_ko": "운동 단체·교회·마을의 성명과 발행물, 그리고 한국 정부와 제주도의 문서 등 원자료.",
+  "description_en": "Primary documents: statements and publications of the movement, the church and the village, and documents of the Korean and Jeju governments.",
+  "groups": [
+   {
+    "ko": "운동·교회·마을 문서",
+    "en": "Movement, church and village documents",
+    "ids": ["A0983", "A0961", "A1268", "A1282", "A1293", "A1360", "A1361", "A1362", "A1489", "A1541", "A2121", "A2122", "A2123", "A2124", "A2125", "A2126", "A2127", "A2128", "A2129", "A2130", "A2131", "A2132", "A2133", "A2134", "A2135", "A2136", "A2137", "A2138", "A2139", "A2140", "A2141", "A2142", "A2143", "A2144", "A2145", "A2146", "A2147", "A2148", "A2149", "A2150", "A2151", "A2152", "A2153", "A2154", "A2155", "A2156", "A2157", "A2158", "A2159", "A2160", "A2161", "A2162", "A2163", "A2164", "A2165", "A2166", "A2167", "A2168", "A2169", "A2170", "A2171", "A2172", "A2173", "A2174", "A2175", "A2176", "A2177", "A2178", "A2179", "A2180", "A2181", "A2182", "A2183", "A2184", "A2185", "A2186", "A2187", "A2188", "A2189", "A2190", "A2191", "A2192", "A2193", "A2194", "A2195", "A2196", "A2197", "A2198", "A2199", "A2200", "A2201", "A2202", "A2203", "A2204", "A2205", "A2206", "A2207"]
+   },
+   {
+    "ko": "한국 정부·제주도 문서",
+    "en": "Korean and Jeju government documents",
+    "ids": ["A0011", "A2289", "A0877", "A1042", "A1043", "A1044", "A0975", "A0976", "A1373", "A0957", "A1105", "A1114", "A1330", "A1511", "A1095", "A1068", "A1139", "A1496", "A1497", "A1311", "A1103", "A1104"]
+   }
+  ]
+ },
+ {
   "id": "4-3",
   "ko": "4·3",
   "en": "4·3",

@@ -81,6 +81,7 @@
 .adminlink a { color:#999; }
   .coll h1 { font-size:26px; font-weight:normal; margin:6px 0 10px; }
   .coll .desc { max-width:640px; margin:0 0 20px; color:#222; white-space:pre-line; }
+  .coll h2 { font-size:16px; font-weight:normal; margin:26px 0 12px; border-bottom:1px solid var(--rule); padding-bottom:3px; }
   .coll .entry { margin:0 0 12px; }
   .coll .entry .a, .coll .entry .a a { color:var(--grey); }
   .coll .entry .t { font-weight:bold; }
@@ -1263,11 +1264,24 @@ function renderCollection(id) {
   const hits = ITEMS.filter(it => (it.collections||[]).includes(id))
     .sort((a, b) => ((a.authors||[])[0] || "").localeCompare((b.authors||[])[0] || "") || title(a).localeCompare(title(b)));
   const desc = c["description_" + LANG] || c["description_" + otherLang()] || "";
+  const entry = it => `<div class="entry"><div class="a">${authorLinks(it)}</div><a class="t" href="#/item/${esc(it.id)}">${esc(title(it))}</a></div>`;
+  let body = hits.map(entry).join("");
+  if (hits.length && Array.isArray(c.groups)) {
+    // A collection with groups (Source Documents): each group under its heading, by year then accession number;
+    // tagged items in no group follow at the end.
+    const byDate = (a, b) => (Number(a.year) || 9999) - (Number(b.year) || 9999) || a.id.localeCompare(b.id);
+    const placed = new Set();
+    body = c.groups.map(g => {
+      const ids = new Set(g.ids || []);
+      const list = hits.filter(it => ids.has(it.id)).sort(byDate);
+      list.forEach(it => placed.add(it.id));
+      return list.length ? `<h2>${esc(g[LANG] || g[otherLang()] || "")}</h2>` + list.map(entry).join("") : "";
+    }).join("") + hits.filter(it => !placed.has(it.id)).sort(byDate).map(entry).join("");
+  }
   $("#main").innerHTML = `<div class="coll">
     <h1>${esc(c[LANG])}</h1>
     ${desc ? `<div class="desc">${esc(desc)}</div>` : ""}
-    ${hits.length ? hits.map(it => `<div class="entry"><div class="a">${authorLinks(it)}</div><a class="t" href="#/item/${esc(it.id)}">${esc(title(it))}</a></div>`).join("")
-                  : `<p class="empty">${esc(t("noResults"))}</p>`}
+    ${hits.length ? body : `<p class="empty">${esc(t("noResults"))}</p>`}
   </div>`;
 }
 function renderAllCollections() {
